@@ -1,77 +1,162 @@
-//
+/*
+	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
+
+	File name :		pgx_18f4620.h
+	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
+	Author :		Danilo Zannoni (AsYntote) - Corrado Tumiati (SkyMatrix)
+
+	Current Milestone :		0.5
+	Current version :		0.5-0
+	Since version :			0.1-0
+	Deprecated version :	This file is not deprecated.
+
+	See also related :		pgx_18f4620_public.h
+
+	START LICENSE	GPL	V3.0
+
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
+
+		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
+
+		This program is free software: you can redistribute it and/or modify
+		it under the terms of the GNU General Public License as published by
+		the Free Software Foundation, either version 3 of the License, or
+		(at your option) any later version.
+
+		This program is distributed in the hope that it will be useful,
+		but WITHOUT ANY WARRANTY; without even the implied warranty of
+		MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+		GNU General Public License for more details.
+
+		You should have received a copy of the GNU General Public License
+		along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+	END LICENSE
+ */
+
+/*!
+		\file		pgx_18f4620.h
+		\version	0.5-0
+		\date		2002 - 2015
+		\brief		The private configuration file for the 18F4620 uController.
+		\author		Danilo Zannoni (AsYntote)
+		\author		Corrado Tumiati (SkyMatrix)
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
+					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
+					[ http://www.gnu.org/licenses/gpl-3.0.html ]
+		\attention	This is not a public file and therefore should not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+*/
+
 #ifndef _PGIMX_18F4620_PRIVATE_H_
 	#define _PGIMX_18F4620_PRIVATE_H_
 
-	// //---[ Internal Oscillator ]---
-	// #if defined( PGX_DOXYGEN )
-		// #undef		PGX_USE_INTERNAL_OSC
-		// #define		PGX_USE_INTERNAL_OSC		PGX_ENABLE
-	// #elif( PGX_ALL_MODULES_DISABLED == PGX_ENABLE ) && ( PGX_PROJECT_STATE == PGX_DEBUG )
-		// #undef		PGX_USE_INTERNAL_OSC
-		// #define		PGX_USE_INTERNAL_OSC		PGX_DISABLE
-	// #endif
-	// //-----------------------------------------------------
-	// #if( PGX_USE_INTERNAL_OSC == PGX_ENABLE )
-		// #include "pgim_int_osc.h"
-		// #ifdef _GIM_H_
-			// #pragma	config OSC = INTIO67					//!< Internal oscillator, port function OSC2 as RA6, OSC1 as RA7
-		// #endif
-		// #undef	PGX_CLOCK
-		// #define	PGX_CLOCK 8000000							// Re-define new oscillator frequency with PLL enabled ( 8MHz x 4 = 32 MHz )
-	// #endif
-
+	//---[ Internal Oscillator ]---
+	#if defined( PGX_DOXYGEN )
+		#undef		PGX_USE_INTERNAL_OSC
+		#define		PGX_USE_INTERNAL_OSC		PGX_ENABLE
+	#elif ( PGIMX_ALL_MODULES_DISABLED == PGX_ENABLE ) && ( PGX_PROJECT_STATE == PGX_DEBUG )
+		#undef		PGX_USE_INTERNAL_OSC
+		#define		PGX_USE_INTERNAL_OSC		PGX_DISABLE
+	#endif
+	
+	//-----------------------------------------------------
+	#if ( PGX_USE_INTERNAL_OSC == PGX_ENABLE )
+		#include "pgx_int_osc.h"
+		#ifdef _GIM_H_
+			#pragma	config OSC = INTIO67					//!< Internal oscillator, port function OSC2 as RA6, OSC1 as RA7
+		#endif
+		#undef	PGX_CLOCK_HZ
+		#define	PGX_CLOCK_HZ 8000000UL							// Re-define new oscillator frequency with PLL enabled ( 8MHz x 4 = 32 MHz )
+		#if	defined( _GIM_H_ ) && PGX_VERBOSE == PGX_ENABLE
+			#warning	PicGIMX >>> Core >>> Using INTERNAL oscillator ( PGX_CLOCK_HZ [Hz] )
+		#endif
+	#else
+		#if	defined( _GIM_H_ ) && PGX_VERBOSE == PGX_ENABLE
+			#warning	PicGIMX >>> Core >>> Using EXTERNAL oscillator ( PGX_CLOCK_HZ [Hz] )
+		#endif
+	#endif
+	//---[ END Internal Oscillator ]---
+	
+	
 	//---[ Public ]---
-	#include "./pgx_mcu/pgx_18f4620_public.h"		
+	#include "./pgx_mcu/pgx_18f4620_public.h"
+	//---[ END Public ]---
 					
-	// //---[ Extended Instructions Set ]--- SUPPORTED
-	// #ifdef _GIX_H_
-		// #if defined( __EXTENDED18__ )
-			// #pragma	config XINST = ON
-		// #else
-			// #pragma	config XINST = OFF
-		// #endif
-	// #endif	
+					
+	//---[ Extended Instructions Set ]--- SUPPORTED
+	#ifdef _GIM_H_
+		#if defined( __EXTENDED18__ )
+			#pragma	config XINST = ON
+			#if	( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Extended Instructions Set successful activated
+			#endif
+		#else
+			#pragma	config XINST = OFF
+			#if	( PGX_VERBOSE == PGX_ENABLE ) && ( PGX_SUGGESTION == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Hint >>> TRADITIONAL code activated but EXTENDED Instructions Set is available with this MCU. Keep on mind!
+			#endif
+		#endif
+	#endif	
+	//---[ END Extended Instructions Set ]---
+	
 	
 	//---[ Hardware Resources ]---
 	#define		PGX_PIN_NUMBER				40					//!<	The number of pins
 
 	#define		PGX_TCYCLEPERI				4					//!<	The number of cycles required for an instruction for the family PIC18
-	#define		PGX_MAX_OSC_FREQ			40000000			//!<	The maximum working frequency [Hz] for this specific processor
+	#define		PGX_MAX_OSC_FREQ_HZ				40000000UL				//!<	The maximum working frequency [Hz] for this specific processor
 	
 	#define		PGX_MAX_RAM					3986				//!<	The maximum amount of RAM				
 	#define		PGX_MAX_EEPROM				1024				//!<	If ( PGX_MAX_EEPROM == 0 ) there is no EEPROM memory
 	
-	#define		PGX_MCU_SUPPLY_VOLT_MAX		5500				//!<	The maximum power supply voltage [mV]
-	#define		PGX_MCU_SUPPLY_VOLT_MIN		2000				//!<	The minimum power supply voltage [mV]
+	#define		PGX_MCU_SUPPLY_MV_MAX		5500				//!<	The maximum power supply voltage [mV]
+	#define		PGX_MCU_SUPPLY_MV_MIN		2000				//!<	The minimum power supply voltage [mV]
 	
-	#define		PGX_ADC_RES_BITS			10					//!<	ADC resolution bits
+	#define		PGX_ADC_RES_BITS				10					//!<	ADC resolution bits
 	#define		PGX_ADC_RES_STEPS			1024				//!<	ADC resolution steps.
 	
 	#define		PGX_PWM_1_MODE				PGX_ENHANCED			//!<	Available mode: PGX_NONE, PGX_STANDARD or PGX_ENHANCED
 	#define		PGX_PWM_2_MODE				PGX_STANDARD			//!<	Available mode: PGX_NONE, PGX_STANDARD or PGX_ENHANCED
-	#define		PGX_PWM_FOSC_DIVIDER		4					//!<	Internal clock divider to drive timer
+	#define		PGX_PWM_FOSC_DIVIDER			4					//!<	Internal clock divider to drive timer
 	
 	#define		PGX_SERIAL_TX_TRIS			TRISCbits.TRISC6	//!<	Tx pin of USART port
 	#define		PGX_SERIAL_RX_TRIS			TRISCbits.TRISC7	//!<	Rx pin of USART port
 	
-	#define		PGX_SPI_SDO_TRIS			TRISCbits.TRISC5	//!<	SPI output; Set tris to '0' as output
-	#define		PGX_SPI_SDI_TRIS			TRISCbits.TRISC4	//!<	SPI input; Tris is automatically controlled by the SPI module
-	#define		PGX_SPI_SCK_TRIS			TRISCbits.TRISC3	//!<	SPI clock; Master mode: set tris to '0' as output; Slave mode: set tris to '1' as input;; Slave mode: set tris to '1' as input;
+	#define		PGX_SPI_SDO_TRIS				TRISCbits.TRISC5	//!<	SPI output; Set tris to '0' as output
+	#define		PGX_SPI_SDI_TRIS				TRISCbits.TRISC4	//!<	SPI input; Tris is automatically controlled by the SPI module
+	#define		PGX_SPI_SCK_TRIS				TRISCbits.TRISC3	//!<	SPI clock; Master mode: set tris to '0' as output; Slave mode: set tris to '1' as input;; Slave mode: set tris to '1' as input;
 	#define		PGX_SPI_SS_TRIS				TRISAbits.TRISA5	//!<	SPI slave-select
 	
-	#define		PGX_I2C_SDA_TRIS			TRISCbits.TRISC4	//!<	I2C data I/O
-	#define		PGX_I2C_SCL_TRIS			TRISCbits.TRISC3	//!<	I2C clock
+	#define		PGX_I2C_SDA_TRIS				TRISCbits.TRISC4	//!<	I2C data I/O
+	#define		PGX_I2C_SCL_TRIS				TRISCbits.TRISC3	//!<	I2C clock
 	
-	#define		PGX_HW_PIN_SERIAL_TX		25					//!<	Serial(Uart)transmission hardware pin number
+	// #define		PGX_HW_PIN_PGD_TRIS			TRISBbits.TRISB7	//!<	ICSP data
+	// #define		PGX_HW_PIN_PGC_TRIS			TRISBbits.TRISB6	//!<	ICSP clock
+	// #define		PGX_HW_PIN_PGM_TRIS			TRISBbits.TRISB5	//!<	ICSP lvp
+	// #define		PGX_HW_PIN_MCLR_TRIS			TRISEbits.TRISE3	//!<	Master-Clear (Reset)
+
+	// #define		PGX_HW_PIN_PGD_PORT			PORTBbits.RB7		//!<	ICSP data
+	// #define		PGX_HW_PIN_PGC_PORT			PORTBbits.RB6		//!<	ICSP clock
+	// #define		PGX_HW_PIN_PGM_PORT			PORTBbits.RB5		//!<	ICSP lvp
+	// #define		PGX_HW_PIN_VPP_PORT			PORTEbits.RE3		//!<	Master-Clear/Vpp (Reset)
+	
+	// #define		PGX_HW_PIN_PGD_LAT			LATBbits.LATB7		//!<	ICSP data
+	// #define		PGX_HW_PIN_PGC_LAT			LATBbits.LATB6		//!<	ICSP clock
+	// #define		PGX_HW_PIN_PGM_LAT			LATBbits.LATB5		//!<	ICSP lvp
+	// #define		PGX_HW_PIN_MCLR_LAT			LATEbits.LATE3		//!<	Master-Clear (Reset)
+
+	#define		PGX_HW_PIN_SERIAL_TX			25					//!<	Serial(Uart)transmission hardware pin number
 	#define		PGX_HW_PIN_SERIAL_TX_N		RC6					//!<	Serial(Uart)transmission hardware pin name
-	#define		PGX_HW_PIN_SERIAL_RX		26					//!<	Serial(Uart)reception hardware pin number
+	#define		PGX_HW_PIN_SERIAL_RX			26					//!<	Serial(Uart)reception hardware pin number
 	#define		PGX_HW_PIN_SERIAL_RX_N		RC7					//!<	Serial(Uart)reception hardware pin name
 	#define		PGX_HW_PIN_SPI_SDI			23					//!<	SPI Input hardware pin number
-	#define		PGX_HW_PIN_SPI_SDI_N		RC4					//!<	SPI Input hardware pin name
+	#define		PGX_HW_PIN_SPI_SDI_N			RC4					//!<	SPI Input hardware pin name
 	#define		PGX_HW_PIN_SPI_SDO			24					//!<	SPI Output hardware pin number
-	#define		PGX_HW_PIN_SPI_SDO_N		RC5					//!<	SPI Output hardware pin name
+	#define		PGX_HW_PIN_SPI_SDO_N			RC5					//!<	SPI Output hardware pin name
 	#define		PGX_HW_PIN_SPI_SCK			18					//!<	SPI Clock hardware pin number
-	#define		PGX_HW_PIN_SPI_SCK_N		RC3					//!<	SPI Clock hardware pin name
+	#define		PGX_HW_PIN_SPI_SCK_N			RC3					//!<	SPI Clock hardware pin name
 	#define		PGX_HW_PIN_SPI_SS			7					//!<	SPI Slave Select hardware pin number
 	#define		PGX_HW_PIN_SPI_SS_N			RA5					//!<	SPI Slave Select hardware pin name
 	#define		PGX_HW_PIN_IRQ_INT0			33					//!<	Event (IRQ) Int0 hardware pin number
@@ -87,13 +172,13 @@
 	
 	#define		PGX_RESET_POR				0b11110000			//!<	Power-On reset
 	#define		PGX_RESET_POR_MASK			0b11111111			//!<	Power-On reset mask
-	#define		PGX_RESET_RI				0b00000000			//!<	Reset instruction
+	#define		PGX_RESET_RI					0b00000000			//!<	Reset instruction
 	#define		PGX_RESET_RI_MASK			0b01000000			//!<	Reset instruction mask
 	#define		PGX_RESET_BOR				0b01110000			//!<	Brown-out reset
 	#define		PGX_RESET_BOR_MASK			0b01110100			//!<	Brown-out reset mask
 	#define		PGX_RESET_MCLR_PMRM			0b00100000			//!<	MCLR during power-managed Run Modes
-	#define		PGX_RESET_MCLR_PMRM_MASK	0b00100000			//!<	MCLR during power-managed Run Modes mask
-	#define		PGX_RESET_MCLR_PMISM		0b00100000			//!<	MCLR during power-managed Idle modes and Sleep mode
+	#define		PGX_RESET_MCLR_PMRM_MASK		0b00100000			//!<	MCLR during power-managed Run Modes mask
+	#define		PGX_RESET_MCLR_PMISM			0b00100000			//!<	MCLR during power-managed Idle modes and Sleep mode
 	#define		PGX_RESET_MCLR_PMISM_MASK	0b00110000			//!<	MCLR during power-managed Idle modes and Sleep mode mask
 	#define		PGX_RESET_WDT_FP_PMRM		0b00000000			//!<	WDT time-out during full power or power-managed Run mode
 	#define		PGX_RESET_WDT_FP_PMRM_MASK	0b00100000			//!<	WDT time-out during full power or power-managed Run mode mask
@@ -104,18 +189,18 @@
 	#define		PGX_RESET_SUR				0b00000001			//!<	Stack Underflow Reset (STVREN = 1)
 	#define		PGX_RESET_SUR_MASK			0b00000001			//!<	Stack Underflow Reset mask (STVREN = 1)
 	#define		PGX_RESET_WDT_PMISM			0b00000000			//!<	WDT time-out during power-managed Idle or Sleep modes
-	#define		PGX_RESET_WDT_PMISM_MASK	0b00110000			//!<	WDT time-out during power-managed Idle or Sleep modes mask
+	#define		PGX_RESET_WDT_PMISM_MASK		0b00110000			//!<	WDT time-out during power-managed Idle or Sleep modes mask
 	#define		PGX_RESET_INT_EXIT_PMM		0b00000000			//!<	Interrupt exit from power-managed modes
 	#define		PGX_RESET_INT_EXIT_PMM_MASK	0b00010000			//!<	Interrupt exit from power-managed modes mask
 	#define		PGX_RESET_POR				0b11110000			//!<	Power-On reset 
 	#define		PGX_RESET_POR_MASK			0b11111111			//!<	Power-On reset mask 
-	#define		PGX_RESET_RI				0b00000000			//!<	Reset instruction 
+	#define		PGX_RESET_RI					0b00000000			//!<	Reset instruction 
 	#define		PGX_RESET_RI_MASK			0b01000000			//!<	Reset instruction mask 
 	#define		PGX_RESET_BOR				0b01110000			//!<	Brown-out reset 
 	#define		PGX_RESET_BOR_MASK			0b01110100			//!<	Brown-out reset mask 
 	#define		PGX_RESET_MCLR_PMRM			0b00100000			//!<	MCLR during power-managed Run Modes 
-	#define		PGX_RESET_MCLR_PMRM_MASK	0b00100000			//!<	MCLR during power-managed Run Modes mask 
-	#define		PGX_RESET_MCLR_PMISM		0b00100000			//!<	MCLR during power-managed Idle modes and Sleep mode 
+	#define		PGX_RESET_MCLR_PMRM_MASK		0b00100000			//!<	MCLR during power-managed Run Modes mask 
+	#define		PGX_RESET_MCLR_PMISM			0b00100000			//!<	MCLR during power-managed Idle modes and Sleep mode 
 	#define		PGX_RESET_MCLR_PMISM_MASK	0b00110000			//!<	MCLR during power-managed Idle modes and Sleep mode mask 
 	#define		PGX_RESET_WDT_FP_PMRM		0b00000000			//!<	WDT time-out during full power or power-managed Run mode 
 	#define		PGX_RESET_WDT_FP_PMRM_MASK	0b00100000			//!<	WDT time-out during full power or power-managed Run mode mask 
@@ -126,12 +211,12 @@
 	#define		PGX_RESET_SUR				0b00000001			//!<	Stack Underflow Reset (STVREN = 1) 
 	#define		PGX_RESET_SUR_MASK			0b00000001			//!<	Stack Underflow Reset mask (STVREN = 1) 
 	#define		PGX_RESET_WDT_PMISM			0b00000000			//!<	WDT time-out during power-managed Idle or Sleep modes 
-	#define		PGX_RESET_WDT_PMISM_MASK	0b00110000			//!<	WDT time-out during power-managed Idle or Sleep modes mask 
+	#define		PGX_RESET_WDT_PMISM_MASK		0b00110000			//!<	WDT time-out during power-managed Idle or Sleep modes mask 
 	#define		PGX_RESET_INT_EXIT_PMM		0b00000000			//!<	Interrupt exit from power-managed modes 
 	#define		PGX_RESET_INT_EXIT_PMM_MASK	0b00010000			//!<	Interrupt exit from power-managed modes mask 
+	//---[ END Hardware Resources ]---
+
 #endif /* _PGIMX_18F4620_PRIVATE_H_ */
-
-
 
 /*!	\page		MCU_PIC18F4620 	PIC18F4620 : Settings
 
@@ -166,10 +251,10 @@
 				#define		PGX_TCYCLEPERI		4
 			\endcode
 			
-			\subsection		MAX_OSC_FREQ4620		PGX_MAX_OSC_FREQ
+			\subsection		MAX_OSC_FREQ4620		PGX_MAX_OSC_FREQ_HZ
 			Is the maximum working frequency for this specific MCU. This is  a constant.
 			\code
-				#define		PGX_MAX_OSC_FREQ		40.000
+				#define		PGX_MAX_OSC_FREQ_HZ		40000000UL
 			\endcode
 
 			\subsection		MAX_RAM4620		PGX_MAX_RAM
@@ -178,19 +263,19 @@
 				#define		PGX_MAX_RAM			3986
 			\endcode
 
-			\subsection		PSUPPLY4620_VMAX		PGX_MCU_SUPPLY_VOLT_MAX
-				Is the supply voltage of the MCU. This voltage is a reference for PicGIM but is not precise. \n
+			\subsection		PSUPPLY4620_VMAX		PGX_MCU_SUPPLY_MV_MAX
+				Is the supply voltage of the MCU. This voltage is a reference for PicGIMX but is not precise. \n
 				For the precise voltage refer to the datasheet from the previous chapter : \ref datasheet
 				\code
-					#define		PGX_MCU_SUPPLY_VOLT_MAX			5.50
+					#define		PGX_MCU_SUPPLY_MV_MAX			5500
 				\endcode
 
-			\subsection		PSUPPLY4620_VMIN		PGX_MCU_SUPPLY_VOLT_MIN
+			\subsection		PSUPPLY4620_VMIN		PGX_MCU_SUPPLY_MV_MIN
 				It is the minimum applicable power supply voltage of the MCU. \n
 				For the precise voltage to use, refer to the datasheet from the previous chapter : \ref datasheet
 				Also make sure that the voltage is enough for the clock frequency chosen.
 				\code
-					#define		PGX_MCU_SUPPLY_VOLT_MIN			2.00
+					#define		PGX_MCU_SUPPLY_MV_MIN			2000
 				\endcode
 				
 		\section	SXINST4620			Extended Instruction Code
@@ -201,12 +286,12 @@
 			\n \n
 			\image	html	xinst.jpg
 			\n \n
-			<b>PicGIM</b> will automatically choose the correct FUSE intercepting the flag from C18. \n \n
+			<b>PicGIMX</b> will automatically choose the correct FUSE intercepting the flag from C18. \n \n
 
 			In MPLAB X is not so simple but they are only need three steps.
 			Follow this step by step guide:	\ref getstartmpxhowtoxinst \n
 
-			\attention		Even if it is properly flagged check for Extended instruction code, MPLAB X will ignore it. \n
+			\attention		Even if the "Extended instruction code" check box is ticked, MPLAB X will ignore it. \n
 						It will be necessary, as well as to flag, the extended instruction code, manually force the definition of "__EXTENDED18__" in Compiler and Linker. \n
 						Here is the guide : \ref getstartmpxhowtoxins
 
@@ -217,13 +302,13 @@
 				#ifdef _GIM_H_
 					#if defined( __EXTENDED18__ )
 						#pragma	config XINST = ON
-						#if( PGX_VERBOSE == PGX_ENABLE )
-							#warning	PGX >>> Core >>> Extended Instructions Set successful activated
+						#if	( PGX_VERBOSE == PGX_ENABLE )
+							#warning	PicGIMX >>> Core >>> Extended Instructions Set successful activated
 						#endif
 					#else
 						#pragma	config XINST = OFF
-						#if( PGX_VERBOSE == PGX_ENABLE ) && ( PGX_SUGGESTION == PGX_ENABLE )
-							#warning	PGX >>> Core >>> Hint >>> TRADITIONAL code activated but EXTENDED Instructions Set is available with this MCU. Keep on mind!
+						#if	( PGX_VERBOSE == PGX_ENABLE ) && ( PGX_SUGGESTION == PGX_ENABLE )
+							#warning	PicGIMX >>> Core >>> Hint >>> TRADITIONAL code activated but EXTENDED Instructions Set is available with this MCU. Keep on mind!
 						#endif
 					#endif
 				#endif

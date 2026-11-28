@@ -1,69 +1,207 @@
-//
+/*
+	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
+
+	File name :		pgx_ezfuse.h
+	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
+	Author :		Danilo Zannoni (asyntote) - Corrado Tumiati (skymatrix)
+
+	Current Milestone :		0.5
+	Current version :		0.5-0
+	Since version :			0.1-0
+	Deprecated version :	This file is not deprecated.
+
+	START LICENSE	GPL	V3.0
+
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
+
+		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
+
+		This program is free software: you can redistribute it and/or modify
+		it under the terms of the GNU General Public License as published by
+		the Free Software Foundation, either version 3 of the License, or
+		(at your option) any later version.
+
+		This program is distributed in the hope that it will be useful,
+		but WITHOUT ANY WARRANTY; without even the implied warranty of
+		MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+		GNU General Public License for more details.
+
+		You should have received a copy of the GNU General Public License
+		along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+	END LICENSE
+ */
+
+ /*!
+		\file		pgx_ezfuse.h
+		\version	0.5-0
+		\date		2002 - 2015
+		\brief		To easily set the fuses to start a project.
+		\author		Danilo Zannoni (asyntote)
+		\author		Corrado Tumiati (skymatrix)
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
+					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
+					[ http://www.gnu.org/licenses/gpl-3.0.html ]
+		\attention	This is not a public file and therefore should not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+*/
+
 #ifndef _PGIMX_EZFUSE_H_
 	#define _PGIMX_EZFUSE_H_
-	//------------------------------------------------------------------------
-    #if defined( __18F2320 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F2320 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f2320.h"
-        #define		PGIMX_P18F2320
-    //------------------------------------------------------------------------
-    #elif defined( __18F2550 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F2550 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f2550.h"
-        #define		PGIMX_P18F2550
-    //------------------------------------------------------------------------
-    #elif defined( __18F2553 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F2553 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f2553.h"
-        #define		PGIMX_P18F2553
-    //------------------------------------------------------------------------
-    #elif defined( __18F4520 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F4520 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f4520.h"
-        #define		PGIMX_P18F4520
-    //------------------------------------------------------------------------
-    #elif defined( __18F4550 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F4550 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f4550.h"
-        #define		PGIMX_P18F4550
-    //------------------------------------------------------------------------
-    #elif defined( __18F4553 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F4553 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f4553.h"
-        #define		PGIMX_P18F4553
-    //------------------------------------------------------------------------
-    #elif defined( __18F4620 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F4620 as current mcu
-        #endif
-        #include "./pgx_mcu/pgx_18f4620.h"
-        #define		PGIMX_P18F4620
-    //------------------------------------------------------------------------
-    #elif defined( __18F97J60 )
-        #if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
-            #warning	PGX >>> Core >>> Set 18F97J60 as current mcu
-        #endif
-        #include "./pgx_mcu/pgim_18f97J60.h"
-        #define		PGIMX_P18F97J60
-    //------------------------------------------------------------------------
-    #else
-        #error	PGX >>> Core >>> MCU not supported by PGX...
-    #endif
+	
+	//-----------------------------------------------------
+		
+		#if defined( __18F2550 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F2550 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f2550.h"
+			#define		PGIMX_P18F2550
+		
+		#elif defined( __18F2320 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F2320 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f2320.h"
+			#define		PGIMX_P18F2320
+		
+		#elif defined( __18F4620 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4620 as current mcu
+			#endif
+			#include "./pgx_mcu/pgx_18f4620.h"
+			#define		PGIMX_P18F4620
+		
+		#elif defined( __18F4550 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4550 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4550.h"
+			#define		PGIMX_P18F4550
+		
+		#elif defined( __18F4553 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4553 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4553.h"
+			#define		PGIMX_P18F4553
+		
+		#elif defined( __18F2553 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F2553 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f2553.h"
+			#define		PGIMX_P18F2553
+			
+		#elif defined( __18F97J60 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F97J60 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f97J60.h"
+			#define		PGIMX_P18F97J60
+			
+		#elif defined( __18F4520 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4520 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4520.h"
+			#define		PGIMX_P18F4520
+
+		#elif defined( __18F14K50 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F14K50 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f14k50.h"
+			#define		PGIMX_P18F14K50
+
+		#else
+			#error	PicGIMX >>> Core >>> !!!!!! MCU NOT SUPPORTED BY PICGIM. SORRY !!!!!!
+		#endif
+
+	//-----------------------------------------------------	//kmod add section for xc8
+/* 	#if defined( __XC8 ) 
+		
+		#if defined( _18F2550 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F2550 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f2550.h"
+			#define		PGIMX_P18F2550
+		
+		#elif defined( _18F2320 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F2320 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f2320.h"
+			#define		PGIMX_P18F2320
+		
+		#elif defined( _18F4620 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4620 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4620.h"
+			#define		PGIMX_P18F4620
+		
+		#elif defined( _18F4550 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4550 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4550.h"
+			#define		PGIMX_P18F4550
+		
+		#elif defined( _18F4553 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4553 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4553.h"
+			#define		PGIMX_P18F4553
+		
+		#elif defined( _18F2553 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F2553 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f2553.h"
+			#define		PGIMX_P18F2553
+			
+		#elif defined( _18F97J60 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F97J60 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f97J60.h"
+			#define		PGIMX_P18F97J60
+			
+		#elif defined( _18F4520 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 18F4520 as current mcu
+			#endif
+			#include ".\pgx_mcu\pgx_18f4520.h"
+			#define		PGIMX_P18F4520
+			
+		#else
+			#error	PicGIMX >>> Core >>> !!!!!! MCU NOT SUPPORTED BY PICGIM. SORRY !!!!!!
+		#endif
+	#endif */
+	
+	//-----------------------------------------------------
+	#if defined( __24CXX ) 
+		#if defined( __24FJ256GB110 )
+			#if	defined ( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Set 24FJ256GB110 as current cpu
+			#endif
+
+			#define		PGIMX_P24FJ256GB110
+		#else
+			//	#error	PicGIMX >>> Core >>> !!!!!! MCU NOT SUPPORTED BY PICGIM. SORRY !!!!!!
+		#endif
+	#endif
+
+	//-----------------------------------------------------
+	#if defined( __24CXX ) 
+		#include <p24cxxx.h>
+	#endif
+
 #endif /* _PGIMX_EZFUSE_H_ */
-
-
 
 /*!	
 	\page	SWC_EzFuse			Easy FUSE settingss
@@ -76,9 +214,9 @@
 		\endcode
 
 		<b>EzFuse</b> is an easy way to configure the fuse and the basic parameters to start a project in a very short time. \n
-		If you still do not know the modules of \a PicGIM then read this section specifies : \ref WPC_module
+		If you still do not know the modules of \a PicGIMX then read this section specifies : \ref WPC_module
 
-		\attention	This is  the only one COMPULSORY module so you can not disable it. \n
+		\attention	This is the only COMPULSORY module, so you cannot disable it. \n
 					But it will be possible to do it from the first release of the next MileStone 1.0 .
 
 	\section		HOWezmp8		MPLAB 8 : How to select the microcontroller
@@ -98,10 +236,10 @@
 		\image	html	cpuselecting.jpg
 		\n \n
 
-		<b>PicGIM</b> does not support all MCU listed but only a few. The list of supported MCU is constantly updated. \n
-		<b>PicGIM</b> is an open source project so you can add yourself a specific MCU. \n \n
+		<b>PicGIMX</b> does not support all MCU listed but only a few. The list of supported MCU is constantly updated. \n
+		<b>PicGIMX</b> is an open source project so you can add yourself a specific MCU. \n \n
 
-		Here you can refer to the specifications for the \a MCU supported by \a PicGIM : \subpage cpu
+		Here you can refer to the specifications for the \a MCU supported by \a PicGIMX : \subpage cpu
 
 	\section		HOWezmpx		MPLAB X : How to select the microcontroller
 
@@ -119,23 +257,23 @@
 		From the drop down menu you can choose the desired MCU. \n \n
 		\n \n
 
-		<b>PicGIM</b> does not support all MCU listed but only a few. The list of supported MCU is constantly updated. \n
-		<b>PicGIM</b> is an open source project so you can add yourself a specific MCU. \n \n
+		<b>PicGIMX</b> does not support all MCU listed but only a few. The list of supported MCU is constantly updated. \n
+		<b>PicGIMX</b> is an open source project so you can add yourself a specific MCU. \n \n
 
-		Here you can refer to the specifications for the \a MCU supported by \a PicGIM : \subpage cpu
+		Here you can refer to the specifications for the \a MCU supported by \a PicGIMX : \subpage cpu
 
 
-	\section	SCM_cpu		Supported MCU by PicGIM
+	\section	SCM_cpu		Supported MCU by PicGIMX
 
 		\htmlonly <hr> \endhtmlonly
 		\endcode
 
-		These are the MCU currently supported by PicGIM. As already mentioned, the list is constantly updated. \n \n
-		Check on http://www.gkript.org PicGIM that is always the latest version. \n
-		As mentioned above, you can create your own support for one another MCU or request support PicGIM developers. \n \n
+		These are the MCU currently supported by PicGIMX. As already mentioned, the list is constantly updated. \n \n
+		Check on http://www.gkript.org PicGIMX that is always the latest version. \n
+		As mentioned above, you can create your own support for one another MCU or request support PicGIMX developers. \n \n
 
-		\attention	Here a link to the file : \ref pgim_ezfuse.h \n
-					This is not a file defined as public and therefore would not be edited. \n
+		\attention	Here is a link to the file: \ref pgx_ezfuse.h \n
+					This is not a public file and therefore should not be edited. \n
 					We suggest that you edit this file only if necessary and only if you know what you are doing.
 			
 			\subpage	MCU_PIC18F97J60	\n

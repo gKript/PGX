@@ -1,0 +1,521 @@
+/*
+	picgim_modern.css  -  PicGIM documentation, modern skin for Doxygen 1.18
+
+	Loaded AFTER doxygen.css through HTML_EXTRA_STYLESHEET, so it only overrides the stock
+	theme (it does not replace it). Light theme in "html", dark theme in "html.dark-mode"
+	(HTML_COLORSTYLE = TOGGLE adds the sun/moon button).
+
+	Palette taken from the We.DOC logo:  navy #1c2b5e  /  electric blue #2f6fed
+*/
+
+/* ===================================================================== light theme */
+html {
+	/* page base colors */
+	--page-background-color: #ffffff;
+	--page-foreground-color: #1b2333;
+	--page-link-color: #2457d6;
+	--page-visited-link-color: #2457d6;
+	--page-external-link-color: #1d4ec0;
+
+	/* index */
+	--index-odd-item-bg-color: #f6f8fc;
+	--index-even-item-bg-color: #ffffff;
+	--index-header-color: #1b2333;
+	--index-separator-color: #e3e8f2;
+
+	/* header */
+	--header-background-color: #f7f9fd;
+	--header-separator-color: #e1e7f3;
+	--group-header-separator-color: #dbe3f3;
+	--group-header-color: #1c2b5e;
+
+	--footer-foreground-color: #5b6781;
+	--citation-label-color: #1c2b5e;
+
+	--title-background-color: #ffffff;
+	--title-separator-color: #e1e7f3;
+
+	--blockquote-background-color: #f4f7fd;
+	--blockquote-border-color: #7aa2f7;
+
+	--scrollbar-thumb-color: #c9d3e6;
+	--scrollbar-background-color: #f4f6fb;
+
+	--icon-background-color: #2f6fed;
+	--icon-foreground-color: #ffffff;
+	--icon-folder-open-fill-color: #cfdcfb;
+	--icon-folder-fill-color: #e2eafd;
+	--icon-folder-border-color: #3b62c9;
+	--icon-doc-fill-color: #e8eefc;
+	--icon-doc-border-color: #3b62c9;
+
+	/* brief member declaration list */
+	--memdecl-background-color: #f8faff;
+	--memdecl-foreground-color: #4a5569;
+	--memdecl-template-color: #2457d6;
+	--memdecl-border-color: #e4eaf6;
+
+	/* detailed member list */
+	--memdef-border-color: #cdd8ee;
+	--memdef-title-background-color: #e9effb;
+	--memdef-proto-background-color: #f1f5fd;
+	--memdef-proto-text-color: #1c2b5e;
+	--memdef-param-name-color: #b4452f;
+	--memdef-template-color: #2457d6;
+
+	/* tables */
+	--table-cell-border-color: #cbd5ea;
+	--table-header-background-color: #1c2b5e;
+	--table-header-foreground-color: #ffffff;
+
+	/* labels */
+	--label-background-color: #2f6fed;
+	--label-left-top-border-color: #2559c9;
+	--label-right-bottom-border-color: #b7c9f5;
+	--label-foreground-color: #ffffff;
+
+	/* navigation bar / tree / menu */
+	--nav-background-color: #f7f9fd;
+	--nav-foreground-color: #1c2b5e;
+	--nav-border-color: #e1e7f3;
+	--nav-breadcrumb-separator-color: #cdd7ec;
+	--nav-breadcrumb-active-bg: #eaf0fc;
+	--nav-breadcrumb-color: #1c2b5e;
+	--nav-splitbar-bg-color: #e6ebf6;
+	--nav-splitbar-handle-color: #aebddf;
+	--nav-text-normal-color: #26324d;
+	--nav-menu-button-color: #1c2b5e;
+	--nav-menu-background-color: #ffffff;
+	--nav-menu-foreground-color: #3b4660;
+	--nav-menu-active-bg: #e8effd;
+	--nav-menu-active-color: #2457d6;
+	--nav-arrow-color: #aebddf;
+	--nav-arrow-selected-color: #2f6fed;
+
+	/* sync icon */
+	--sync-icon-border-color: #dbe3f3;
+	--sync-icon-background-color: #f7f9fd;
+	--sync-icon-selected-background-color: #eaf0fc;
+	--sync-icon-color: #aebddf;
+	--sync-icon-selected-color: #2f6fed;
+
+	/* table of contents */
+	--toc-background-color: #f6f8fd;
+	--toc-border-color: #e1e7f3;
+	--toc-header-color: #2457d6;
+
+	/* local tokens of this skin */
+	--pg-accent: #2f6fed;
+	--pg-accent-soft: rgba(47, 111, 237, .12);
+	--pg-radius: 12px;
+	--pg-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .06);
+	--pg-shadow-pop: 0 14px 36px rgba(15, 23, 42, .20);
+	--pg-code-bg: #f6f8fc;
+	--pg-muted: #5b6781;
+	--pg-canvas: #f1f4fa;
+	--pg-surface: #ffffff;
+	--pg-card-border: #e1e7f3;
+}
+
+/* ====================================================================== dark theme */
+html.dark-mode {
+	color-scheme: dark;
+
+	--page-background-color: #0e1320;
+	--page-foreground-color: #d4dae7;
+	--page-link-color: #8db1ff;
+	--page-visited-link-color: #8db1ff;
+	--page-external-link-color: #a5c0ff;
+
+	--index-odd-item-bg-color: #131a2b;
+	--index-even-item-bg-color: #0e1320;
+	--index-header-color: #e6ebf5;
+	--index-separator-color: #263250;
+
+	--header-background-color: #0b101c;
+	--header-separator-color: #1b2540;
+	--group-header-separator-color: #223056;
+	--group-header-color: #9db8f5;
+
+	--footer-foreground-color: #7f8db0;
+	--citation-label-color: #9db8f5;
+
+	--title-background-color: #0b101c;
+	--title-separator-color: #1f2a45;
+
+	--blockquote-background-color: #131b2f;
+	--blockquote-border-color: #35508f;
+
+	--scrollbar-thumb-color: #2c3a5e;
+	--scrollbar-background-color: #0b101c;
+
+	--icon-background-color: #4b78e6;
+	--icon-foreground-color: #ffffff;
+	--icon-folder-open-fill-color: #2a3a66;
+	--icon-folder-fill-color: #1d2849;
+	--icon-folder-border-color: #6f93ec;
+	--icon-doc-fill-color: #1d2849;
+	--icon-doc-border-color: #6f93ec;
+
+	--memdecl-background-color: #121a2c;
+	--memdecl-foreground-color: #9aa7c2;
+	--memdecl-template-color: #8db1ff;
+	--memdecl-border-color: #1f2b49;
+
+	--memdef-border-color: #2a3a62;
+	--memdef-title-background-color: #172140;
+	--memdef-proto-background-color: #121a2e;
+	--memdef-proto-text-color: #cdd8f5;
+	--memdef-param-name-color: #e8a07f;
+	--memdef-template-color: #8db1ff;
+
+	--table-cell-border-color: #2a3a62;
+	--table-header-background-color: #1b2a5c;
+	--table-header-foreground-color: #ffffff;
+
+	--label-background-color: #3a64d8;
+	--label-left-top-border-color: #4b78e6;
+	--label-right-bottom-border-color: #1d2f66;
+	--label-foreground-color: #ffffff;
+
+	--nav-background-color: #0b101c;
+	--nav-foreground-color: #9db8f5;
+	--nav-border-color: #1f2a45;
+	--nav-breadcrumb-separator-color: #2a3a62;
+	--nav-breadcrumb-active-bg: #172140;
+	--nav-breadcrumb-color: #9db8f5;
+	--nav-splitbar-bg-color: #1b2540;
+	--nav-splitbar-handle-color: #3a4d7c;
+	--nav-text-normal-color: #c6d2ee;
+	--nav-menu-button-color: #9db8f5;
+	--nav-menu-background-color: #121a2c;
+	--nav-menu-foreground-color: #c6d2ee;
+	--nav-menu-active-bg: #1b2850;
+	--nav-menu-active-color: #8db1ff;
+	--nav-arrow-color: #3a4d7c;
+	--nav-arrow-selected-color: #6f93ec;
+
+	--sync-icon-border-color: #223056;
+	--sync-icon-background-color: #0b101c;
+	--sync-icon-selected-background-color: #172140;
+	--sync-icon-color: #3a4d7c;
+	--sync-icon-selected-color: #6f93ec;
+
+	--toc-background-color: #101728;
+	--toc-border-color: #1f2a45;
+	--toc-header-color: #8db1ff;
+
+	--pg-accent: #6f93ec;
+	--pg-accent-soft: rgba(111, 147, 236, .16);
+	--pg-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 14px rgba(0, 0, 0, .30);
+	--pg-shadow-pop: 0 14px 36px rgba(0, 0, 0, .55);
+	--pg-code-bg: #121a2c;
+	--pg-muted: #8f9cbc;
+	--pg-canvas: #090d16;
+	--pg-surface: #111a2c;
+	--pg-card-border: #1f2b47;
+}
+
+/* ===================================================================== base typography */
+html { scroll-behavior: smooth; }
+
+body, table, div, p, dl {
+	font-size: 15px;
+	line-height: 1.65;
+}
+
+::selection { background: var(--pg-accent-soft); }
+
+a { transition: color .15s ease; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+h1, h2, h3, h4 { color: var(--group-header-color); letter-spacing: -.01em; }
+
+/* ===================================================================== header */
+#titlearea {
+	padding: 14px 26px;
+	background: linear-gradient(180deg, var(--title-background-color) 0%, var(--header-background-color) 100%);
+	border-bottom: 1px solid var(--title-separator-color);
+	box-shadow: inset 0 -3px 0 0 var(--pg-accent);
+}
+
+#projectlogo img {
+	max-height: 50px;
+	padding-right: 16px;
+}
+html.dark-mode #projectlogo img {          /* the logo has dark lettering: give it a light plate */
+	background: #ffffff;
+	border-radius: 10px;
+	padding: 4px 10px;
+	margin-right: 16px;
+}
+
+#projectname {
+	font-size: 26px;
+	font-weight: 750;
+	letter-spacing: -.015em;
+	color: var(--group-header-color);
+}
+#projectnumber {                            /* version as a pill */
+	display: inline-block;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .02em;
+	padding: 2px 10px;
+	margin-left: 10px;
+	border-radius: 999px;
+	background: var(--pg-accent);
+	color: #ffffff;
+	vertical-align: middle;
+}
+#projectbrief {
+	font-size: 13px;
+	font-weight: 400;
+	margin-top: 2px;
+	color: var(--pg-muted);
+}
+
+/* ===================================================================== top menu */
+#main-menu { padding: 4px 10px; }
+
+#main-menu a,
+#main-menu a:active,
+#main-menu a:focus,
+#main-menu a:hover {
+	font-family: var(--font-family-normal);
+	font-weight: 500;
+	letter-spacing: .01em;
+	border-radius: 8px;
+	transition: background-color .15s ease, color .15s ease;
+}
+#main-menu a:hover,
+#main-menu a.highlighted {
+	background-color: var(--nav-menu-active-bg);
+	color: var(--nav-menu-active-color);
+}
+#main-menu a.current { color: var(--pg-accent); }
+
+/* dropdown */
+#main-menu ul {
+	border: 1px solid var(--nav-border-color);
+	border-radius: var(--pg-radius);
+	box-shadow: var(--pg-shadow-pop);
+	padding: 6px;
+	background: var(--nav-menu-background-color);
+}
+#main-menu ul a,
+#main-menu ul a:active,
+#main-menu ul a:focus,
+#main-menu ul a:hover {
+	border-left: 0;
+	padding: 0 18px 0 14px;
+	border-radius: 8px;
+	background-color: transparent;
+}
+#main-menu ul a:hover { background-color: var(--nav-menu-active-bg); }
+
+/* ===================================================================== page title strip */
+div.header {
+	background: var(--header-background-color);
+	border-bottom: 1px solid var(--header-separator-color);
+}
+div.headertitle { padding: 12px 18px 10px 18px; }
+div.title {
+	font-size: 26px;
+	font-weight: 700;
+	letter-spacing: -.015em;
+	color: var(--group-header-color);
+}
+
+/* ===================================================================== content */
+div.contents { margin: 18px 26px 30px 26px; }
+
+h2.groupheader {
+	font-size: 19px;
+	font-weight: 700;
+	margin-top: 30px;
+	padding-bottom: 6px;
+	border-bottom: 2px solid var(--group-header-separator-color);
+}
+
+/* member boxes */
+div.memitem {
+	border-radius: var(--pg-radius);
+	box-shadow: var(--pg-shadow);
+	overflow: hidden;
+}
+div.memproto, table.memname { border-radius: var(--pg-radius) var(--pg-radius) 0 0; }
+div.memdoc { border-radius: 0 0 var(--pg-radius) var(--pg-radius); }
+
+/* code */
+div.fragment, pre.fragment {
+	background: var(--pg-code-bg);
+	border: 1px solid var(--memdef-border-color);
+	border-radius: 10px;
+	padding: 10px 14px;
+	box-shadow: var(--pg-shadow);
+}
+div.line, pre.fragment, code, tt {
+	font-family: var(--font-family-monospace);
+	font-size: 13px;
+}
+code, tt {
+	background: var(--pg-accent-soft);
+	border-radius: 5px;
+	padding: 1px 5px;
+}
+
+/* tables */
+table.doxtable, table.markdownTable {
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--table-cell-border-color);
+	border-radius: 10px;
+	overflow: hidden;
+}
+table.doxtable th, table.markdownTable th { font-weight: 600; letter-spacing: .01em; }
+table.doxtable td, table.markdownTable td { border-color: var(--table-cell-border-color); }
+
+/* indexes (data structures, files, ...) */
+div.directory {
+	border: 1px solid var(--index-separator-color);
+	border-radius: 10px;
+	overflow: hidden;
+}
+.directory td.desc { border-left-color: var(--index-separator-color); }
+.directory tr:hover { background-color: var(--pg-accent-soft); }
+
+/* table of contents card */
+div.toc {
+	border-radius: var(--pg-radius);
+	box-shadow: var(--pg-shadow);
+}
+
+/* blockquotes and notes */
+blockquote { border-radius: 0 10px 10px 0; }
+
+/* images never overflow the page */
+div.contents img { max-width: 100%; height: auto; }
+
+/* ===================================================================== footer */
+#nav-path ul { border-top: 1px solid var(--nav-border-color); }
+li.footer, address.footer, .footer {
+	font-size: 12px;
+	color: var(--footer-foreground-color);
+}
+img.footer { vertical-align: middle; }
+
+/* ===================================================================== small screens */
+@media (max-width: 720px) {
+	#titlearea { padding: 10px 14px; }
+	#projectname { font-size: 21px; }
+	div.contents { margin: 12px 14px 24px 14px; }
+}
+
+/* ===================================================================== motion preferences */
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	* { transition: none !important; }
+}
+/* ===================================================================== GitHub tickets (generated by gen_tickets.ps1) */
+.pg-tickets h3.pg-ms {
+	margin: 26px 0 8px 0;
+	font-size: 17px;
+}
+.pg-tickets h3.pg-ms small { font-weight: 500; color: var(--pg-muted); }
+.pg-tickets table.doxtable { width: 100%; margin-bottom: 6px; }
+.pg-tickets table.doxtable td:first-child { white-space: nowrap; font-weight: 600; }
+.pg-label {
+	display: inline-block;
+	font-size: 11.5px;
+	line-height: 1.5;
+	padding: 0 9px;
+	margin: 1px 2px 1px 0;
+	border-radius: 999px;
+	border: 1px solid var(--c, var(--pg-accent));
+	background: color-mix(in srgb, var(--c, var(--pg-accent)) 14%, transparent);
+	color: var(--page-foreground-color);
+	white-space: nowrap;
+}
+/* ===================================================================== section cards (postprocess_cards.ps1) */
+body:has(section.pg-card) #doc-content { background: var(--pg-canvas); }
+body:has(section.pg-card) div.contents { margin-top: 0; padding-top: 22px; }
+
+section.pg-card {
+	background: var(--pg-surface);
+	border: 1px solid var(--pg-card-border);
+	border-radius: 14px;
+	padding: 4px 28px 20px 28px;
+	margin: 0 0 24px 0;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 22px -12px rgba(15, 23, 42, .28);
+	transition: box-shadow .2s ease, transform .2s ease;
+}
+section.pg-card:hover {
+	box-shadow: 0 2px 4px rgba(15, 23, 42, .08), 0 18px 30px -14px rgba(15, 23, 42, .38);
+	transform: translateY(-1px);
+}
+html.dark-mode section.pg-card {
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 14px 26px -14px rgba(0, 0, 0, .75);
+}
+html.dark-mode section.pg-card:hover {
+	box-shadow: 0 2px 4px rgba(0, 0, 0, .5), 0 20px 34px -14px rgba(0, 0, 0, .9);
+}
+section.pg-card > h1:first-child {
+	margin: 18px 0 12px 0;
+	padding-bottom: 8px;
+	font-size: 21px;
+	border-bottom: 1px solid var(--pg-card-border);
+}
+section.pg-card h2.doxsection { margin-top: 22px; font-size: 17px; }
+section.pg-card > :last-child { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+	section.pg-card, section.pg-card:hover { transition: none; transform: none; }
+}
+@media (max-width: 720px) {
+	section.pg-card { padding: 2px 16px 16px 16px; border-radius: 10px; }
+}
+/* ===================================================================== left navigation tree */
+/* The tree is built by navtree.js: #nav-tree > #nav-tree-contents > ul > li > div.item > span.arrow + span.label.
+   The indentation is set inline on span.arrow by the script: do not touch padding/width of .arrow. */
+#nav-tree {
+	background: var(--nav-background-color);
+	border-right: 1px solid var(--pg-card-border);
+}
+body:has(section.pg-card) #nav-tree { background: var(--pg-canvas); }
+
+#nav-tree-contents { margin: 0; padding: 22px 10px 28px 12px; }
+
+#nav-tree .item {
+	margin: 1px 0;
+	padding: 0 10px 0 4px;
+	border-radius: 9px;
+	transition: background-color .15s ease;
+}
+#nav-tree .item:hover { background-color: var(--nav-menu-active-bg); }
+
+#nav-tree .label {
+	font: 500 13.5px/30px var(--font-family-normal);
+}
+#nav-tree .label a,
+#nav-tree .label a:visited { color: var(--nav-text-normal-color); transition: color .15s ease; }
+#nav-tree .label a:hover { color: var(--pg-accent); }
+
+/* current page: soft pill with an accent bar (the script marks both the row and its label as .selected) */
+#nav-tree .selected {
+	background-color: var(--pg-accent-soft);
+	border-radius: 9px;
+}
+#nav-tree .selected .selected { background: none; box-shadow: none; }
+#nav-tree .item.selected { box-shadow: inset 3px 0 0 var(--pg-accent); }
+#nav-tree .selected a,
+#nav-tree .selected a:visited { color: var(--pg-accent); font-weight: 650; }
+
+div.nav-sync-icon { border-radius: 7px; }
+
+/* "on this page" outline on the right */
+#page-nav { border-left: 1px solid var(--pg-card-border); }
+body:has(section.pg-card) #page-nav { background: var(--pg-canvas); }
+ul.page-outline { margin: 14px 8px 8px 8px; }
+ul.page-outline div.item { font: 500 13px/28px var(--font-family-normal); }
+ul.page-outline li.vis { background-color: var(--pg-accent-soft); border-radius: 8px; }

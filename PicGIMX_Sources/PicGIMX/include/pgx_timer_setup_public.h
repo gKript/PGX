@@ -12,8 +12,8 @@
 
 	START LICENSE	GPL	V3.0
 
-		PicGIM is a "modular library from scratch".
-		PicGIM is developed to work with PIC18F (R) MCU family only.
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
 
 		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
 
@@ -40,8 +40,8 @@
 		\brief		TIMER module configuration public file.
 		\author		Danilo Zannoni (asyntote)
 		\author		Corrado Tumiati (skymatrix)
-		\copyright	PicGIM is part of the We.PIC project. \n
-					PicGIM is released under the terms of the GNU General Public License V3. \n
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
 					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
 					[ http://www.gnu.org/licenses/gpl-3.0.html ]
 		\attention	This file is defined as public and therefore must be edited for proper configuration of the library.
@@ -54,8 +54,8 @@
 		//-------------------------------------------------------------------------------------------------------------
 		//		T I M E R   E N A B L I N G
 		//-------------------------------------------------------------------------------------------------------------
-		#define PGX_TIMER_0					PGX_ENABLE_1_SHOT		//!< Must be: PGX_DISABLE || PGX_ENABLE_1_SHOT || PGX_ENABLE_LOOP
-		#define PGX_TIMER_1					PGX_DISABLE		//!< Must be: PGX_DISABLE || PGX_ENABLE_1_SHOT || PGX_ENABLE_LOOP
+		#define PGIMX_TIMER_0					PGX_DISABLE		//!< Must be: PGX_DISABLE || PGX_ENABLE_1_SHOT || PGX_ENABLE_LOOP
+		#define PGIMX_TIMER_1					PGX_DISABLE		//!< Must be: PGX_DISABLE || PGX_ENABLE_1_SHOT || PGX_ENABLE_LOOP
 	
 		//-------------------------------------------------------------------------------------------------------------
 		//		P A R A M E T E R S
@@ -64,6 +64,6 @@
 		#define PGX_TIMER_1_DELAY_TRIM			299				//!< Set the correct value of delay in uSec resulting from test
 		
 	#endif
-#endif
+#endif /* _PGIMX_TIMER_SETUP_PUBLIC_H_ */
  
  

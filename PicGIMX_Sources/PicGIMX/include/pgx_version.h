@@ -1,23 +1,85 @@
-//
+/*
+	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
+
+	File name :		pgx_version.h
+	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
+	Author :		Danilo Zannoni (asyntote) - Corrado Tumiati (skymatrix)
+
+	Current Milestone :		0.5
+	Current version :		0.5-0
+	Since version :			0.1-0
+	Deprecated version :	This file is not deprecated.
+
+	START LICENSE	GPL	V3.0
+
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
+
+		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
+
+		This program is free software: you can redistribute it and/or modify
+		it under the terms of the GNU General Public License as published by
+		the Free Software Foundation, either version 3 of the License, or
+		(at your option) any later version.
+
+		This program is distributed in the hope that it will be useful,
+		but WITHOUT ANY WARRANTY; without even the implied warranty of
+		MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+		GNU General Public License for more details.
+
+		You should have received a copy of the GNU General Public License
+		along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+	END LICENSE
+ */
+
+ /*!
+		\file		pgx_version.h
+		\version	0.5-0
+		\date		2002 - 2015
+		\brief		The defines with the current version of PicGIMX.
+		\author		Danilo Zannoni (asyntote)
+		\author		Corrado Tumiati (skymatrix)
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
+					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
+					[ http://www.gnu.org/licenses/gpl-3.0.html ]
+		\attention	This is not a file defined as public and therefore would not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+*/
+
 #ifndef _PGIMX_VERSION_H_
 	#define _PGIMX_VERSION_H_
-    //========================================================================
-    //  P G X   P R O J E C T   V E R S I O N
-    //========================================================================
-	#define PGX_VERSION_STATE				"rel"       					//!< \b "rel" for release or \b "dev" for devel
-	//------------------------------------------------------------------------
-	#define	PGX_MAJOR						0								//!<	Major version of PicGIM
-	#define	PGX_MINOR						1								//!<	Minor version of PicGIM
-	#define PGX_SUBMINOR					004								//!<	Subminor version of PicGIM
-	//------------------------------------------------------------------------
-	#define PGX_VERSION						"0.1-004" 						//!<	String for the current version of Gim	*/
-	#define	PGX_MILESTONE					"0.1"							//!<	Relative Milestone
-    //========================================================================
+
+	#include "pgx_define.h"
+	#include "pgx_project_setup_public.h"
+
+	#define PGX_VERSION_STATE				"rel"       //!< \b "rel" for release or \b "dev" for devel
+
+	#define	PGX_MAJOR						0			//!<	The major version of PicGIMX
+	#define	PGX_MINOR						6			//!<	The minor version of PicGIMX
+	#define PGX_SUBMINOR						0			//!<	The subminor version of PicGIMX
+
+	#define PGX_VERSION						"0.6-0" 	//!<	The string for the current version of Gim	*/
+	#define	PGX_MILESTONE					"0.6"		//!<	The relative Milestone
+
+//		#if ( PGX_VERSION_UTILS == PGX_ENABLE )
+//			#include "pgx_custom_type.h"
+//			#define PGX_VERCHECK     0 ## 4 ## 1
+//			_pgx_Uint8   pgx_check_version	( _pgx_Uint8 maj , _pgx_Uint8 min , _pgx_Uint8 sub );
+//		#endif
+
+	#if defined( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
+		#warning	PicGIMX >>> Core >>> Version PGX_VERSION : Milestone PGX_MILESTONE : State PGX_VERSION_STATE
+		#if ( PGX_SUGGESTION == PGX_ENABLE )
+			#warning	PicGIMX >>> Message >>> Hint >>> Check periodically on www.gkript.org if you are using the latest PicGIMX released!
+		#endif
+	#endif
+	
 #endif /* _PGIMX_VERSION_H_ */
 
-/*!	\page	SWC_version			The PicGIM version
+/*!	\page	SWC_version			The PicGIMX version
 
-		This module contains the definitions for the version of \b PicGIM. \n
+		This module contains the definitions for the version of \b PicGIMX. \n
 		If you want to change the verbosity level you need to change \ref PGX_VERBOSE in the \ref pgx_project_setup_public.h \n \n
 	 
  	
@@ -25,6 +87,9 @@
 
 	\attention	Here a link to the file : \ref pgx_version.h \n This is not a file defined as public and therefore would not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
 */
+
+
+
 
 /*!
 	\page	LicenseGPLV3		Gnu license
@@ -1170,6 +1235,7 @@
 			to permit their use in free software.
 			</p>
 		\endhtmlonly
- */ 
+
+ */
 
 

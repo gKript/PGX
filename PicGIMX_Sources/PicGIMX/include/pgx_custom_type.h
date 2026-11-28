@@ -1,173 +1,224 @@
-//
-#ifndef _PGIMX_CUSTOM_TYPE_H_
-	#define _PGIMX_CUSTOM_TYPE_H_
-	//------------------------------------------------------------------------
-	#define	_pgx_Font						const _pgx_Uint8
-	//------------------------------------------------------------------------
-	typedef enum _BOOL { FALSE = 0 , TRUE } BOOL;
-	typedef BOOL							_pgx_bool;
-	//------------------------------------------------------------------------
-	typedef char							_pgx_int8;
-	typedef unsigned char					_pgx_Uint8;
-	typedef int								_pgx_int16;
-	typedef unsigned int					_pgx_Uint16;
-    typedef __int24							_pgx_int24;     //not standard
-    typedef __uint24						_pgx_Uint24;	//not standard
-	typedef long							_pgx_int32;
-	typedef unsigned long					_pgx_Uint32;
-	typedef float							_pgx_float;
-	//------------------------------------------------------------------------
-	typedef	char *							_pgx_buffer;
-	typedef	unsigned char *					_pgx_Ubuffer;
-	//------------------------------------------------------------------------
-	//	8   B I T   U N I O N
-	//------------------------------------------------------------------------
-	typedef union _pgx_Uint8_UNION {
-		unsigned char val;
-		struct {
-			unsigned char b0:1;
-			unsigned char b1:1;
-			unsigned char b2:1;
-			unsigned char b3:1;
-			unsigned char b4:1;
-			unsigned char b5:1;
-			unsigned char b6:1;
-			unsigned char b7:1;
-			} bit;
-	} BYTE_VAL;
+/*
+	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
+
+	File name :		pgx_custom_type.h
+	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
+	Author :		Danilo Zannoni (asyntote) - Corrado Tumiati (skymatrix)
+
+	Current Milestone :		0.5
+	Current version :		0.5-0
+	Since version :			0.1-0
+	Deprecated version :	This file is not deprecated.
+
+	START LICENSE	GPL	V3.0
+
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
+
+		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
+
+		This program is free software: you can redistribute it and/or modify
+		it under the terms of the GNU General Public License as published by
+		the Free Software Foundation, either version 3 of the License, or
+		(at your option) any later version.
+
+		This program is distributed in the hope that it will be useful,
+		but WITHOUT ANY WARRANTY; without even the implied warranty of
+		MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+		GNU General Public License for more details.
+
+		You should have received a copy of the GNU General Public License
+		along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+	END LICENSE
+ */
+
+ /*!
+		\file		pgx_custom_type.h
+		\version	0.5-0
+		\date		2002 - 2015
+		\brief		Types redefinition sorted by size.
+		\author		Danilo Zannoni (asyntote)
+		\author		Corrado Tumiati (skymatrix)
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
+					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
+					[ http://www.gnu.org/licenses/gpl-3.0.html ]
+		\attention	This is not a public file and therefore should not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+*/
+
+#ifndef _GIM_CUSTOM_TYPE_H_
+	#define _GIM_CUSTOM_TYPE_H_
+
+	#include <stddef.h>
+//	#include <GenericTypeDefs.h>
+//    typedef enum tBOOL { FALSE = 0 , TRUE } BOOL;
+
+/*     #if defined(__XC8)       
+        //#include <xc.h>       
+        #include <stdint.h>				//Standard types definitions
+        #include <stdbool.h>			//True and False definitions
+        #include <__size_t.h>			//size_t type definition
+    #endif     */   
+
+//    typedef bool                                _pgx_bool;
+
+	#define	_pgx_Font							const _pgx_Uint8
+
+	typedef char								_pgx_int8;
+	typedef unsigned char						_pgx_Uint8;
+	typedef int									_pgx_int16;
+	typedef unsigned int						_pgx_Uint16;
+	typedef float								_pgx_float;
+	typedef __int24								_pgx_int24;
+	typedef __uint24							_pgx_Uint24;
+	typedef long								_pgx_int32;
+	typedef unsigned long						_pgx_Uint32;
+//	typedef long long							_pgx_int64;
+//	typedef unsigned long long					_pgx_Uint64;
+	typedef	char *								_pgx_buffer;
+	typedef	unsigned char *						_pgx_Ubuffer;
+	
+    typedef union _BYTE_VAL {
+        unsigned char Val;
+        struct {
+            unsigned char b0:1;
+            unsigned char b1:1;
+            unsigned char b2:1;
+            unsigned char b3:1;
+            unsigned char b4:1;
+            unsigned char b5:1;
+            unsigned char b6:1;
+            unsigned char b7:1;
+        } bits;
+    } BYTE_VAL, BYTE_BITS;
+
 	typedef BYTE_VAL						_pgx_Uint8_VAL;
-	typedef BYTE_VAL						_pgx_Uint8_BIT;
-	//------------------------------------------------------------------------
-	//	16   B I T   U N I O N
-	//------------------------------------------------------------------------
-	typedef union _pgx_Uint16_UNION {
-		unsigned int val;
-		unsigned char v[ 2 ];
-		struct {
-			unsigned char LB;
-			unsigned char HB;
-		} byte;
-		struct {
-			unsigned char b0:1;
-			unsigned char b1:1;
-			unsigned char b2:1;
-			unsigned char b3:1;
-			unsigned char b4:1;
-			unsigned char b5:1;
-			unsigned char b6:1;
-			unsigned char b7:1;
-			unsigned char b8:1;
-			unsigned char b9:1;
-			unsigned char b10:1;
-			unsigned char b11:1;
-			unsigned char b12:1;
-			unsigned char b13:1;
-			unsigned char b14:1;
-			unsigned char b15:1;
-		} bit;
-	} WORD_VAL;
+	typedef BYTE_BITS						_pgx_Uint8_BITS;
+
+    typedef union _WORD_VAL {
+        unsigned int Val;
+        unsigned char v[ 2 ];
+        struct {
+            unsigned char LB;
+            unsigned char HB;
+        } byte;
+        struct {
+            unsigned char b0:1;
+            unsigned char b1:1;
+            unsigned char b2:1;
+            unsigned char b3:1;
+            unsigned char b4:1;
+            unsigned char b5:1;
+            unsigned char b6:1;
+            unsigned char b7:1;
+            unsigned char b8:1;
+            unsigned char b9:1;
+            unsigned char b10:1;
+            unsigned char b11:1;
+            unsigned char b12:1;
+            unsigned char b13:1;
+            unsigned char b14:1;
+            unsigned char b15:1;
+        } bits;
+    } WORD_VAL, WORD_BYTES, WORD_BITS;
+	
 	typedef WORD_VAL						_pgx_Uint16_VAL;
-	typedef WORD_VAL						_pgx_Uint16_BYTE;
-	typedef WORD_VAL						_pgx_Uint16_BIT;
-	//------------------------------------------------------------------------
-	//	24   B I T   U N I O N
-	//------------------------------------------------------------------------
-	typedef union _pgx_Uint24_UNION{
-		unsigned char val[ 3 ];
-		struct {
-			unsigned char LB;
-			unsigned char MB;
-			unsigned char HB;
-		} byte;
-		struct {
-			unsigned char b0:1;
-			unsigned char b1:1;
-			unsigned char b2:1;
-			unsigned char b3:1;
-			unsigned char b4:1;
-			unsigned char b5:1;
-			unsigned char b6:1;
-			unsigned char b7:1;
-			unsigned char b8:1;
-			unsigned char b9:1;
-			unsigned char b10:1;
-			unsigned char b11:1;
-			unsigned char b12:1;
-			unsigned char b13:1;
-			unsigned char b14:1;
-			unsigned char b15:1;
-			unsigned char b16:1;
-			unsigned char b17:1;
-			unsigned char b18:1;
-			unsigned char b19:1;
-			unsigned char b20:1;
-			unsigned char b21:1;
-			unsigned char b22:1;
-			unsigned char b23:1;
-		}bit;
-	} SHORTLONG_VAL;
-	typedef SHORTLONG_VAL					_pgx_Uint24_VAL;
-	typedef SHORTLONG_VAL					_pgx_Uint24_BYTE;
-	typedef SHORTLONG_VAL					_pgx_Uint24_BIT;
-	//------------------------------------------------------------------------
-	//	32   B I T   U N I O N
-	//------------------------------------------------------------------------
-	typedef union _pgx_Uint32_UNION {
-		unsigned long int val;
-		unsigned int  w[ 2 ];
-		unsigned char v[ 4 ];
-		struct {
-			unsigned int LW;
-			unsigned int HW;
-		} word;
-		struct {
-			unsigned char LB;
-			unsigned char HB;
-			unsigned char UB;
-			unsigned char MB;
-		} byte;
-		struct {
-			WORD_VAL low;
-			WORD_VAL high;
-		} wordUnion;
-		struct {
-			unsigned char b0:1;
-			unsigned char b1:1;
-			unsigned char b2:1;
-			unsigned char b3:1;
-			unsigned char b4:1;
-			unsigned char b5:1;
-			unsigned char b6:1;
-			unsigned char b7:1;
-			unsigned char b8:1;
-			unsigned char b9:1;
-			unsigned char b10:1;
-			unsigned char b11:1;
-			unsigned char b12:1;
-			unsigned char b13:1;
-			unsigned char b14:1;
-			unsigned char b15:1;
-			unsigned char b16:1;
-			unsigned char b17:1;
-			unsigned char b18:1;
-			unsigned char b19:1;
-			unsigned char b20:1;
-			unsigned char b21:1;
-			unsigned char b22:1;
-			unsigned char b23:1;
-			unsigned char b24:1;
-			unsigned char b25:1;
-			unsigned char b26:1;
-			unsigned char b27:1;
-			unsigned char b28:1;
-			unsigned char b29:1;
-			unsigned char b30:1;
-			unsigned char b31:1;
-		}bit;
-	} DWORD_VAL;
+	typedef WORD_BITS						_pgx_Uint16_BITS;
+
+    typedef union _DWORD_VAL {
+        unsigned long int Val;
+        unsigned int W[ 2 ];
+        unsigned char v[ 4 ];
+        struct {
+            unsigned int LW;
+            unsigned int HW;
+        } word;
+        struct {
+            unsigned char LB;
+            unsigned char HB;
+            unsigned char UB;
+            unsigned char MB;
+        } byte;
+        struct {
+            WORD_VAL low;
+            WORD_VAL high;
+        } wordUnion;
+        struct {
+            unsigned char b0:1;
+            unsigned char b1:1;
+            unsigned char b2:1;
+            unsigned char b3:1;
+            unsigned char b4:1;
+            unsigned char b5:1;
+            unsigned char b6:1;
+            unsigned char b7:1;
+            unsigned char b8:1;
+            unsigned char b9:1;
+            unsigned char b10:1;
+            unsigned char b11:1;
+            unsigned char b12:1;
+            unsigned char b13:1;
+            unsigned char b14:1;
+            unsigned char b15:1;
+            unsigned char b16:1;
+            unsigned char b17:1;
+            unsigned char b18:1;
+            unsigned char b19:1;
+            unsigned char b20:1;
+            unsigned char b21:1;
+            unsigned char b22:1;
+            unsigned char b23:1;
+            unsigned char b24:1;
+            unsigned char b25:1;
+            unsigned char b26:1;
+            unsigned char b27:1;
+            unsigned char b28:1;
+            unsigned char b29:1;
+            unsigned char b30:1;
+            unsigned char b31:1;
+        } bits;
+    } DWORD_VAL;
+
 	typedef DWORD_VAL						_pgx_Uint32_VAL;
 	typedef DWORD_VAL						_pgx_Uint32_BITS;
-	//------------------------------------------------------------------------
-#endif /* _PGIMX_CUSTOM_TYPE_H_ */
+
+	
+	typedef union _pgx_Uint24_UNION{
+		_pgx_Uint8			v[ 3 ];
+		struct {
+			_pgx_Uint8		LB;
+			_pgx_Uint8		MB;
+			_pgx_Uint8		HB;
+		} byte;
+		struct {
+			_pgx_Uint8		b0:1;
+			_pgx_Uint8		b1:1;
+			_pgx_Uint8		b2:1;
+			_pgx_Uint8		b3:1;
+			_pgx_Uint8		b4:1;
+			_pgx_Uint8		b5:1;
+			_pgx_Uint8		b6:1;
+			_pgx_Uint8		b7:1;
+			_pgx_Uint8		b8:1;
+			_pgx_Uint8		b9:1;
+			_pgx_Uint8		b10:1;
+			_pgx_Uint8		b11:1;
+			_pgx_Uint8		b12:1;
+			_pgx_Uint8		b13:1;
+			_pgx_Uint8		b14:1;
+			_pgx_Uint8		b15:1;
+			_pgx_Uint8		b16:1;
+			_pgx_Uint8		b17:1;
+			_pgx_Uint8		b18:1;
+			_pgx_Uint8		b19:1;
+			_pgx_Uint8		b20:1;
+			_pgx_Uint8		b21:1;
+			_pgx_Uint8		b22:1;
+			_pgx_Uint8		b23:1;
+		} bits;
+	} _pgx_Uint24_VAL, _pgx_Uint24_BITS;
+
+#endif /* _GIM_CUSTOM_TYPE_H_ */
 
 

@@ -1,0 +1,30 @@
+FTOA                   exit=0   errors=0   
+GCP+SERIAL             exit=0   errors=0   
+SSP+SERIAL             exit=0   errors=0   
+GKH32+PRS              exit=0   errors=0   
+PRS                    exit=0   errors=0   
+FONT                   exit=0   errors=0   
+ENDIAN                 exit=0   errors=0   
+3WIRE                  exit=0   errors=0   
+FLASH                  exit=1   errors=5   use of undeclared identifier '_asm'
+FLASH_LVP              exit=0   errors=0   
+EE                     exit=0   errors=0   
+EVENTS                 exit=0   errors=0   
+AD_CONVERTER           exit=0   errors=0   
+SPI                    exit=1   errors=1   'spi.h' file not found
+I2C                    exit=1   errors=1   'i2c.h' file not found
+TIMER                  exit=0   errors=0   
+PWM                    exit=1   errors=6   call to undeclared function 'SetDCPWM1'; ISO C99 and later do not support implicit function declarations [-Wimplicit-fun
+SERIAL                 exit=0   errors=0   
+LCD_HD44780            exit=0   errors=0   
+LCD_PCD8544+SPI        exit=1   errors=2   'spi.h' file not found
+BUZZER                 exit=0   errors=0   
+SENSOR+AD_CONVERTER    exit=0   errors=0   
+RTC_DS1302+3WIRE       exit=0   errors=0   
+EXTERNAL_MEMORY+SPI    exit=1   errors=2   'spi.h' file not found
+AMG88XX+I2C            exit=1   errors=2   'i2c.h' file not found
+DDS_AD9851             exit=0   errors=0   
+ENCODER                exit=0   errors=0   
+COMBO_SERIAL_SSP_GCP   exit=0   errors=0   
+AI_input_net exit=0 errors=0
+DONE

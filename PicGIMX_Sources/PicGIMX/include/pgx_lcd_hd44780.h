@@ -1,101 +1,71 @@
-//
+/*
+	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
+
+	File name :		pgx_lcd_hd44780.h
+	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
+	Author :		Danilo Zannoni (asyntote) - Corrado Tumiati (skymatrix)
+
+	Current Milestone :		0.5
+	Current version :		0.5-0
+	Since version :			0.1-0
+	Deprecated version :	This file is not deprecated.
+
+	See also related :		pgx_lcd_hd44780.c
+
+	START LICENSE	GPL	V3.0
+
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
+
+		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
+
+		This program is free software: you can redistribute it and/or modify
+		it under the terms of the GNU General Public License as published by
+		the Free Software Foundation, either version 3 of the License, or
+		(at your option) any later version.
+
+		This program is distributed in the hope that it will be useful,
+		but WITHOUT ANY WARRANTY; without even the implied warranty of
+		MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+		GNU General Public License for more details.
+
+		You should have received a copy of the GNU General Public License
+		along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+	END LICENSE
+ */
+
+ /*!
+		\file		pgx_lcd_hd44780.h
+		\version	0.5-0
+		\date		2002 - 2015
+		\brief		Configures and manages character lcd display with HD44780 controller1
+		\author		Danilo Zannoni (asyntote)
+		\author		Corrado Tumiati (skymatrix)
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
+					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
+					[ http://www.gnu.org/licenses/gpl-3.0.html ]
+		\attention	This is not a public file and therefore should not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+*/
+
 #ifndef _PGIMX_LCD_HD44780_H_
 	#define _PGIMX_LCD_HD44780_H_
-	
-	#include "pgx_custom_type.h"
-	#include "pgx_delay.h"
 
-	//------------------------------------------------------------------------
-	//		H A R D W A R E   C O N F I G   |   L C D - H D 4 4 7 8 0
-	//------------------------------------------------------------------------
+	#include "pgx_compiler.h"		//!< delay functions provided there
+
 	#if ( PGIMX_LCD_HD44780 == PGX_ENABLE )
-		// LAT
-		#define PGX_LCD_HD44780_RS					L_D4				//!< Must be: <pin-lat-name>
-		#define PGX_LCD_HD44780_RW_PRESENT			PGX_YES				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_RW					L_D5				//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_0_PRESENT			PGX_YES				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_EN_0					L_D6				//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_1_PRESENT			PGX_NO				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_EN_1					PGX_MISSING			//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_2_PRESENT			PGX_NO				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_EN_2					PGX_MISSING			//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_3_PRESENT			PGX_NO				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_EN_3					PGX_MISSING			//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_DATA_0				L_D0				//!< Must be: <pin-lat-name> (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_1				L_D1				//!< Must be: <pin-lat-name> (lcd DB5)
-		#define PGX_LCD_HD44780_DATA_2				L_D2				//!< Must be: <pin-lat-name> (lcd DB6)
-		#define PGX_LCD_HD44780_DATA_3				L_D3				//!< Must be: <pin-lat-name> (lcd DB7)
-		#define PGX_LCD_HD44780_BL_0_PRESENT			PGX_YES				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_BL_0					L_D7				//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_BL_1_PRESENT			PGX_NO				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_BL_1					PGX_MISSING			//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_BL_2_PRESENT			PGX_NO				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_BL_2					PGX_MISSING			//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_BL_3_PRESENT			PGX_NO				//!< Must be: PGX_YES || PGX_NO
-		#define PGX_LCD_HD44780_BL_3					PGX_MISSING			//!< Must be: <pin-lat-name> || PGX_MISSING if not used.
-		// TRIS		
-		#define PGX_LCD_HD44780_RS_TRIS				T_D4				//!< Must be: <pin-tris-name>
-		#define PGX_LCD_HD44780_RW_TRIS				T_D5				//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_0_TRIS			T_D6				//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_1_TRIS			PGX_MISSING			//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_2_TRIS			PGX_MISSING			//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_EN_3_TRIS			PGX_MISSING			//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_DATA_0_TRIS			T_D0				//!< Must be: <pin-tris-name> (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_1_TRIS			T_D1				//!< Must be: <pin-tris-name> (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_2_TRIS			T_D2				//!< Must be: <pin-tris-name> (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_3_TRIS			T_D3				//!< Must be: <pin-tris-name> (lcd DB4)
-		#define PGX_LCD_HD44780_BL_0_TRIS			T_D7				//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_BL_1_TRIS			PGX_MISSING			//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_BL_2_TRIS			PGX_MISSING			//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		#define PGX_LCD_HD44780_BL_3_TRIS			PGX_MISSING			//!< Must be: <pin-tris-name> || PGX_MISSING if not used.
-		// PORT
-		#define PGX_LCD_HD44780_DATA_0_PORT			P_D0				//!< Must be: <pin-port-name> || PGX_MISSING if not used. (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_1_PORT			P_D1				//!< Must be: <pin-port-name> || PGX_MISSING if not used. (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_2_PORT			P_D2				//!< Must be: <pin-port-name> || PGX_MISSING if not used. (lcd DB4)
-		#define PGX_LCD_HD44780_DATA_3_PORT			P_D3				//!< Must be: <pin-port-name> || PGX_MISSING if not used. (lcd DB4)
-	#endif
-	//----------------------------------------------------------------------------------------------------------------
-	//		S O F T W A R E   C O N F I G   |   L C D - H D 4 4 7 8 0
-	//----------------------------------------------------------------------------------------------------------------
-	#if ( PGIMX_LCD_HD44780 == PGX_ENABLE )
-		#define	PGX_LCD_HD44780_COLUMNS				16					//!< Number of columns of the display
-		#define	PGX_LCD_HD44780_LINES				2					//!< Number of lines of the display
-		#define	PGX_LCD_HD44780_BUSY_FLAG			PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_BUSY_DELAY			1					//!< Waiting time for display processing in micro-seconds [us]
-		#define PGX_LCD_HD44780_TIMEOUT_MAX			1000				//!< The delay time required, when the BUSY-FLAG is NOT used
-		#define	PGX_LCD_HD44780_LINE_0_ADDRESS		0x00				//!< Address (default 0x00) for the line number 1. Must be : PGX_MISSING if there is not.
-		#define	PGX_LCD_HD44780_LINE_1_ADDRESS		0X40				//!< Address (default 0x40) for the line number 2. Must be : PGX_MISSING if there is not.
-		#define	PGX_LCD_HD44780_LINE_2_ADDRESS		PGX_MISSING			//!< Address (default 0x00) for the line number 3. Must be : PGX_MISSING if there is not.
-		#define	PGX_LCD_HD44780_LINE_3_ADDRESS		PGX_MISSING			//!< Address (default 0x40) for the line number 4. Must be : PGX_MISSING if there is not.
-		#define	PGX_LCD_HD44780_BL_0_ENABLE			PGX_ENABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_BL_1_ENABLE			PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_BL_2_ENABLE			PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_BL_3_ENABLE			PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_BL_0_ENABLE_LOGIC	PGX_POSITIVE			//!< Must be: PGX_POSITIVE || PGX_NEGATIVE
-		#define	PGX_LCD_HD44780_BL_1_ENABLE_LOGIC	PGX_POSITIVE			//!< Must be: PGX_POSITIVE || PGX_NEGATIVE
-		#define	PGX_LCD_HD44780_BL_2_ENABLE_LOGIC	PGX_POSITIVE			//!< Must be: PGX_POSITIVE || PGX_NEGATIVE
-		#define	PGX_LCD_HD44780_BL_3_ENABLE_LOGIC	PGX_POSITIVE			//!< Must be: PGX_POSITIVE || PGX_NEGATIVE
-		#define	PGX_LCD_HD44780_SPLASH_FULL_0_EN		PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_FULL_1_EN		PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_FULL_2_EN		PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_FULL_3_EN		PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_FULL_DELAY	1					//!< Show time of splash in seconds [s] || 0 = do not clear
-		#define	PGX_LCD_HD44780_SPLASH_SLIDE_0_EN	PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_SLIDE_1_EN	PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_SLIDE_2_EN	PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_SLIDE_3_EN	PGX_DISABLE			//!< Must be: PGX_ENABLE || PGX_DISABLE
-		#define	PGX_LCD_HD44780_SPLASH_SLIDE_SPEED	1					//!< Slowdown time of slider in milli-seconds [ms]
-	#endif
 	
+		#define PGX_LCD_HD44780_TIMEOUT_MAX			1000					//!< The delay time required, when the BUSY-FLAG is NOT used
 
 		#if ( PGX_LCD_HD44780_BUSY_FLAG == PGX_ENABLE )
 		
 			/*!
-				\brief			Wait for the display is ready to receive next comand or data.
+				\brief			Waits until the display is ready to receive the next command or data.
 				\return			Nothing.
 				\param			ControllerNumber		The number of the controller.
 			*/	
-			void pgx_lcd_hd44780_wait_busy			( _pgx_int8 Controller );
+			void pgx_lcd_hd44780_wait_busy			( _pgx_Uint8 ControllerNumber );
 			
 		#endif
 		
@@ -117,28 +87,28 @@
 			\deprecated		Do not call directly. \n
 							Already called in pgx_initialize().
 		*/		
-		void	pgx_lcd_hd44780_init_routine			( _pgx_int8 Controller );
+		void	pgx_lcd_hd44780_init_routine			( _pgx_Uint8 ControllerNumber );
 
 		/*!
 			\brief			Turn on all the pixels of the display. 
 			\return			Nothing.
 			\param			ControllerNumber		The number of the controller.
 		*/			
-		void	pgx_lcd_hd44780_splash_full( _pgx_int8 Controller );
+		void	pgx_lcd_hd44780_splash_full( _pgx_Uint8 ControllerNumber );
 		
 		/*!
 			\brief			Show full cursor moving.
 			\return			Nothing.
 			\param			ControllerNumber		The number of the controller.
 		*/			
-		void	pgx_lcd_hd44780_splash_slide( _pgx_int8 Controller );
+		void	pgx_lcd_hd44780_splash_slide( _pgx_Uint8 ControllerNumber );
 
 		/*!
-			\brief			Delete all character on the display. 
+			\brief			Deletes all characters on the display. 
 			\return			Nothing.
 			\param			ControllerNumber		The number of the controller.
 		*/	
-		void	pgx_lcd_hd44780_clear				( _pgx_int8 Controller );
+		void	pgx_lcd_hd44780_clear				( _pgx_Uint8 ControllerNumber );
 		
 		/*!
 			\brief			Places the cursor, in a specific position.
@@ -147,7 +117,7 @@
 			\param			Ln						It specifies the line.
 			\param			Pos						It specifies the column.
 		*/	
-		void	pgx_lcd_hd44780_goto					( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos );
+		void	pgx_lcd_hd44780_goto					( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos );
 		
 		/*!
 			\brief			Print a character, at the current position. 
@@ -155,7 +125,7 @@
 			\param			ControllerNumber		The number of the controller.
 			\param			Data					The character to print.
 		*/	
-		void	pgx_lcd_hd44780_put_char				( _pgx_int8 Controller , _pgx_Uint8 Data );
+		void	pgx_lcd_hd44780_put_char				( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Data );
 		
 		/*!
 			\brief			Print a character, in a specific position. 
@@ -165,7 +135,7 @@
 			\param			Pos						It specifies the column.
 			\param			Data					The character to print.
 		*/	
-		void 	pgx_lcd_hd44780_put_p_char			( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_Uint8 Data );
+		void 	pgx_lcd_hd44780_put_p_char			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_Uint8 Data );
 		
 		/*!
 			\brief			Print a byte, at the current position. 
@@ -173,7 +143,7 @@
 			\param			ControllerNumber		The number of the controller.
 			\param			Data					The byte to print.
 		*/	
-		void	pgx_lcd_hd44780_put_byte				( _pgx_int8 Controller , _pgx_Uint8 Val );
+		void	pgx_lcd_hd44780_put_byte				( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Val );
 		
 		/*!
 			\brief			Print a byte, in a specific position.
@@ -183,7 +153,7 @@
 			\param			Pos						It specifies the column.
 			\param			Data					The byte to print.
 		*/	
-		void 	pgx_lcd_hd44780_put_p_byte			( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_Uint8 Val );
+		void 	pgx_lcd_hd44780_put_p_byte			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_Uint8 Val );
 		
 		/*!
 			\brief			Print a character from display CGRAM at the current position. 
@@ -192,9 +162,9 @@
 			\param			location				The storage location in the CGRAM.
 			\param			new_char				The new char.
 		*/	
-		void	pgx_lcd_hd44780_char_generator		( _pgx_int8 Controller , char location , char * new_char );
+		void	pgx_lcd_hd44780_char_generator		( _pgx_Uint8 ControllerNumber , char location , char * new_char );
 
-	#if ( PGIMX_EE == PGX_ENABLE )
+	#if	( PGIMX_EE == PGX_ENABLE )
 	
 		/*!
 			\brief			Print a character from micro-controller internal EEPROM at the current position.
@@ -203,7 +173,7 @@
 			\param			location				The storage location in the EEPROM.
 			\param			ee_addy					The char address in the microcontroller eeprom.
 		*/	
-		void	pgx_lcd_hd44780_char_generator_from_EE( _pgx_int8 Controller ,char location , _pgx_Uint16 ee_addy );
+		void	pgx_lcd_hd44780_char_generator_from_EE( _pgx_Uint8 ControllerNumber ,char location , _pgx_Uint16 ee_addy );
 		
 	#endif
 	
@@ -214,7 +184,7 @@
 			\param			DataType				The type of the data: a command or a data.
 			\param			Dat						The command or the data to send.
 		*/	
-		void	pgx_ldc_hd44780_write_nibble			( _pgx_int8 Controller , _pgx_Uint8 DataType , _pgx_Uint8 Dat );
+		void	pgx_ldc_hd44780_write_nibble			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 DataType , _pgx_Uint8 Dat );
 		
 		/*!
 			\brief			Write a byte on the display data bus.
@@ -223,7 +193,7 @@
 			\param			DataType				The type of the data: a command or a data.
 			\param			Dat						The command or the data to send.
 		*/	
-		void	pgx_lcd_hd44780_write_byte			( _pgx_int8 Controller , _pgx_Uint8 DataType , _pgx_Uint8 Dat );
+		void	pgx_lcd_hd44780_write_byte			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 DataType , _pgx_Uint8 Dat );
 		
 		/*!
 			\brief			Enables selected controller. 
@@ -233,7 +203,7 @@
 								Use \b PGX_ENABLE to activate the controller \n
 								Use \b PGX_DISABLE to deactivate the controller
 		*/	
-		void	pgx_lcd_hd44780_en_select			( _pgx_int8 Controller , _pgx_Uint8 EnState );
+		void	pgx_lcd_hd44780_en_select			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 EnState );
 		
 		/*!
 			\brief			Print with the \a PRINTF \a FORMAT, at the current position. 
@@ -243,8 +213,8 @@
 			\param			Pos						It specifies the column.
 			\param			Format					The Format to use.
 		*/	
-		//void	pgx_lcd_hd44780_write				( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Format , ... );
-		void	pgx_lcd_hd44780_write				( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Format , ... );
+		//void	pgx_lcd_hd44780_write				( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Format , ... );
+		void	pgx_lcd_hd44780_write				( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Format , ... );
 		
 		/*!
 			\brief			Print a string by a pointer, at the current position. 
@@ -252,7 +222,7 @@
 			\param			ControllerNumber		The number of the controller.
 			\param			Str						The pointer to the string in \a RAM.
 		*/	
-		void	pgx_lcd_hd44780_write_string			( _pgx_int8 Controller , _pgx_int8 * Str );
+		void	pgx_lcd_hd44780_write_string			( _pgx_Uint8 ControllerNumber , _pgx_int8 * Str );
 		
 		/*!
 			\brief			Print a constant string by a pointer, at the current position. 
@@ -260,8 +230,8 @@
 			\param			ControllerNumber		The number of the controller.
 			\param			Str						The pointer to the string in \a ROM.
 		*/	
-		//void	pgx_lcd_hd44780_write_string_rom		( _pgx_int8 Controller , const rom _pgx_int8 * Str );
-        void	pgx_lcd_hd44780_write_string_rom		( _pgx_int8 Controller , const _pgx_int8 * Str );
+		//void	pgx_lcd_hd44780_write_string_rom		( _pgx_Uint8 ControllerNumber , const rom _pgx_int8 * Str );
+        void	pgx_lcd_hd44780_write_string_rom		( _pgx_Uint8 ControllerNumber , const _pgx_int8 * Str );
 		
 		/*!
 			\brief			Print a string by a pointer, in a specific position.
@@ -271,10 +241,10 @@
 			\param			Pos						It specifies the column.
 			\param			Str						The pointer to the string in \a RAM.
 		*/	
-		void	pgx_lcd_hd44780_write_p_string		( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_int8 * Str );
+		void	pgx_lcd_hd44780_write_p_string		( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_int8 * Str );
 
 
-		void	pgx_lcd_hd44780_write_p_string_flash	( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_int8  *Str , _pgx_Uint8 time , _pgx_Uint8 unit );
+		void	pgx_lcd_hd44780_write_p_string_flash	( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_int8  *Str , _pgx_Uint8 time , _pgx_Uint8 unit );
 
 		/*!
 			\brief			Print a constant string by a pointer, in a specific position. 
@@ -284,11 +254,11 @@
 			\param			Pos						It specifies the column.
 			\param			Str						The pointer to the string in \a ROM.
 		*/	
-		//void	pgx_lcd_hd44780_write_p_string_rom	( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Str );
-		void	pgx_lcd_hd44780_write_p_string_rom	( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Str );
+		//void	pgx_lcd_hd44780_write_p_string_rom	( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Str );
+		void	pgx_lcd_hd44780_write_p_string_rom	( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Str );
 
-		//void	pgx_lcd_hd44780_write_p_string_flash_rom	( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Str , _pgx_Uint8 time , _pgx_Uint8 unit );
-		void	pgx_lcd_hd44780_write_p_string_flash_rom	( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Str , _pgx_Uint8 time , _pgx_Uint8 unit );
+		//void	pgx_lcd_hd44780_write_p_string_flash_rom	( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Str , _pgx_Uint8 time , _pgx_Uint8 unit );
+		void	pgx_lcd_hd44780_write_p_string_flash_rom	( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Str , _pgx_Uint8 time , _pgx_Uint8 unit );
 
 		/*!
 			\brief			Print an integer, specifying the Format, in a specific position. 
@@ -298,8 +268,8 @@
 			\param			Pos						It specifies the column.
 			\param			Format					The Format to use.
 		*/	
-		//void	pgx_lcd_hd44780_write_p_int			( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Format , _pgx_int16 Val );
-		void	pgx_lcd_hd44780_write_p_int			( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Format , _pgx_int16 Val );
+		//void	pgx_lcd_hd44780_write_p_int			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Format , _pgx_int16 Val );
+		void	pgx_lcd_hd44780_write_p_int			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Format , _pgx_int16 Val );
 		
 		/*!
 			\brief			Print a float, specifying the Format, in a specific position. 
@@ -309,7 +279,7 @@
 			\param			Pos						It specifies the column.
 			\param			Format					The Format to use.
 		*/	
-		void	pgx_lcd_hd44780_write_p_float		( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_Uint24 Decimal_Digits , float Flt );
+		void	pgx_lcd_hd44780_write_p_float		( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , _pgx_Uint24 Decimal_Digits , float Flt );
 		
 		/*!
 			\brief			Print a char, specifying the Format, in a specific position. 
@@ -320,13 +290,13 @@
 			\param			Decimal_Digits			Number of digits of truncation, after the decimal point of the float value.
 			\param			Flt						Float value to be printed.
 		*/	
-		//void	pgx_lcd_hd44780_write_p_char			( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Format , _pgx_int8 chr );
-		void	pgx_lcd_hd44780_write_p_char			( _pgx_int8 Controller , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Format , _pgx_int8 chr );
+		//void	pgx_lcd_hd44780_write_p_char			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8 * Format , _pgx_int8 chr );
+		void	pgx_lcd_hd44780_write_p_char			( _pgx_Uint8 ControllerNumber , _pgx_Uint8 Ln , _pgx_Uint8 Pos , const _pgx_int8 * Format , _pgx_int8 chr );
 		
 //		void	pgx_lcd_hd44780_write_pchar_rom		( _pgx_Uint8 Ln , _pgx_Uint8 Pos , const rom far _pgx_int8  *Format , const rom far _pgx_int8 chr );
 		
-#endif
-
+	#endif
+#endif /* _PGIMX_LCD_HD44780_H_ */
 
 /*!	\page	HWE_lcd_HD44780		LCD Character [Hitachi HD44780]
 
@@ -346,7 +316,7 @@
 		
 		\section	CLCDconf	Module configuration
 			\htmlonly <hr> \endhtmlonly
-			In order to use the module, it must enabled and software configured in: \n
+			To use the module, it must be enabled and configured in: \n
 			\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project.
 				
 			and must be assigned to it the related control pins in: \n
@@ -382,8 +352,8 @@
 				\endcode
 				
 			\htmlonly
-				With <b>PGX_LCD_HD44780_BUSY_FLAG</b> <i>enabled</i> PicGIM uses the <b>busy flag</b> of the LCD.<br>
-				If <i>disabled</i> PicGIM calls a delay; this is an easier method but with a light loss of performance.<br>
+				With <b>PGX_LCD_HD44780_BUSY_FLAG</b> <i>enabled</i> PicGIMX uses the <b>busy flag</b> of the LCD.<br>
+				If <i>disabled</i> PicGIMX calls a delay; this is an easier method but with a light loss of performance.<br>
 			\endhtmlonly
 
 				\subsubsection	CLCDbusyref	Reference
@@ -620,11 +590,11 @@
 			\htmlonly <br> \endhtmlonly
 
 			\subsection	CLCDfunprivfunc	Private functions
-				\note With \b "private" we mean a function that should not be used by the user in its code. \n In this documentation the private functions are marked as \e Deprecate. \n \b PicGIM internally uses these functions to properly manage the module. \n Of course you are always free to use them if you think they are useful.
+				\note By \b "private" we mean a function that should not be used in user code. \n In this documentation the private functions are marked as \e Deprecated. \n \b PicGIMX internally uses these functions to properly manage the module. \n Of course you are always free to use them if you think they are useful.
 
 				\arg \b pgx_lcd_hd44780_init() : Properly initializes all present controllers.
 				\arg \b pgx_lcd_hd44780_init_routine() : Initializes the present controller.
-				\arg \b pgx_lcd_hd44780_wait_busy() : Wait for the display is ready to receive next comand or data.
+				\arg \b pgx_lcd_hd44780_wait_busy() : Waits until the display is ready to receive the next command or data.
 				\arg \b pgx_lcd_hd44780_goto() : Places the cursor, in a specific position.
 				\arg \b pgx_lcd_hd44780_en_select() : Enables selected controller.
 				\arg \b pgx_ldc_hd44780_write_nibble() : Write a nibble on the display data bus.
@@ -635,7 +605,7 @@
 			\subsection	CLCDfunpubfunc	Public functions
 				\endcode
 
-				\arg \b pgx_lcd_hd44780_clear() : Delete all characters from the display.
+				\arg \b pgx_lcd_hd44780_clear() : Deletes all characters from the display.
 				\arg \b pgx_lcd_hd44780_put_char() : Print a character, at the current position.
 				\arg \b pgx_lcd_hd44780_put_p_char() : Print a character, in a specific position.
 				\arg \b pgx_lcd_hd44780_put_byte() : Print a byte, at the current position.
@@ -658,8 +628,8 @@
 
 
 
- 	\attention	Here a link to the file : \ref pgx_lcd_hd44780.h \n
-				This is not a file defined as public and therefore would not be edited. \n
+ 	\attention	Here is a link to the file: \ref pgx_lcd_hd44780.h \n
+				This is not a public file and therefore should not be edited. \n
 				We suggest that you edit this file only if necessary and only if you know what you are doing. \n
 */
 	

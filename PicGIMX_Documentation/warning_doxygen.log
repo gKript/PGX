@@ -1,0 +1,5 @@
+warning: source '../PicGIM_Sources/PicGIM' is not a readable file or directory... skipping.
+warning: source '../PicGIM_Sources/PicGIM/include' is not a readable file or directory... skipping.
+warning: source '../PicGIM_Sources/PicGIM/include/pgim_mcu' is not a readable file or directory... skipping.
+warning: source '../PicGIM_Sources/PicGIM/src' is not a readable file or directory... skipping.
+warning: No files to be processed, please check your settings, in particular INPUT, FILE_PATTERNS, and RECURSIVE

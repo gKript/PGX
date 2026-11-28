@@ -1,136 +1,197 @@
-//
-#ifndef _PGIMX_DEFINE_H_
-	#define _PGIMX_DEFINE_H_
-	//------------------------------------------------------------------------
-	//	G E N E R I C   D E F I N E S
-	//------------------------------------------------------------------------
-	#define	PGX_LOOP( a )					while( a )						/*!	A conditional Loop */
-	#define	PGX_INFINITE_LOOP				while( 1 )						/*!	A forever loop	*/
-	#define	PGX_HALT						while( 1 )						/*!	A forever loop	*/
-	#define pgx_loop						while( 1 )						/*!	A forever loop	*/
-	//------------------------------------------------------------------------
-	#define	PGX_FOREVER						1								/*!	An argument for \ref PGX_LOOP()	*/
-	//------------------------------------------------------------------------
-	#define	PGX_OK							1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_NOK							0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_DONE						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_NOT_DONE					0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_YES							1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_NO							0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_ON							1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_OFF							0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_IN							1								/*!	To program a PIN in INPUT	*/
-	#define	PGX_OUT							0								/*!	To program a PIN in OUTPUT	*/
-	//------------------------------------------------------------------------
-	#define	PGX_8BIT_IN						0xFF							/*!	To program an entire PORT in INPUT	*/
-	#define	PGX_8BIT_OUT					0x00							/*!	To program an entire PORT in OUTPUT	*/
-	//------------------------------------------------------------------------
-	#define	PGX_LOW							0								/*!	An alternative way to say "logic value 0"	*/
-	#define	PGX_HIGH						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_TRISTATE					2								/*!	Tristate when available	*/
-	//------------------------------------------------------------------------
-	#define	PGX_SET							1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_CLEAR						0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_START						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_STOP						0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_ENABLE						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_DISABLE						0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_INCLUDE						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_NOT_INCLUDE					0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_MASTER						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_SLAVE						2								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_BUSY						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_READY						0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_BLOCKING					1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_NOT_BLOCKING				0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_VERIFY						1								/*!	An alternative way to say "logic value 1"	*/
-	#define	PGX_NOT_VERIFY					0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define PGX_TRUE						1								/*!	An alternative way to say "logic value 1"	*/
-	#define PGX_FALSE						0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define	PGX_POSITIVE					1								/*!	Positive logic	*/
-	#define	PGX_NEGATIVE					-1								/*!	Negative logic	*/
-	//------------------------------------------------------------------------
-	#define PGX_READ						1								/*!	An alternative way to say "logic value 1"	*/
-	#define PGX_WRITE						0								/*!	An alternative way to say "logic value 0"	*/
-	//------------------------------------------------------------------------
-	#define PGX_FORWARD						0								/*!	An alternative way to say "logic value 0"	*/
-	#define PGX_REVERSE						1								/*!	An alternative way to say "logic value 1"	*/
-	//------------------------------------------------------------------------
-	//	M O D U L E S   D E F I N E S
-	//------------------------------------------------------------------------
-	#define	PGX_SEC							1								/*!	A time unit : Second	*/
-	#define	PGX_MSEC						2								/*!	A time unit : Millisecond	*/
-	#define	PGX_USEC						3								/*!	A time unit : Microsecond	*/
-	//------------------------------------------------------------------------
-	#define	PGX_HZ							4								/*!	A frequency unit : Hertz	*/
-	#define	PGX_KHZ							5								/*!	A frequency unit : Kilohertz	*/
-	#define	PGX_MHZ							6								/*!	A frequency unit : Megahertz	*/
-	//------------------------------------------------------------------------
-	#define PGX_RELEASE						0								/*!	The state of a project : Debug	*/
-	#define PGX_DEBUG						1								/*!	The state of a project : release	*/
-	//------------------------------------------------------------------------
-	#define PGX_NONE						0								/*!	An alternative way to say "logic value 0"	*/
-	#define PGX_STANDARD					1								/*!	A module state : Standard	*/
-	#define PGX_ENHANCED					2								/*!	A module state : Enhanced	*/
-	//------------------------------------------------------------------------
-	#define PGX_MANUAL						0								/*!	A Serial module mode : Manual	*/
-	#define PGX_SEMI_AUTOMATIC				1								/*!	A Serial module mode : SemiAutomatic	*/
-	#define PGX_AUTOMATIC					2								/*!	A Serial module mode : Automatic	*/
-	//------------------------------------------------------------------------
-//	#define	PGX_PWM_1_MODE													//defined in pgim_<mcu>.h
-//	#define	PGX_PWM_2_MODE													//defined in pgim_<mcu>.h
-	//------------------------------------------------------------------------
-//	#define SINGLE_OUT														//defined in ../plib/pwm.h
-//	#define HALF_OUT														//defined in ../plib/pwm.h
-//	#define FULL_OUT_FWD													//defined in ../plib/pwm.h
-//	#define FULL_OUT_REV													//defined in ../plib/pwm.h
-//	#define PWM_MODE_1														//defined in ../plib/pwm.h
-//	#define PWM_MODE_2														//defined in ../plib/pwm.h
-//	#define PWM_MODE_3														//defined in ../plib/pwm.h
-//	#define PWM_MODE_4														//defined in ../plib/pwm.h
-	//------------------------------------------------------------------------
-	#define	PGX_DEBUG_LCD_CHAR				1								/*!	To use the LCD CHAR as debug output */
+/*
+	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
+
+	File name :		pgx_define.h
+	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
+	Author :		Danilo Zannoni (asyntote) - Corrado Tumiati (skymatrix)
+
+	Current Milestone :		0.5
+	Current version :		0.5-0
+	Since version :			0.1-0
+	Deprecated version :	This file is not deprecated.
+
+	START LICENSE	GPL	V3.0
+
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
+
+		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
+
+		This program is free software: you can redistribute it and/or modify
+		it under the terms of the GNU General Public License as published by
+		the Free Software Foundation, either version 3 of the License, or
+		(at your option) any later version.
+
+		This program is distributed in the hope that it will be useful,
+		but WITHOUT ANY WARRANTY; without even the implied warranty of
+		MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+		GNU General Public License for more details.
+
+		You should have received a copy of the GNU General Public License
+		along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+	END LICENSE
+ */
+
+ /*!
+		\file		pgx_define.h
+		\version	0.5-0
+		\date		2002 - 2015
+		\brief		Useful defines and macros.
+		\author		Danilo Zannoni (asyntote)
+		\author		Corrado Tumiati (skymatrix)
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
+					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
+					[ http://www.gnu.org/licenses/gpl-3.0.html ]
+		\attention	This is not a public file and therefore should not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+*/
+
+#ifndef _PGIMX_DEFINES_H_
+	#define _PGIMX_DEFINES_H_
+
+	//------------------------------------------------------------------------------
+	//      P I C G I M
+	//------------------------------------------------------------------------------
+
+	#define	PGX_LOOP( a )					while( a )		/*!	A conditional Loop */
+	#define	PGX_INFINITE_LOOP				while( 1 )		/*!	A forever loop	*/
+	#define	PGX_HALT							while( 1 )		/*!	A forever loop	*/
+	#define pgx_loop							while( 1 )		/*!	A forever loop	*/
+
+	#define	PGX_FOREVER						1				/*!	An argument for \ref PGX_LOOP()	*/
+	
+	#define	PGX_OK							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_NOK							0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_DONE							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_NOT_DONE						0				/*!	An alternative way to say "logic value 0"	*/
+	
+	#define	PGX_YES							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_NO							0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_ON							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_OFF							0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_IN							1				/*!	To program a PIN in INPUT	*/
+	#define	PGX_OUT							0				/*!	To program a PIN in OUTPUT	*/
+
+	#define	PGX_8BIT_IN						0xFF			/*!	To program an entire PORT in INPUT	*/
+	#define	PGX_8BIT_OUT						0x00			/*!	To program an entire PORT in OUTPUT	*/
+
+	#define	PGX_LOW							0				/*!	An alternative way to say "logic value 0"	*/
+	#define	PGX_HIGH							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_TRISTATE						2				/*!	Tristate when available	*/
+	
+	#define	PGX_SET							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_CLEAR						0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_START						1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_STOP							0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_ENABLE						1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_DISABLE						0				/*!	An alternative way to say "logic value 0"	*/
+
+//	#define	PGX_EVENT_NOT_OCCURRED			0				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_EVENT_OCCURRED				1				/*!	An alternative way to say "logic value 1"	*/
+
+//	#define PGX_ENABLE_1_S					2				/*!	To program the TIMER to do just only one count 	*/
+//	#define PGX_ENABLE_LOOP					3				/*!	To program the TIMER to do a continuos counting	*/
+
+	#define	PGX_INCLUDE						1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_NOT_INCLUDE					0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_MASTER						1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_SLAVE						2				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_BUSY							1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_READY						0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_BLOCKING						1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_NOT_BLOCKING					0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define	PGX_VERIFY						1				/*!	An alternative way to say "logic value 1"	*/
+	#define	PGX_NOT_VERIFY					0				/*!	An alternative way to say "logic value 0"	*/
+
+	#define PGX_TRUE							1				/*!	An alternative way to say "logic value 1"	*/
+	#define PGX_FALSE						0				/*!	An alternative way to say "logic value 0"	*/
+	
+	#define	PGX_POSITIVE						1				/*!	Positive logic	*/
+	#define	PGX_NEGATIVE						-1				/*!	Negative logic	*/
+
+	#define PGX_READ							1				/*!	An alternative way to say "logic value 1"	*/
+	#define PGX_WRITE						0				/*!	An alternative way to say "logic value 0"	*/
+	
+	#define PGX_FORWARD						0				/*!	An alternative way to say "logic value 0"	*/
+	#define PGX_REVERSE						1				/*!	An alternative way to say "logic value 1"	*/
+
+	#define PGX_INCLUDE						1				/*!	It indicates that an object is included		*/
+	#define PGX_EXCLUDE						0				/*!	It indicates that an object is removed		*/
+
+	#define	PGX_SEC							1				/*!	A time unit : Second	*/
+	#define	PGX_MSEC							2				/*!	A time unit : Millisecond	*/
+	#define	PGX_USEC							3				/*!	A time unit : Microsecond	*/
+
+	#define	PGX_HZ							4				/*!	A frequency unit : Hertz	*/
+	#define	PGX_KHZ							5				/*!	A frequency unit : Kilohertz	*/
+	#define	PGX_MHZ							6				/*!	A frequency unit : Megahertz	*/
+
+	#define PGX_RELEASE						0				/*!	The state of a project : Debug	*/
+	#define PGX_DEBUG						1				/*!	The state of a project : release	*/
+	
+	#define PGX_NONE							0				/*!	An alternative way to say "logic value 0"	*/
+	#define PGX_STANDARD						1				/*!	A module state : Standard	*/
+	#define PGX_ENHANCED						2				/*!	A module state : Enhanced	*/
+	
+	#define PGX_MANUAL						0				/*!	A Serial module mode : Manual	*/
+	#define PGX_SEMI_AUTOMATIC				1				/*!	A Serial module mode : SemiAutomatic	*/
+	#define PGX_AUTOMATIC					2				/*!	A Serial module mode : Automatic	*/
+
+//	#define	PGX_PWM_1_MODE					//defined in pgx_<mcu>.h
+//	#define	PGX_PWM_2_MODE					//defined in pgx_<mcu>.h
+
+//	#define SINGLE_OUT						//defined in ../plib/pwm.h
+//	#define HALF_OUT						//defined in ../plib/pwm.h
+//	#define FULL_OUT_FWD					//defined in ../plib/pwm.h
+//	#define FULL_OUT_REV					//defined in ../plib/pwm.h
+//	#define PWM_MODE_1						//defined in ../plib/pwm.h
+//	#define PWM_MODE_2						//defined in ../plib/pwm.h
+//	#define PWM_MODE_3						//defined in ../plib/pwm.h
+//	#define PWM_MODE_4						//defined in ../plib/pwm.h
+		
+	#define	PGX_DEBUG_LCD_CHAR				1				/*!	To use the LCD CHAR as debug output */
 //	#define PGX_DEBUG_LCD_PCD8544			2
-	//------------------------------------------------------------------------
-	#define PGX_COMMAND						0								/*!	The byte is a Command */
-	#define PGX_DATA						1								/*!	The byte is a Data */
-	//------------------------------------------------------------------------
-	#define PGX_MISSING						-100							/*!	An error state : Missing */
-	//------------------------------------------------------------------------
-	#define PGX_CONTROLLER_0				0								/*!	This is the controller 0 */
-	#define PGX_CONTROLLER_1				1								/*!	This is the controller 1 */
-	#define PGX_CONTROLLER_2				2								/*!	This is the controller 2 */
-	#define PGX_CONTROLLER_3				3								/*!	This is the controller 3 */
-	//------------------------------------------------------------------------
-	#define	PGX_LINE_0						0								/*!	This is the line 0 */
-	#define	PGX_LINE_1						1								/*!	This is the line 1 */
-	#define	PGX_LINE_2						2								/*!	This is the line 2 */
-	#define	PGX_LINE_3						3								/*!	This is the line 3 */
-	//------------------------------------------------------------------------
-	#define	PGX_SENSOR_METHOD_BETA			1								/*!	Beta calculation method for ntc sensors */
-	#define	PGX_SENSOR_METHOD_COEF			2								/*!	Coefficients calculation method for ntc sensors */
-	//------------------------------------------------------------------------
-	#define	PGX_DEGREES_CELSIUS				1								/*!	Indicates the use of Celsius scale */		//(generic define, not dedicated to the sensor module)
-	#define	PGX_DEGREES_FAHRENHEIT			2								/*!	Indicates the use of Fahrenheit scale */	//(generic define, not dedicated to the sensor module)
-	//------------------------------------------------------------------------
-	#define	PGX_LSB_FIRST					0								/*! It indicates whether the byte is read or written starting from the least significant bit LSB */
-	#define	PGX_MSB_FIRST					1								/*! It indicates whether the byte is read or written starting from the most significant bit MSB */
-	//------------------------------------------------------------------------
-	#define	PGX_PARALLEL_MODE				0								/*! It indicates whether the item is parallel */
-	#define	PGX_SERIAL_MODE					1								/*! It indicates whether the item is serial */
+	
+	#define PGX_COMMAND						0				/*!	The byte is a Command */
+	#define PGX_DATA							1				/*!	The byte is a Data */
+	
+	#define PGX_MISSING						-100			/*!	An error state : Missing */
+	
+	#define PGX_CONTROLLER_0					0				/*!	This is the controller 0 */
+	#define PGX_CONTROLLER_1					1				/*!	This is the controller 1 */
+	#define PGX_CONTROLLER_2					2				/*!	This is the controller 2 */
+	#define PGX_CONTROLLER_3					3				/*!	This is the controller 3 */
+	
+	#define	PGX_LINE_0						0				/*!	This is the line 0 */
+	#define	PGX_LINE_1						1				/*!	This is the line 1 */
+	#define	PGX_LINE_2						2				/*!	This is the line 2 */
+	#define	PGX_LINE_3						3				/*!	This is the line 3 */
+
+	#define	PGX_HD44780						1				/*!	The name of the controller HD44780 */
+	
+	#define	PGX_SENSOR_METHOD_BETA			1				/*!	Beta calculation method for ntc sensors */
+	#define	PGX_SENSOR_METHOD_COEF			2				/*!	Coefficients calculation method for ntc sensors */
+	
+	#define	PGX_DEGREES_CELSIUS				1				/*!	Indicates the use of Celsius scale */		//(generic define, not dedicated to the sensor module)
+	#define	PGX_DEGREES_FAHRENHEIT			2				/*!	Indicates the use of Fahrenheit scale */	//(generic define, not dedicated to the sensor module)
+	
+	#define	PGX_LSB_FIRST					0				/*! It indicates whether the byte is read or written starting from the least significant bit LSB */
+	#define	PGX_MSB_FIRST					1				/*! It indicates whether the byte is read or written starting from the most significant bit MSB */
+
+	#define	PGX_PARALLEL						0				/*! It indicates whether the item is parallel */
+	#define	PGX_SERIAL						1				/*! It indicates whether the item is serial */
+	#define	PGX_PARALLEL_MODE				PGX_PARALLEL							/*! Name used by PGX 2021, same as PGX_PARALLEL */
+	#define	PGX_SERIAL_MODE					PGX_SERIAL								/*! Name used by PGX 2021, same as PGX_SERIAL */
 	//------------------------------------------------------------------------
 	//	M A T H E M A T I C A L   C O N S T A N T S   D E F I N E S
 	//------------------------------------------------------------------------
@@ -150,9 +211,53 @@
 	//	C H E M I S T R Y   C O N S T A N T S   D E F I N E S
 	//------------------------------------------------------------------------
 	#define	PGX_CONST_AVOGADRO               6.02214129E+23					//!< Avogadro's number
-	//------------------------------------------------------------------------
-	//	P I N   D E F I N E S
-	//------------------------------------------------------------------------
+
+	//------------------------------------------------------------------------------
+	//      B O A R D   D E F I N E S
+	//------------------------------------------------------------------------------
+
+	#define	PGX_BOARD_USER_DEFINED			0				/*!	PicGIMX will run on a user define board */
+	#define	PGX_BOARD_A						1				/*!	PicGIMX will run on a BOARD A */
+	#define	PGX_BOARD_EXPERIENCE				2				/*!	PicGIMX will run on a BOARD EXPERIENCE */
+
+    #include <math.h>
+
+	//------------------------------------------------------------------------------
+	//		M A T H E M A T I C A L   C O N S T A N T S
+	//------------------------------------------------------------------------------
+	#define	PGX_CONSTANTS_PI							3.1415926535897						//!< Pi-Greek
+	#define	PGX_CONSTANTS_2PI						6.2831853071795						//!< 2 * Pi-Greek
+	#define	PGX_CONSTANTS_EULER						2.7182818284590						//!< Euler's number. Base of the natural logarithm
+
+	//------------------------------------------------------------------------------
+	//		P H Y S I C A L   C O N S T A N T S
+	//------------------------------------------------------------------------------
+	#define	PGX_CONSTANTS_LIGHT_VELOCITY				299792458							//!< Speed of light. Unit of measure: [m/s]
+	#define	PGX_CONSTANTS_BOLTZMANN					( 1.3806488E-23 )					//!< Boltzmann's constant. Unit of measure: [J/K]
+	#define	PGX_CONSTANTS_PLANK_JS					( 6.62606957E-34 )					//!< Planck's constant. Unit of measure: [J*s]
+	#define	PGX_CONSTANTS_PLANK_EV					( 4.13562852E-15 )					//!< Planck's constant. Unit of measure: [eV*s]
+	#define	PGX_CONSTANTS_ELEMENTARY_CHARGE			( 1.602176565E-19 ) 				//!< Elementary charge. Unit of measure: [C]
+	#define	PGX_CONSTANTS_GRAVITY_ACCELERATION		9.80665								//!< Gravitational acceleration. Unit of measure: [m/(s^2)]
+	#define	PGX_CONSTANTS_KELVIN_CONST				-273.15								//!< Absolute value of the absolute zero temperature (0�K) in degrees Celsius
+
+	//------------------------------------------------------------------------------
+	//		C H E M I S T R Y   C O N S T A N T S
+	//------------------------------------------------------------------------------
+	#define	PGX_CONSTANTS_AVOGADRO					( 6.02214129E+23 )					//!< Avogadro's number
+
+	//------------------------------------------------------------------------------
+	//      P I N   M A C R O   -   A r d u i n o   l i k e
+	//------------------------------------------------------------------------------
+
+	// PORT (P_) to read, LAT (L_) to write, TRIS (T_) to set the mode.
+
+	//	#define	pinMode( a , b )		T_ ## a = PGX_ ## b
+	//	#define	pinSet( a )				L_ ## a = PGX_SET
+	//	#define	pinClear( a )			L_ ## a = PGX_CLEAR
+	//	#define	digitalWrite( a , b )	L_ ## a = b
+	//	#define	digitalRead( a )		P_ ## a
+	//	#define	pinToggle( a )			L_ ## a ^= 1
+
 	/*!
 	 * \brief			This macro is useful to set a specific bit as INPUT or OUTPUT.
 	 * \param	pin		The pin to set [ E.g. T_B1 ]
@@ -160,21 +265,21 @@
 	 * \return			Nothing.
 	 */
 	#define	pgx_pin_mode( pin , mode )			pin = mode
-	//------------------------------------------------------------------------
+
 	/*!
 	 * \brief	This macro is useful to set a specific bit to logic level ONE.
 	 * \param	pin		The pin to set [ E.g. L_B1 ]
 	 * \return			Nothing.
 	 */
 	#define	pgx_pin_set( pin )					pin = PGX_SET
-	//------------------------------------------------------------------------
+
 	/*!
 	 * \brief	This macro is useful to set a specific bit to logic level ZERO.
 	 * \param	pin		The pin to set [ E.g. L_B1 ]
 	 * \return			Nothing.
 	 */
-	#define	pgx_pin_clear( pin )				pin = PGX_CLEAR
-	//------------------------------------------------------------------------
+	#define	pgx_pin_clear( pin )					pin = PGX_CLEAR
+
 	/*!
 	 * \brief	This macro is useful to set a specific bit to a specific value.
 	 * \param	pin		The pin to set [ E.g. L_B1 ]
@@ -182,24 +287,27 @@
 	 * \return			Nothing.
 	 */
 	#define	pgx_pin_write( pin , value )		pin = value
-	//------------------------------------------------------------------------
+
 	/*!
 	 * \brief	This macro is useful to read the logical level of a specific bit.
-	 * \param	pin		The pin to set [ E.g. P_B1 ]
+	 * \param	pin		The pin to set [ E.g. L_B1 ]
 	 * \return			The value of the requested pin.
 	 */
 	#define	pgx_pin_read( pin )				pin
-	//------------------------------------------------------------------------
+
 	/*!
-	 * \brief	With this function you can reverse the logic value present. \n If the value is 1 after the call will be 0, and vice versa.
+	 * \brief	This macro inverts the current logic value. \n If the value is 1 it becomes 0 after the call, and vice versa.
 	 * \param	pin		The pin to toggle [ E.g. L_B1 ]
 	 * \return			Nothing.
 	 */
-	#define	pgx_pin_toggle( pin )			( pin ^= 1 )
-	//------------------------------------------------------------------------
-	//	P O R T S	D E F I N E S
-	//------------------------------------------------------------------------
-	#define	P_A0				PORTAbits.RA1
+	#define	pgx_pin_toggle( pin )				( pin ^= 1 )
+
+
+	//------------------------------------------------------------------------------
+	//      P O R T S
+	//------------------------------------------------------------------------------
+
+	#define	P_A0				PORTAbits.RA0
 	#define	P_A1				PORTAbits.RA1
 	#define	P_A2				PORTAbits.RA2
 	#define	P_A3				PORTAbits.RA3
@@ -207,7 +315,7 @@
 	#define	P_A5				PORTAbits.RA5
 	#define	P_A6				PORTAbits.RA6
 	#define	P_A7				PORTAbits.RA7
-	//------------------------------------------------------------------------
+
 	#define	P_B0				PORTBbits.RB0
 	#define	P_B1				PORTBbits.RB1
 	#define	P_B2				PORTBbits.RB2
@@ -216,7 +324,7 @@
 	#define	P_B5				PORTBbits.RB5
 	#define	P_B6				PORTBbits.RB6
 	#define	P_B7				PORTBbits.RB7
-	//------------------------------------------------------------------------
+
 	#define	P_C0				PORTCbits.RC0
 	#define	P_C1				PORTCbits.RC1
 	#define	P_C2				PORTCbits.RC2
@@ -225,7 +333,7 @@
 	#define	P_C5				PORTCbits.RC5
 	#define	P_C6				PORTCbits.RC6
 	#define	P_C7				PORTCbits.RC7
-	//------------------------------------------------------------------------
+
 	#define	P_D0				PORTDbits.RD0
 	#define	P_D1				PORTDbits.RD1
 	#define	P_D2				PORTDbits.RD2
@@ -234,7 +342,7 @@
 	#define	P_D5				PORTDbits.RD5
 	#define	P_D6				PORTDbits.RD6
 	#define	P_D7				PORTDbits.RD7
-	//------------------------------------------------------------------------
+
 	#define	P_E0				PORTEbits.RE0
 	#define	P_E1				PORTEbits.RE1
 	#define	P_E2				PORTEbits.RE2
@@ -243,7 +351,7 @@
 	#define	P_E5				PORTEbits.RE5
 	#define	P_E6				PORTEbits.RE6
 	#define	P_E7				PORTEbits.RE7
-	//------------------------------------------------------------------------
+
 	#define	P_F0				PORTFbits.RF0
 	#define	P_F1				PORTFbits.RF1
 	#define	P_F2				PORTFbits.RF2
@@ -252,7 +360,7 @@
 	#define	P_F5				PORTFbits.RF5
 	#define	P_F6				PORTFbits.RF6
 	#define	P_F7				PORTFbits.RF7
-	//------------------------------------------------------------------------
+
 	#define	P_G0				PORTGbits.RG0
 	#define	P_G1				PORTGbits.RG1
 	#define	P_G2				PORTGbits.RG2
@@ -261,7 +369,7 @@
 	#define	P_G5				PORTGbits.RG5
 	#define	P_G6				PORTGbits.RG6
 	#define	P_G7				PORTGbits.RG7
-	//------------------------------------------------------------------------
+
 	#define	P_H0				PORTHbits.RH0
 	#define	P_H1				PORTHbits.RH1
 	#define	P_H2				PORTHbits.RH2
@@ -270,10 +378,14 @@
 	#define	P_H5				PORTHbits.RH5
 	#define	P_H6				PORTHbits.RH6
 	#define	P_H7				PORTHbits.RH7
+
+
+
 	//------------------------------------------------------------------------------
 	//      L A T
 	//------------------------------------------------------------------------------
-	#define	L_A0    			LATAbits.LATA1	
+
+	#define	L_A0				LATAbits.LATA0	
 	#define	L_A1				LATAbits.LATA1	
 	#define	L_A2				LATAbits.LATA2	
 	#define	L_A3				LATAbits.LATA3
@@ -281,7 +393,7 @@
 	#define	L_A5				LATAbits.LATA5	
 	#define	L_A6				LATAbits.LATA6	
 	#define	L_A7				LATAbits.LATA7	
-	//------------------------------------------------------------------------
+
 	#define	L_B0				LATBbits.LATB0	
 	#define	L_B1				LATBbits.LATB1	
 	#define	L_B2				LATBbits.LATB2	
@@ -290,7 +402,7 @@
 	#define	L_B5				LATBbits.LATB5	
 	#define	L_B6				LATBbits.LATB6	
 	#define	L_B7				LATBbits.LATB7	
-	//------------------------------------------------------------------------
+
 	#define	L_C0				LATCbits.LATC0	
 	#define	L_C1				LATCbits.LATC1	
 	#define	L_C2				LATCbits.LATC2	
@@ -299,7 +411,7 @@
 	#define	L_C5				LATCbits.LATC5	
 	#define	L_C6				LATCbits.LATC6	
 	#define	L_C7				LATCbits.LATC7	
-	//------------------------------------------------------------------------
+
 	#define	L_D0				LATDbits.LATD0	
 	#define	L_D1				LATDbits.LATD1	
 	#define	L_D2				LATDbits.LATD2	
@@ -308,7 +420,7 @@
 	#define	L_D5				LATDbits.LATD5	
 	#define	L_D6				LATDbits.LATD6	
 	#define	L_D7				LATDbits.LATD7	
-	//------------------------------------------------------------------------
+
 	#define	L_E0				LATEbits.LATE0	
 	#define	L_E1				LATEbits.LATE1	
 	#define	L_E2				LATEbits.LATE2	
@@ -317,7 +429,7 @@
 	#define	L_E5				LATEbits.LATE5	
 	#define	L_E6				LATEbits.LATE6	
 	#define	L_E7				LATEbits.LATE7	
-	//------------------------------------------------------------------------
+
 	#define	L_F0				LATFbits.LATF0	
 	#define	L_F1				LATFbits.LATF1	
 	#define	L_F2				LATFbits.LATF2	
@@ -326,7 +438,7 @@
 	#define	L_F5				LATFbits.LATF5	
 	#define	L_F6				LATFbits.LATF6	
 	#define	L_F7				LATFbits.LATF7	
-	//------------------------------------------------------------------------
+
 	#define	L_G0				LATGbits.LATG0	
 	#define	L_G1				LATGbits.LATG1	
 	#define	L_G2				LATGbits.LATG2	
@@ -335,7 +447,7 @@
 	#define	L_G5				LATGbits.LATG5	
 	#define	L_G6				LATGbits.LATG6	
 	#define	L_G7				LATGbits.LATG7	
-	//------------------------------------------------------------------------
+
 	#define	L_H0				LATHbits.LATH0	
 	#define	L_H1				LATHbits.LATH1	
 	#define	L_H2				LATHbits.LATH2	
@@ -344,10 +456,14 @@
 	#define	L_H5				LATHbits.LATH5	
 	#define	L_H6				LATHbits.LATH6	
 	#define	L_H7				LATHbits.LATH7	
+
+
+
 	//------------------------------------------------------------------------------
 	//      T R I S
 	//------------------------------------------------------------------------------
-	#define	T_A0				TRISAbits.TRISA1	
+
+	#define	T_A0				TRISAbits.TRISA0	
 	#define	T_A1				TRISAbits.TRISA1	
 	#define	T_A2				TRISAbits.TRISA2	
 	#define	T_A3				TRISAbits.TRISA3
@@ -355,7 +471,7 @@
 	#define	T_A5				TRISAbits.TRISA5	
 	#define	T_A6				TRISAbits.TRISA6	
 	#define	T_A7				TRISAbits.TRISA7	
-	//------------------------------------------------------------------------
+
 	#define	T_B0				TRISBbits.TRISB0	
 	#define	T_B1				TRISBbits.TRISB1	
 	#define	T_B2				TRISBbits.TRISB2	
@@ -364,7 +480,7 @@
 	#define	T_B5				TRISBbits.TRISB5	
 	#define	T_B6				TRISBbits.TRISB6	
 	#define	T_B7				TRISBbits.TRISB7	
-	//------------------------------------------------------------------------
+
 	#define	T_C0				TRISCbits.TRISC0	
 	#define	T_C1				TRISCbits.TRISC1	
 	#define	T_C2				TRISCbits.TRISC2	
@@ -373,7 +489,7 @@
 	#define	T_C5				TRISCbits.TRISC5	
 	#define	T_C6				TRISCbits.TRISC6	
 	#define	T_C7				TRISCbits.TRISC7	
-	//------------------------------------------------------------------------
+
 	#define	T_D0				TRISDbits.TRISD0	
 	#define	T_D1				TRISDbits.TRISD1	
 	#define	T_D2				TRISDbits.TRISD2	
@@ -382,7 +498,7 @@
 	#define	T_D5				TRISDbits.TRISD5	
 	#define	T_D6				TRISDbits.TRISD6	
 	#define	T_D7				TRISDbits.TRISD7	
-	//------------------------------------------------------------------------
+
 	#define	T_E0				TRISEbits.TRISE0	
 	#define	T_E1				TRISEbits.TRISE1	
 	#define	T_E2				TRISEbits.TRISE2	
@@ -391,7 +507,7 @@
 	#define	T_E5				TRISEbits.TRISE5	
 	#define	T_E6				TRISEbits.TRISE6	
 	#define	T_E7				TRISEbits.TRISE7	
-	//------------------------------------------------------------------------
+
 	#define	T_F0				TRISFbits.TRISF0	
 	#define	T_F1				TRISFbits.TRISF1	
 	#define	T_F2				TRISFbits.TRISF2	
@@ -400,7 +516,7 @@
 	#define	T_F5				TRISFbits.TRISF5	
 	#define	T_F6				TRISFbits.TRISF6	
 	#define	T_F7				TRISFbits.TRISF7	
-	//------------------------------------------------------------------------
+
 	#define	T_G0				TRISGbits.TRISG0	
 	#define	T_G1				TRISGbits.TRISG1	
 	#define	T_G2				TRISGbits.TRISG2	
@@ -409,7 +525,7 @@
 	#define	T_G5				TRISGbits.TRISG5	
 	#define	T_G6				TRISGbits.TRISG6	
 	#define	T_G7				TRISGbits.TRISG7	
-	//------------------------------------------------------------------------
+
 	#define	T_H0				TRISHbits.TRISH0	
 	#define	T_H1				TRISHbits.TRISH1	
 	#define	T_H2				TRISHbits.TRISH2	
@@ -418,21 +534,71 @@
 	#define	T_H5				TRISHbits.TRISH5	
 	#define	T_H6				TRISHbits.TRISH6	
 	#define	T_H7				TRISHbits.TRISH7
-	//------------------------------------------------------------------------
 
-#endif /* _PGIMX_DEFINE_H_ */
+#endif /* _PGIMX_DEFINES_H_ */
+
+
+	//------------------------------------------------------------------------------
+	//      H E A D E R   M E S S A G E S
+	//------------------------------------------------------------------------------
+	//		HM = HEADER-MODULE;	HS = HEADER-SYSTEM; HB = HEADER-BOARD; HF = HEADER-FUNCTION;
+	
+//	#define PGX_HS_PG			PicGIMX >>>
+	
+//	#define PGX_HS_CORE			Core >>>
+//	#define PGX_HS_MSG			Message >>>
+//	#define PGX_HS_NOTE			Note >>>
+//	#define PGX_HS_SUGG			Hint >>>
+//	#define PGX_HS_ERR			ERROR !!! >>>
+//	#define PGX_HS_CONTINUE		Continue >>>
+	
+//	#define PGX_HM_LCD_HD44780	LCD HD44780 module >>>
+//	#define PGX_HM_LCD_PCD8544	LCD PCD8544 module >>>
+//	#define PGX_HM_LCD_9340		LCD 9340 module >>>
+//	#define PGX_HM_IRQ			IRQ module >>>
+//	#define PGX_HM_EXT_MEM		EXTERNAL MEMORY module >>>
+//	#define PGX_HM_DELAY			DELAY module >>>
+//	#define PGX_HM_SERVO			SERVO module >>>
+//	#define PGX_HM_ERROR			ERROR module >>>
+//	#define PGX_HM_FONT			FONT module >>>
+//	#define PGX_HM_ADC			ADC module >>>
+//	#define PGX_HM_SPI			SPI module >>>
+//	#define PGX_HM_SERIAL		SERIAL module >>>
+//	#define PGX_HM_EE			EE module >>>
+//	#define PGX_HM_TIMER			TIMER module >>>
+//	#define PGX_HM_TIMER0		TIMER 0 module >>>
+//	#define PGX_HM_TIMER1		TIMER 1 module >>>
+//	#define PGX_HM_SPI			SPI module >>>
+//	#define PGX_HM_PWM			PWM module >>>
+//	#define PGX_HM_PWM1			PWM 1 module >>>
+//	#define PGX_HM_PWM2			PWM 2 module >>>
+//	#define PGX_HM_BUZZER		BUZZER module >>>
+//	#define PGX_HM_ENCODER		ENCODER module >>>
+//	#define PGX_HM_UNIV_CONST	UNIVERSAL CONSTANTS >>>
+//	#define PGX_HM_SENSOR		SENSOR module >>>
+//	#define PGX_HM_RTC_DS1302	RTC_DS1302 module >>>
+//	#define PGX_HM_3WIRE			3WIRE module >>>
+	
+//	#define PGX_HF_FTOA			FTOA function >>>
+	
+//	#define PGX_HF_GCP			GCP Protocol >
+	
+//	#define PGX_HB_A				Board A >>>
+//	#define PGX_HB_EXPERIENCE	Experience Board >>>
+
+
 
 /*!
-	\page	PGX_consideraproj		Planning a new project with PicGIM
+	\page	PGX_consideraproj		Planning a new project with PicGIMX
 		\tableofcontents
 	
 		\n
 		\image html planning.png
 		\n 
 			
-		To plan a new project with PicGIM you need to consider in detail what modules will need to enable. \n
+		To plan a new project with PicGIMX you need to consider in detail what modules will need to enable. \n
 		And with even more attention to which microcontroller to use. \n
-		Keep in mind that PicGIM, in the next milestone will be even more careful in the use of the Program Memory and RAM and even more configurable. \n
+		Keep in mind that PicGIMX, in the next milestone will be even more careful in the use of the Program Memory and RAM and even more configurable. \n
 
 		\htmlonly <br><br> \endhtmlonly
 
@@ -450,7 +616,7 @@
 		&nbsp;&nbsp;&nbsp;&nbsp;The type of optimization used. \n
 		&nbsp;&nbsp;&nbsp;&nbsp;Enabling or not the Error module for debugging. \n \n
 		</i>
-		Regarding the Set Instruction is necessary to keep in mind that NOT all microcontrollers support them. \n \n
+		Regarding the instruction set, keep in mind that NOT all microcontrollers support them. \n \n
 		For the collection of all these data are heading choices three levels of optimization. \n
 		<i>
 		&nbsp;&nbsp;&nbsp;&nbsp;The first level is NOT optimized. \n
@@ -458,12 +624,12 @@
 		&nbsp;&nbsp;&nbsp;&nbsp;The third level is the commercial version of the C18 which includes the Procedural Abstraction. \n \n
 		</i>
 		During the development of a project the debugging is very important. \n
-		PicGIM provides the Error module to have, immediately run time, the feedback if the parameters passed to the other modules are correct or not. \n
+		PicGIMX provides the Error module to have, immediately run time, the feedback if the parameters passed to the other modules are correct or not. \n
 		If you choose a microcontroller with a narrow program memory may NOT be able to enable it. \n \n
-		To do the calculations PicGIM has been virtually separated into two elements. \n
+		To do the calculations PicGIMX has been virtually separated into two elements. \n
 		Its structure and each individual module. \n \n
- 		So, to get an accurate measure of the resources taken up by PicGIM you need to collect the data of the MODULES that interest and summing them. \n
-		To the sum of MODULES will add the space taken up by the STRUCTURE of PicGIM always in the same configuration chosen previously. \n
+ 		So, to get an accurate measure of the resources taken up by PicGIMX you need to collect the data of the MODULES that interest and summing them. \n
+		To the sum of MODULES will add the space taken up by the STRUCTURE of PicGIMX always in the same configuration chosen previously. \n
 
   		\htmlonly <br> \endhtmlonly
 
@@ -472,7 +638,7 @@
  		\htmlonly <hr> \endhtmlonly
 		\endcode
 		
-		Here is a table that summarizes chromatically the attention to be placed in the choice of the microcontroller to use in a PicGIM project. \n
+		Here is a table that summarizes chromatically the attention to be placed in the choice of the microcontroller to use in a PicGIMX project. \n
 
 		\endcode
 
@@ -482,16 +648,16 @@
  	
 		\n
 
-		\attention		In this table are ONLY microcontrollers currently supported by PicGIM. \n The microcontrollers supported are constantly increasing, and in case of a specific request, please write to info@gkript.org.
+		\attention		This table lists ONLY the microcontrollers currently supported by PicGIMX. \n The list of supported microcontrollers keeps growing: for a specific request, please write to info@gkript.org.
 
 		<p>
 			As you can see the 18F2320 is colored orange which means a critical situation. \n
-			This does NOT mean that there are no applications that PicGIM can do on this MCU. \n
-			Simply will need a good project planning for configuring PicGIM always keeping in mind the amount of Program Memory required for main algorithm. \n
+			This does NOT mean that there are no applications that PicGIMX can do on this MCU. \n
+			Simply will need a good project planning for configuring PicGIMX always keeping in mind the amount of Program Memory required for main algorithm. \n
  			In the next section are shown, in detail, the amount of Program Memory and Static RAM necessary for the inclusion of each module.
 		</p> 
 
-		\attention	The next milestone (1.0) PicGIM can work generically with all MCU 18F. \n
+		\attention	In the next milestone (1.0), PicGIMX will be able to work generically with all 18F MCUs. \n
 					The module EasyFuse today is compulsory but from next milestone it can be disabled as the others.
 
   		\htmlonly <br> \endhtmlonly
@@ -504,7 +670,7 @@
 		The calculations were performed in conditions of "FROZEN CODE". \n
 		The calculation methods were as follows : \n \n
 
-		\warning	If is used MplabX you must keep in mind that is not supported directly the Extended Instruction Set modality in compilation. \n It will be necessary to set this mode manually by following the guide HERE : \ref getstartmpxhowtoxinst
+		\warning	If you use MPLAB X, keep in mind that the Extended Instruction Set mode is not directly supported in compilation. \n You will have to set this mode manually by following the guide HERE: \ref getstartmpxhowtoxinst
 
 		\n
  
@@ -536,12 +702,12 @@
 			\endhtmlonly
  	\htmlonly <br><br> \endhtmlonly
 
-		\subsection		planmicrodetailscore	The PicGIM core structure
+		\subsection		planmicrodetailscore	The PicGIMX core structure
 
 			\htmlonly <hr> \endhtmlonly
 			\endcode
 
-			The amount of resources required by the internal structure of PicGIM is calculated by disabling all its features. \n \n
+			The amount of resources required by the internal structure of PicGIMX is calculated by disabling all its features. \n \n
 
 			\subsubsection	planmicrodetailscoretable		Table
 			\endcode
@@ -569,7 +735,7 @@
 
 			\image	html	delay-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 			\subsubsection	planmicrodetailsdelaychart		Chart
@@ -593,7 +759,7 @@
 
 			\image	html	events-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -626,7 +792,7 @@
 
 			\image	html	lcd-hd44780-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -658,7 +824,7 @@
 
 			\image	html	adconv-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -689,7 +855,7 @@
 
 			\image	html	spi-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -720,7 +886,7 @@
 
 			\image	html	sensor-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -750,7 +916,7 @@
 
 			\image	html	encoder-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -775,7 +941,7 @@
 
 			\image	html	serial-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -806,7 +972,7 @@
 
 			\image	html	pwm-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -837,7 +1003,7 @@
 
 			\image	html	timer-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -868,7 +1034,7 @@
 
 			\image	html	ee-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -893,7 +1059,7 @@
 
 			\image	html	ftoa-table.png
 
-			\note	The resources needed by each module were calculated compiling PicGIM with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIM structure.
+			\note	The resources needed by each module were calculated compiling PicGIMX with only this module enabled, including any dependencies, and subtracting the amount of Program memory and Static RAM of the PicGIMX structure.
 
 			\n
 
@@ -909,6 +1075,7 @@
 			\image	html	ftoa_error_graph.png
 
 			\n\n
+
   */
 
 

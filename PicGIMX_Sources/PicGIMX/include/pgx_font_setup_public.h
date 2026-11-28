@@ -1,0 +1,62 @@
+//
+// pgx_font_setup_public.h
+//
+// picGim  -  Generic Information Manager for Pic 18 family uControllers 
+// Version 0.5-x
+// AsYntote - SkyMatrix
+//
+/*#############################################################################
+
+	Copyright (C) 2002, 2003 
+	Danilo Zannoni (AsYntote) - Corrado Tumiati (SkyMatrix)
+
+	This file is part of Gim library.
+
+	picGim is free software; you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation; either version 2 of the License, or
+	(at your option) any later version.
+
+	picGim is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with picGim; if not, write to the Free Software
+	Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+#############################################################################*/
+
+/*!	\file		pgx_font_setup_public.h
+	\version	0.5-0
+	\brief		Copyright (C) 2001, 2013<BR>
+				Danilo Zannoni (AsYntote) - Corrado Tumiati (SkyMatrix)<BR>
+				Released under the terms of the GNU General Public License v2<BR>
+				[ http://gkript.org/gk_gpl_v2.php ]
+*/ 		
+
+#ifndef	__PGIMX_FONT_SETUP_PUBLIC_H__
+	#define	__PGIMX_FONT_SETUP_PUBLIC_H__
+	
+	#if ( PGIMX_FONT == PGX_ENABLE )
+		//------------------------------------------------------------------------------
+		//		S T A N D A R D   F O N T
+		//------------------------------------------------------------------------------
+		#define		PGIMX_FONT_5X5_STD			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		#define		PGIMX_FONT_5X5_STD_M			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		#define		PGIMX_FONT_5X6_STD			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		#define		PGIMX_FONT_5X6_STD_M			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		#define		PGIMX_FONT_5X7_STD			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		#define		PGIMX_FONT_5X7_STD_M			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		//------------------------------------------------------------------------------
+		//		S G U   S P E C I A L   F O N T
+		//------------------------------------------------------------------------------
+		// #define		PGIMX_FONT_SGU_3X8			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		// #define		PGIMX_FONT_SGU_6X16			PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		// #define		PGIMX_FONT_SGU_6X16_UP		PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+		// #define		PGIMX_FONT_SGU_6X16_DW		PGX_INCLUDE		//!< Must be: PGX_INCLUDE || PGX_NOT_INCLUDE
+	#endif
+#endif	/*  __PGIMX_FONT_SETUP_PUBLIC_H__  */
+
+
