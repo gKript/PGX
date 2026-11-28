@@ -1,9 +1,9 @@
 //
 
-#ifndef _PGIM_FLASH_H_
-	#define _PGIM_FLASH_H_
+#ifndef _PGIMX_FLASH_H_
+	#define _PGIMX_FLASH_H_
 
-	#if ( PGIM_FLASH == PG_ENABLE )
+	#if ( PGIMX_FLASH == PGX_ENABLE )
 			
 		// sono nel .h del processore
 		// extern volatile near unsigned char       	TABLAT;
@@ -12,12 +12,12 @@
 		// extern volatile near unsigned char       	TBLPTRH;
 		// extern volatile near unsigned char       	TBLPTRU;
 	
-		void	pg_flash_execute					( void );
-		void	pg_flash_set_table_pointer			( _pg_Uint32 pg_ptr_address );
-		void	pg_flash_read						( _pg_Uint32 pg_address_start, _pg_Uint32 pg_byte_number, _pg_Uint8 *pg_buffer_read );
-		void	pg_flash_erase						( _pg_Uint32 pg_address_start, _pg_Uint16 pg_erase_block_number );
-		void	pg_flash_write_word					( _pg_Uint32 pg_address_word, _pg_Uint16 pg_data );
-		void	pg_flash_write_block				( _pg_Uint32 pg_address_start, _pg_Uint16 pg_write_block_number, _pg_Uint8 * pg_buffer_write );
+		void	pgx_flash_execute					( void );
+		void	pgx_flash_set_table_pointer			( _pgx_Uint32 pgx_ptr_address );
+		void	pgx_flash_read						( _pgx_Uint32 pgx_address_start, _pgx_Uint32 pgx_byte_number, _pgx_Uint8 *pgx_buffer_read );
+		void	pgx_flash_erase						( _pgx_Uint32 pgx_address_start, _pgx_Uint16 pgx_erase_block_number );
+		void	pgx_flash_write_word					( _pgx_Uint32 pgx_address_word, _pgx_Uint16 pgx_data );
+		void	pgx_flash_write_block				( _pgx_Uint32 pgx_address_start, _pgx_Uint16 pgx_write_block_number, _pgx_Uint8 * pgx_buffer_write );
 		
 	#endif
 #endif

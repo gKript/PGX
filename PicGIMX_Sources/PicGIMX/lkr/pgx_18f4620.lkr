@@ -1,5 +1,5 @@
 //
-// pgim_18f4620.lkr
+// pgx_18f4620.lkr
 //
 // PicGim  -  Generic Information Manager for Pic 18 / 24 family uControllers 
 // Version 0.5-x
@@ -28,7 +28,7 @@
 
 #############################################################################*/
 
-/*!		\file			pgim_18f4620.lkr
+/*!		\file			pgx_18f4620.lkr
 		\version		0.5-0
 		\date			2002 - 2014
 		\brief			
@@ -41,7 +41,7 @@
 
 ////////////////////////////////////////////////////////////////////////////////
 //
-//		pgim_18f4620.lkr
+//		pgx_18f4620.lkr
 //
 //		Large memory allocation
 //

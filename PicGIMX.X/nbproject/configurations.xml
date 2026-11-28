@@ -21,8 +21,6 @@
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_selective_compiling_setup.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_hardware_setup_public.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_pin_mapping.h</itemPath>
-      <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_custom_type - Copy.h</itemPath>
-      <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_delay.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_lcd_hd44780.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_serial.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_serial_setup_public.h</itemPath>
@@ -32,6 +30,10 @@
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_event_setup_public.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_flash.h</itemPath>
       <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_flash_lvp.h</itemPath>
+      <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_caldelay.h</itemPath>
+      <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_usart.h</itemPath>
+      <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_compiler.h</itemPath>
+      <itemPath>../PicGIMX_Sources/PicGIMX/include/pgx_config.h</itemPath>
     </logicalFolder>
     <logicalFolder name="LinkerScript"
                    displayName="Linker Files"
@@ -43,15 +45,12 @@
       <logicalFolder name="PicGIMX" displayName="PicGIMX" projectFiles="true">
         <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_init.c</itemPath>
         <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_pin.c</itemPath>
-        <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_delay.c</itemPath>
+        <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_caldelay.c</itemPath>
         <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_lcd_hd44780.c</itemPath>
         <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_serial.c</itemPath>
-        <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_timer.c</itemPath>
-        <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_event.c</itemPath>
-        <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_flash.c</itemPath>
         <itemPath>../PicGIMX_Sources/PicGIMX/src/pgx_flash_lvp.c</itemPath>
       </logicalFolder>
-      <itemPath>../../../PicDownloader_2021/GIT/gkDL18F/ControlPic/main.c</itemPath>
+      <itemPath>../PicGIMX_Sources/main_gkdl18f_0.100.c</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -64,8 +63,8 @@
     <Elem>../PicGIMX_Sources/PicGIMX/include</Elem>
     <Elem>../PicGIMX_Sources/PicGIMX/src</Elem>
     <Elem>../PicGIMX_Sources/PicGIMX/lkr</Elem>
-    <Elem>../PicGIMX_Sources/PicGIMX/include/pgim_mcu</Elem>
-    <Elem>../../../PicDownloader_2021/GIT/gkDL18F/ControlPic</Elem>
+    <Elem>../PicGIMX_Sources/PicGIMX/include/pgx_mcu</Elem>
+    <Elem>../PicGIMX_Sources/PicGIMX/include/pgx_box</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>
@@ -116,10 +115,10 @@
         <property key="call-prologues" value="false"/>
         <property key="default-bitfield-type" value="true"/>
         <property key="default-char-type" value="true"/>
-        <property key="define-macros" value=""/>
+        <property key="define-macros" value="PGIMX_SERIAL=PGX_ENABLE;PGIMX_LCD_HD44780=PGX_ENABLE"/>
         <property key="disable-optimizations" value="true"/>
         <property key="extra-include-directories"
-                  value="..\PicGIMX_Sources\PicGIMX\include;..\PicGIMX_Sources\PicGIMX\include\pgx_mcu;..\PicGIMX_Sources\PicGIMX\include\pgx_module"/>
+                  value="..\PicGIMX_Sources\PicGIMX\include;..\PicGIMX_Sources\PicGIMX\include\pgx_mcu;..\PicGIMX_Sources\PicGIMX\include\pgx_box"/>
         <property key="favor-optimization-for" value="-speed,+space"/>
         <property key="garbage-collect-data" value="true"/>
         <property key="garbage-collect-functions" value="true"/>

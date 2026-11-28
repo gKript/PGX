@@ -1,7 +1,7 @@
 /*
 	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
 
-	File name :		pgim_18f4620_public.h
+	File name :		pgx_18f4620_public.h
 	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
 	Author :		Danilo Zannoni (AsYntote) - Corrado Tumiati (SkyMatrix)
 
@@ -10,12 +10,12 @@
 	Since version :			0.1-0
 	Deprecated version :	This file is not deprecated.
 
-	See also related :		pgim_18f4620.h
+	See also related :		pgx_18f4620.h
 
 	START LICENSE	GPL	V3.0
 
-		PicGIM is a "modular library from scratch".
-		PicGIM is developed to work with PIC18F (R) MCU family only.
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
 
 		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
 
@@ -36,14 +36,14 @@
  */
 
  /*!
-		\file		pgim_18f4620_public.h
+		\file		pgx_18f4620_public.h
 		\version	0.5-0
 		\date		2002 - 2015
 		\brief		The public configuration file for the 18F4620 uController.
 		\author		Danilo Zannoni (AsYntote)
 		\author		Corrado Tumiati (SkyMatrix)
-		\copyright	PicGIM is part of the We.PIC project. \n
-					PicGIM is released under the terms of the GNU General Public License V3. \n
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
 					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
 					[ http://www.gnu.org/licenses/gpl-3.0.html ]
 		\attention	This file is defined as public and therefore must be edited for proper configuration of the library.
@@ -52,13 +52,16 @@
 #ifndef _PGIMX_18F4620_PUBLIC_H_
 	#define _PGIMX_18F4620_PUBLIC_H_
 
-	// #ifdef	_PGIMX_H_
-		// #ifdef _PGIMX_18F4620_PRIVATE_H_
-
-			// #if( PGX_USE_INTERNAL_OSC == PGX_DISABLE )
-				// #pragma	config OSC			= ECIO6  		// Used only with external oscillator
-			// #endif
-				
+	#ifdef	_GIM_H_
+		#ifdef _PGIMX_18F4620_PRIVATE_H_
+		
+			/** CONFIGURATION **************************************************/
+			
+			//---[ Fuses ]---
+			#if ( PGX_USE_INTERNAL_OSC == PGX_DISABLE )
+				#pragma	config OSC			= ECIO6  		// Used only with external oscillator
+			#endif
+			
 			#pragma config FCMEN			= OFF
 			#pragma config IESO				= OFF
 			#pragma config PWRT				= OFF
@@ -71,7 +74,11 @@
 			#pragma config PBADEN			= OFF
 			#pragma config CCP2MX			= PORTC			//PORTC		//PORTBE
 			#pragma config STVREN			= OFF
-			#pragma config LVP				= OFF
+			#if ( PGIMX_FLASH_LVP == PGX_ENABLE )
+				#pragma config LVP			= ON
+			#else
+				#pragma config LVP			= OFF
+			#endif
 			#pragma config DEBUG			= OFF
 			#pragma config CP0				= OFF
 			#pragma config CP1				= OFF
@@ -90,8 +97,17 @@
 			#pragma config EBTR2			= OFF
 			#pragma config EBTR3			= OFF
 			#pragma config EBTRB			= OFF
-		// #endif
-	// #endif
+			//---[ ENDFuses ]---
+
+			/*******************************************************************/
+
+			#if ( PGX_VERBOSE == PGX_ENABLE ) && ( PGX_SUGGESTION == PGX_ENABLE )
+				#warning	PicGIMX >>> Core >>> Hint >>> All fuses are set as you want.
+			#endif
+		#else
+			#warning	PicGIMX >>> Core >>> This file is not for a direct include!
+		#endif
+	#endif
 #endif /* _PGIMX_18F4620_PUBLIC_H_ */
 
 

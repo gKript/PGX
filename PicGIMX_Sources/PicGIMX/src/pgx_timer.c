@@ -14,8 +14,8 @@
 
 	START LICENSE	GPL	V3.0
 
-		PicGIM is a "modular library from scratch".
-		PicGIM is developed to work with PIC18F (R) MCU family only.
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
 
 		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
 
@@ -42,21 +42,23 @@
 		\brief		To easily use the Timer device.
 		\author		Danilo Zannoni (AsYntote)
 		\author		Corrado Tumiati (SkyMatrix)
-		\copyright	PicGIM is part of the We.PIC project. \n
-					PicGIM is released under the terms of the GNU General Public License V3. \n
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
 					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
 					[ http://www.gnu.org/licenses/gpl-3.0.html ]
 		\attention	This is not a file defined as public and therefore would not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
 */
 
+
+
 #include "pgx.h"
 
 #if ( PGIMX_TIMER == PGX_ENABLE )
-	//------------------------------------------------------------------------
+
 	#if ( PGX_PROJECT_STATE == PGX_DEBUG )
-		#warning	PGX >>> Message >>> This file is compiling.
+		#warning	PicGIMX >>> Message >>> This file is compiling.
 	#endif
-	//------------------------------------------------------------------------
+
 	#if ( PGIMX_TIMER_0 != PGX_DISABLE )
 		_pgx_float		pgx_timer_0_period;
 		_pgx_float		pgx_timer_0_count_min;
@@ -64,17 +66,17 @@
 		_pgx_float		pgx_timer_0_nanosec;
 		_pgx_float		pgx_timer_0_nanosec_min;
 		_pgx_float		pgx_timer_0_nanosec_max;
-		//---
+
 		_pgx_Uint16		pgx_timer_0_prescaler;
 		_pgx_Uint8		pgx_timer_0_prescaler_mask;
 		_pgx_Uint16		pgx_timer_0_timer_counter;
 		_pgx_Uint16_VAL	pgx_timer_0_tmr_reg_set_value;
 		_pgx_Uint16_VAL	pgx_timer_0_tmr_reg_current_value;
 		_pgx_float		pgx_timer_0_period_with_prescaler;
-		//---
+
 		_pgx_Uint16_VAL	pgx_timer_0_tmr_reg_set_save;
 	#endif
-	//------------------------------------------------------------------------
+
 	#if ( PGIMX_TIMER_1 != PGX_DISABLE )
 		_pgx_float		pgx_timer_1_period;
 		_pgx_float		pgx_timer_1_count_min;
@@ -82,19 +84,19 @@
 		_pgx_float		pgx_timer_1_nanosec;
 		_pgx_float		pgx_timer_1_nanosec_min;
 		_pgx_float		pgx_timer_1_nanosec_max;
-        //---
+
 		_pgx_Uint16		pgx_timer_1_prescaler;
 		_pgx_Uint8		pgx_timer_1_prescaler_mask;
 		_pgx_Uint16		pgx_timer_1_timer_counter;
 		_pgx_Uint16_VAL	pgx_timer_1_tmr_reg_set_value;
 		_pgx_Uint16_VAL	pgx_timer_1_tmr_reg_current_value;
 		_pgx_float		pgx_timer_1_period_with_prescaler;
-        //---
+
 		_pgx_Uint16_VAL	pgx_timer_1_tmr_reg_set_save;
 	#endif
-	//------------------------------------------------------------------------
-	
-	//---[ Timer Set Period ]---
+
+
+	//---[ Timer Set Period]---
 	_pgx_Uint8	pgx_timer_set_period( _pgx_Uint8 timer_id , _pgx_float timer_time , _pgx_Uint8 unit_measure ) {	// PGX_SEC || PGX_MSEC
 		//--------------------------------------------------
 		if ( unit_measure == PGX_SEC )
@@ -116,6 +118,7 @@
 						#endif
 						return PGX_NOK;
 					}
+
 					// Upper limit check
 					if( pgx_timer_0_nanosec > pgx_timer_0_nanosec_max ) {
 						#if PGX_ERROR_IS_ENABLE
@@ -123,55 +126,51 @@
 						#endif
 						return PGX_NOK;
 					}
+
 					// Search for right prescaler value
 					if( pgx_timer_0_nanosec <= pgx_timer_0_count_max ) {
 						pgx_timer_0_prescaler = 1;	        // No prescaler
-						//pgx_timer_0_prescaler_mask = T0_PS_1_1;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_1;
+						pgx_timer_0_prescaler_mask = T0_PS_1_1;
 					} else {
 						pgx_timer_0_prescaler = 2;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_2;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_2;
+						pgx_timer_0_prescaler_mask = T0_PS_1_2;
 					}
 					if ( pgx_timer_0_nanosec < ( pgx_timer_0_count_max * 2.000 ) ) {
 						pgx_timer_0_prescaler = 4;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_4;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_4;
+						pgx_timer_0_prescaler_mask = T0_PS_1_4;
 					} else if ( pgx_timer_0_nanosec < ( pgx_timer_0_count_max * 4.000 ) ) {
 						pgx_timer_0_prescaler = 8;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_8;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_8;
+						pgx_timer_0_prescaler_mask = T0_PS_1_8;
 					} else if ( pgx_timer_0_nanosec < ( pgx_timer_0_count_max * 8.000 ) ) {
 						pgx_timer_0_prescaler = 16;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_16;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_16;
+						pgx_timer_0_prescaler_mask = T0_PS_1_16;
 					} else if ( pgx_timer_0_nanosec < ( pgx_timer_0_count_max * 16.000 ) ) {
 						pgx_timer_0_prescaler = 32;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_32;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_32;
+						pgx_timer_0_prescaler_mask = T0_PS_1_32;
 					} else if ( pgx_timer_0_nanosec < ( pgx_timer_0_count_max * 32.000 ) ) {
 						pgx_timer_0_prescaler = 64;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_64;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_64;
+						pgx_timer_0_prescaler_mask = T0_PS_1_64;
 					} else if ( pgx_timer_0_nanosec < ( pgx_timer_0_count_max * 64.000 ) ) {
 						pgx_timer_0_prescaler = 128;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_128;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_128;
+						pgx_timer_0_prescaler_mask = T0_PS_1_128;
 					} else {
 						pgx_timer_0_prescaler = 256;
-						//pgx_timer_0_prescaler_mask = T0_PS_1_256;
-						pgx_timer_0_prescaler_mask = PGX_TIMER_0_PRESCALER_256;
+						pgx_timer_0_prescaler_mask = T0_PS_1_256;
 					}
+
 					// Computation for the right timer register value
 					pgx_timer_0_period_with_prescaler = ( pgx_timer_0_period * pgx_timer_0_prescaler );
-					pgx_timer_0_timer_counter = (_pgx_Uint16)( pgx_timer_0_nanosec / pgx_timer_0_period_with_prescaler );
-					pgx_timer_0_tmr_reg_set_value.val = 65535 - pgx_timer_0_timer_counter;
+					pgx_timer_0_timer_counter = (_pgx_Uint16)( pgx_timer_0_nanosec  / pgx_timer_0_period_with_prescaler );
+					pgx_timer_0_tmr_reg_set_value.Val = 65535 - pgx_timer_0_timer_counter;
+
 					TMR0H = pgx_timer_0_tmr_reg_set_value.byte.HB;   // TMR0H MUST be loaded before TMR0L !!!
 					TMR0L = pgx_timer_0_tmr_reg_set_value.byte.LB;
+
 					// Setting the parameters of the timer
-					T0CON = ( 0x7F & PGX_TIMER_0_BIT_16 & PGX_TIMER_0_SOURCE_INTERNAL & PGX_TIMER_0_EDGE_T0CKI_H_TO_L & pgx_timer_0_prescaler_mask );  // Configure timer, but don't start it yet
+					T0CON = ( 0x7F & T0_16BIT & T0_SOURCE_INT & T0_EDGE_FALL & pgx_timer_0_prescaler_mask );  // Configure timer, but don't start it yet
 					pgx_timer_0_tmr_reg_set_save.byte.LB  = TMR0L;
 					pgx_timer_0_tmr_reg_set_save.byte.HB  = TMR0H;
+
 					#if PGX_ERROR_IS_ENABLE
 						pgx_error_set( PGX_ERROR_TIMER , PGX_OK , PGX_ERROR_OK );
 					#endif
@@ -198,6 +197,7 @@
 						#endif
 						return PGX_NOK;
 					}
+
 					// Upper limit check
 					if( pgx_timer_1_nanosec > pgx_timer_1_nanosec_max ) {
 						#if PGX_ERROR_IS_ENABLE
@@ -205,35 +205,36 @@
 						#endif
 						return PGX_NOK;
 					}
+
 					// Search for right prescaler value
 					if( pgx_timer_1_nanosec <= pgx_timer_1_count_max ) {
 						pgx_timer_1_prescaler = 1;	        // No prescaler
-						//pgx_timer_1_prescaler_mask = T0_PS_1_1;
-						pgx_timer_1_prescaler_mask = PGX_TIMER_1_PRESCALER_1;
+						pgx_timer_1_prescaler_mask = T0_PS_1_1;
 					} else {
 						pgx_timer_1_prescaler = 2;
-						//pgx_timer_1_prescaler_mask = T0_PS_1_2;
-						pgx_timer_1_prescaler_mask = PGX_TIMER_1_PRESCALER_2;
+						pgx_timer_1_prescaler_mask = T0_PS_1_2;
 					}
 					if ( pgx_timer_1_nanosec < ( pgx_timer_1_count_max * 2.000 ) ) {
 						pgx_timer_1_prescaler = 4;
-						//pgx_timer_1_prescaler_mask = T0_PS_1_4;
-						pgx_timer_1_prescaler_mask = PGX_TIMER_1_PRESCALER_4;
+						pgx_timer_1_prescaler_mask = T0_PS_1_4;
 					} else if ( pgx_timer_1_nanosec < ( pgx_timer_1_count_max * 4.000 ) ) {
 						pgx_timer_1_prescaler = 8;
-						//pgx_timer_1_prescaler_mask = T0_PS_1_8;
-						pgx_timer_1_prescaler_mask = PGX_TIMER_1_PRESCALER_8;
+						pgx_timer_1_prescaler_mask = T0_PS_1_8;
 					}
+
 					// Computation for the right timer register value
 					pgx_timer_1_period_with_prescaler = ( pgx_timer_1_period * pgx_timer_1_prescaler );
 					pgx_timer_1_timer_counter = (_pgx_Uint16)( pgx_timer_1_nanosec  / pgx_timer_1_period_with_prescaler );
-					pgx_timer_1_tmr_reg_set_value.val = 65535 - pgx_timer_1_timer_counter;
+					pgx_timer_1_tmr_reg_set_value.Val = 65535 - pgx_timer_1_timer_counter;
+
 					TMR1H = pgx_timer_1_tmr_reg_set_value.byte.HB;   // TMR1H MUST be loaded before TMR1L !!!
 					TMR1L = pgx_timer_1_tmr_reg_set_value.byte.LB;
+
 					// Setting the parameters of the timer
-					T1CON = ( 0x7F & PGX_TIMER_1_BIT_16 & PGX_TIMER_1_SOURCE_INTERNAL & PGX_TIMER_1_OSCILLATOR_OFF & PGX_TIMER_1_SYNC_OFF & pgx_timer_1_prescaler_mask );  // Configure timer, but don't start it yet
+					T1CON = ( 0x7F & T1_16BIT_RW & T1_SOURCE_INT & T1_OSC1EN_OFF & T1_SYNC_EXT_OFF & pgx_timer_1_prescaler_mask );  // Configure timer, but don't start it yet
 					pgx_timer_1_tmr_reg_set_save.byte.LB  = TMR1L;
 					pgx_timer_1_tmr_reg_set_save.byte.HB  = TMR1H;
+
 					#if PGX_ERROR_IS_ENABLE
 						pgx_error_set( PGX_ERROR_TIMER , PGX_OK , PGX_ERROR_OK );
 					#endif
@@ -253,6 +254,7 @@
 			}
 		}
 	}
+	//---[ END Timer Set Period]---
 
 	//---[ Timer Set Frequency]---
 	_pgx_Uint8	pgx_timer_set_freq( _pgx_Uint8 timer_id , _pgx_float timer_freq , _pgx_Uint8 unit_measure ) {	// PGX_HZ || PGX_KHZ
@@ -261,15 +263,16 @@
 		
 		if ( unit_measure == PGX_HZ )
 			timer_freq /= 1000;								// Then found kilo-hertz.
-		pgx_timer_freq_to_period = (_pgx_float)(1.0 / timer_freq);			// Then found milli-seconds.
+		pgx_timer_freq_to_period = 1.0 / timer_freq;			// Then found milli-seconds.
 		pgx_timer_set_period( timer_id , pgx_timer_freq_to_period , PGX_MSEC );
 		
 		// If timer_id = 0, force TIMER_0 in loop mode. Remember to restore!!!
 		;
 		// If timer_id = 1, force TIMER_1 in loop mode. Remember to restore!!!
 		;
-        return( 0 );
 	}
+	//---[ END Timer Set Frequency]---
+
 
 	//---[ Timer Start  ]---
 	_pgx_Uint8	pgx_timer_start( _pgx_Uint8 timer_id ) {
@@ -303,6 +306,7 @@
 			}
 		}
 	}
+	//---[ END Timer Start ]---
 
 	//---[ Timer Stop  ]---
 	_pgx_Uint8	pgx_timer_stop( _pgx_Uint8 timer_id ) {
@@ -340,6 +344,7 @@
 			}
 		}
 	}
+	//---[ END Timer Stop ]---
 
 	//---[ Timer Value ]---
 	_pgx_Uint16	pgx_timer_reg_current_value( _pgx_Uint8 timer_id ) {
@@ -351,7 +356,7 @@
 			{
 				pgx_timer_0_tmr_reg_current_value.byte.HB = TMR0H;
 				pgx_timer_0_tmr_reg_current_value.byte.LB = TMR0L;
-				return( pgx_timer_0_tmr_reg_current_value.val );
+				return( pgx_timer_0_tmr_reg_current_value.Val );
 			}
 			#endif
 			//--------------------------------------------------
@@ -360,7 +365,7 @@
 			{
 				pgx_timer_1_tmr_reg_current_value.byte.HB = TMR1H;
 				pgx_timer_1_tmr_reg_current_value.byte.LB = TMR1L;
-				return( pgx_timer_1_tmr_reg_current_value.val );
+				return( pgx_timer_1_tmr_reg_current_value.Val );
 			}
 			#endif
 			default:
@@ -369,6 +374,7 @@
 			}
 		}
 	}
+	//---[ END Timer Value ]---
 
 	//---[ Timer Init ]---
 	void	pgx_timer_init( void ) {
@@ -414,7 +420,7 @@
 								001 = 1:4 Prescale value
 								000 = 1:2 Prescale value
 		 */
-		//------------------------------------------------------------------------
+		//--------------------------------------------------
 		#if ( PGIMX_TIMER_1 != PGX_DISABLE )
 			pgx_timer_1_period		= ( ( 100.000 * PGX_TIMER_FOSC_DIVIDER ) / PGX_CLOCK );		// One step timer, without prescaler, by tens of nano-second [10 ns];
 			pgx_timer_1_count_max	= ( ( ( 100.000 * PGX_TIMER_FOSC_DIVIDER ) / PGX_CLOCK ) * PGX_TIMER_1_TMR_REG_MAX );	// Max time with full tmr register, without prescaler, by tens of nano-second [10 ns];
@@ -460,6 +466,7 @@
 								0 = Stops Timer1				
 		*/
 	}
+	//---[ END Timer Init ]---
 #endif
 
 

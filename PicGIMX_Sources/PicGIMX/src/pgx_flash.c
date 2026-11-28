@@ -1,10 +1,10 @@
 //
 #include "pgx.h"
 
-#if ( PGIM_FLASH == PGX_ENABLE )
+#if ( PGIMX_FLASH == PGX_ENABLE )
 
 	#if	( PGX_PROJECT_STATE == PGX_DEBUG )
-		#warning	PicGIM >>> Message >>> This file is compiling.
+		#warning	PicGIMX >>> Message >>> This file is compiling.
 	#endif
 	
 	//--------------------------------------------------------------------------
@@ -19,7 +19,7 @@
 		//--------------------------------------------------------------------------
 		_pgx_Uint32_VAL	address;
 		
-		address.val = pgx_ptr_address;
+		address.Val = pgx_ptr_address;
 		
 		TBLPTRU	= address.byte.UB;			// Set Table Pointer Address, UPPER Byte
 		TBLPTRH	= address.byte.HB;			// Set Table Pointer Address, HIGHER Byte
@@ -101,7 +101,7 @@
 		//--------------------------------------------------------------------------
 		_pgx_Uint16_VAL	data;
 		
-		data.val = pgx_data;
+		data.Val = pgx_data;
 		
 		pgx_flash_set_table_pointer( pgx_address_word );
 		TABLAT = data.byte.LB;

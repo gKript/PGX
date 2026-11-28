@@ -1,7 +1,7 @@
 /*
 	Editor set :	Fixed width fonts - Expandtab OFF - Tabstop 4
 
-	File name :		pgim_interrupt.c
+	File name :		pgx_interrupt.c
 	Project :		PicGim - Generic Information Manager for Microchip (C) PIC18F (R) family uControllers
 	Author :		Danilo Zannoni (AsYntote) - Corrado Tumiati (SkyMatrix)
 
@@ -10,12 +10,12 @@
 	Since version :			0.1-0
 	Deprecated version :	This file is not deprecated.
 
-	See also related :		pgim_interrupt.h
+	See also related :		pgx_interrupt.h
 
 	START LICENSE	GPL	V3.0
 
-		PicGIM is a "modular library from scratch".
-		PicGIM is developed to work with PIC18F (R) MCU family only.
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
 
 		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
 
@@ -36,29 +36,30 @@
  */
 
  /*!
-		\file		pgim_interrupt.h
+		\file		pgx_interrupt.h
 		\version	0.5-0
 		\date		2002 - 2015
 		\brief		To easily use the interrupt.
 		\author		Danilo Zannoni (AsYntote)
 		\author		Corrado Tumiati (SkyMatrix)
-		\copyright	PicGIM is part of the We.PIC project. \n
-					PicGIM is released under the terms of the GNU General Public License V3. \n
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
 					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
 					[ http://www.gnu.org/licenses/gpl-3.0.html ]
 		\attention	This is not a file defined as public and therefore would not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
 */
 
+
 #include "pgx.h"
 
-#if	( PGIMX_EVENT == PGX_ENABLE )
-	//------------------------------------------------------------------------
+#if	( PGIMX_EVENTS == PGX_ENABLE )
+
 	#if ( PGX_PROJECT_STATE == PGX_DEBUG )
-		#warning	PGX >>> Message >>> This file is compiling.
+		#warning	PicGIMX >>> Message >>> This file is compiling.
 	#endif
-	//------------------------------------------------------------------------
+
 	volatile char pgx_event_name;
-	//------------------------------------------------------------------------
+
 	pgx_int0_cb_pointer		pgx_int0_callback;
 	pgx_int1_cb_pointer		pgx_int1_callback;
 	pgx_int2_cb_pointer		pgx_int2_callback;
@@ -76,27 +77,18 @@
 	pgx_cm_cb_pointer		pgx_cm_callback;
 	pgx_ee_cb_pointer		pgx_ee_callback;
 	pgx_bcl_cb_pointer		pgx_bcl_callback;
-	//---
+
 	pgx_event_user_handler	pgx_user_handler_callback;
-	//------------------------------------------------------------------------
-	
-	//---[ Event Init ]---
+
+
 	void	pgx_event_init( void ) {
-		//------------------------------------------------------------------------
 		RCONbits.IPEN = 0;
-        #if ( PGX_EVENT_AUTO_HANDLER == PGX_ENABLE )
-            pgx_user_handler_callback = pgx_event_auto_handler;
-        #else
-            pgx_user_handler_callback = NULL;
-        #endif
-            
-            
+		pgx_user_handler_callback = NULL;
 		pgx_event_name = PGX_EVENT_CLEAR;
 	}
 
-	//---[ Event Clear Bit ]---
+
 	void	pgx_event_clear_bit( char int_event ) {
-		//------------------------------------------------------------------------
 		switch( int_event ) {
 		#if	( PGX_EVENT_SET_INT0 == PGX_ENABLE )
 			case PGX_EVENT_INT0:
@@ -218,16 +210,16 @@
 				break;
 			}
 		#endif
-		#if ! defined( PGIMX_P18F97J60 )
-			#if ( PGX_EVENT_SET_EE == PGX_ENABLE )
-					case PGX_EVENT_EE:
-				{
-					if ( PGX_INTERRUPT_EE_FLAG )
-						PGX_INTERRUPT_EE_FLAG = PGX_CLEAR;
-					break;
-				}
+			#if ! defined( PGIMX_P18F97J60 )
+				#if ( PGX_EVENT_SET_EE == PGX_ENABLE )
+						case PGX_EVENT_EE:
+					{
+						if ( PGX_INTERRUPT_EE_FLAG )
+							PGX_INTERRUPT_EE_FLAG = PGX_CLEAR;
+						break;
+					}
+				#endif
 			#endif
-		#endif
 		#if ( PGX_EVENT_SET_BCL == PGX_ENABLE )
 				case PGX_EVENT_BCL:
 			{
@@ -240,9 +232,8 @@
 		pgx_event_name = PGX_EVENT_CLEAR;
 	}
 
-	//---[ Event Set ]---
+
 	void	pgx_event_set( char int_event , char int_state ) {
-		//------------------------------------------------------------------------
 		pgx_event_clear_bit( int_event );
 		switch( int_event ) {
 			case PGX_EVENT_ANY: {
@@ -265,8 +256,8 @@
 		#if ( PGX_EVENT_SET_INT0 == PGX_ENABLE )
 			case PGX_EVENT_INT0: {
 				PGX_INTERRUPT_INT0_ENABLE = int_state;
-				INTCON2bits.RBPU = 0;				// Pull ups on Portb are enable
-				INTCON2bits.INTEDG0 = 0;			// Activates on raising edge
+//				INTCON2bits.RBPU = 0;				// Pull ups on Portb are enable
+//				INTCON2bits.INTEDG0 = 0;			// Activates on raising edge
 				break;
 			}
 		#endif
@@ -375,9 +366,8 @@
 		}
 	}
 
-	//---[ Event Interrupt Get ]---
+
 	char	pgx_interrupt_get( void ) {
-		//------------------------------------------------------------------------
 		#if ( PGX_EVENT_SET_INT0 == PGX_ENABLE )
 			if ( ( PGX_EVENT_SET_INT0 == PGX_ENABLE ) && ( PGX_INTERRUPT_INT0_FLAG ) )
 				return PGX_EVENT_INT0;
@@ -451,253 +441,253 @@
 		return PGX_EVENT_CLEAR;
 	}
 
-	#if ( PGX_EVENT_AUTO_HANDLER == PGX_ENABLE )
-	
-		//---[ Event Auto Handler ]---
-		char	pgx_event_auto_handler( void ) {
-			//------------------------------------------------------------------------
-			pgx_event_name = pgx_interrupt_get( );
-			if ( pgx_event_name != PGX_EVENT_CLEAR ) {
-				switch( pgx_event_name ) {
-					#if	( PGX_EVENT_SET_INT0 == PGX_ENABLE )
-						case PGX_EVENT_INT0: {
-							pgx_int0_callback();
-							PGX_INTERRUPT_INT0_FLAG = PGX_CLEAR;
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_INT1 == PGX_ENABLE )
-						case PGX_EVENT_INT1: {
-							pgx_int1_callback();
-							PGX_INTERRUPT_INT1_FLAG = PGX_CLEAR;
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_INT2 == PGX_ENABLE )
-						case PGX_EVENT_INT2: {
-							pgx_int2_callback();
-							PGX_INTERRUPT_INT2_FLAG = PGX_CLEAR;
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_TMR0 == PGX_ENABLE ) && ( PGIMX_TIMER_0 != PGX_DISABLE ) && ( PGIMX_TIMER == PGX_ENABLE )
-						case PGX_EVENT_TMR0: {
-							if ( PGIMX_TIMER_0 == PGX_ENABLE_1_SHOT )
-								T0CONbits.TMR0ON = 0;
-							TMR0L = pgx_timer_0_tmr_reg_set_save.byte.LB;		//!< Restore Timer Set value
-							TMR0H = pgx_timer_0_tmr_reg_set_save.byte.HB;		//!< Restore Timer Set value
-							pgx_tmr0_callback();
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_TMR1 == PGX_ENABLE ) && ( PGIMX_TIMER_1 != PGX_DISABLE ) && ( PGIMX_TIMER == PGX_ENABLE )
-						case PGX_EVENT_TMR1: {
-							if ( PGIMX_TIMER_1 == PGX_ENABLE_1_SHOT )
-								T1CONbits.TMR1ON = 0;
-							TMR1L = pgx_timer_1_tmr_reg_set_save.byte.LB;
-							TMR1H = pgx_timer_1_tmr_reg_set_save.byte.HB;
-							pgx_tmr1_callback();
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_TMR2 == PGX_ENABLE ) && ( PGIMX_TIMER_2 != PGX_DISABLE ) && ( PGIMX_TIMER == PGX_ENABLE )
-						case PGX_EVENT_TMR2: {
-							if ( PGIMX_TIMER_2 == PGX_ENABLE_1_SHOT )
-								T1CONbits.TMR2ON = 0;
-							TMR2L = pgx_timer_2_tmr_reg_set_save.byte.LB;
-							TMR2H = pgx_timer_2_tmr_reg_set_save.byte.HB;
-							pgx_tmr2_callback();
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_RB0 == PGX_ENABLE )
-						case PGX_EVENT_RB0: {
-							INTCON2bits.RBPU = 0;
-							INTCON2bits.RBIP = 1;
-							pgx_rb0_callback();
-							break;
-						}
-					#endif
-					#if	( PGX_EVENT_SET_AD == PGX_ENABLE )
-						case PGX_EVENT_AD: {
-							pgx_ad_callback( );
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_USARTRC == PGX_ENABLE )
-						case PGX_EVENT_USARTRC: {
-							pgx_usartrc_callback( );
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_USARTTX == PGX_ENABLE )
-						case PGX_EVENT_USARTTX: {
-							pgx_usarttx_callback( );
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_SSP == PGX_ENABLE )
-						case PGX_EVENT_SSP: {
-							pgx_ssp_callback();
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_CCP1 == PGX_ENABLE )
-						case PGX_EVENT_CCP1: {
-							pgx_ccp1_callback();
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_CCP2 == PGX_ENABLE )
-						case PGX_EVENT_CCP2: {
-							pgx_ccp2_callback();
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_OSCF == PGX_ENABLE )
-						case PGX_EVENT_OSCF: {
-							pgx_oscf_callback();
-							break;
-						}
-					#endif
-					#if ( PGX_EVENT_SET_CM == PGX_ENABLE )
-						case PGX_EVENT_CM: {
-							pgx_cm_callback();
-							break;
-						}
-					#endif
-					#if ! defined( PGIMX_P18F97J60 )
-						#if ( PGX_EVENT_SET_EE == PGX_ENABLE )
-								case PGX_EVENT_EE: {
-								pgx_ee_callback();
-								break;
-							}
-						#endif
-					#endif
-					#if ( PGX_EVENT_SET_BCL == PGX_ENABLE )
-							case PGX_EVENT_BCL: {
-							pgx_bcl_callback();
-							break;
-						}
-					#endif
-				}
-			}
-			return pgx_event_name;
-		}
 
-		//---[ Event Attach ]---
-		void	pgx_event_attach( int event , void (*pgx_event_callback)(void) ) {
-			//------------------------------------------------------------------------
-			switch( event ) {
-			#if	( PGX_EVENT_SET_INT0 == PGX_ENABLE )
-				case PGX_EVENT_INT0 : {
-					pgx_int0_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_INT1 == PGX_ENABLE )
-				case PGX_EVENT_INT1 : {
-					pgx_int1_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_INT2 == PGX_ENABLE )
-				case PGX_EVENT_INT2 : {
-					pgx_int2_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_TMR0 == PGX_ENABLE )
-				case PGX_EVENT_TMR0 : {
-					pgx_tmr0_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_TMR1 == PGX_ENABLE )
-				case PGX_EVENT_TMR1 : {
-					pgx_tmr1_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_TMR2 == PGX_ENABLE )
-				case PGX_EVENT_TMR2 : {
-					pgx_tmr2_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_RB0 == PGX_ENABLE )
-				case PGX_EVENT_RB0 : {
-					pgx_rb0_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_AD == PGX_ENABLE )
-				case PGX_EVENT_AD : {
-					pgx_ad_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_USARTRC == PGX_ENABLE )
-				case PGX_EVENT_USARTRC : {
-					pgx_usartrc_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_USARTTX == PGX_ENABLE )
-				case PGX_EVENT_USARTTX : {
-					pgx_usarttx_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_SSP == PGX_ENABLE )
-				case PGX_EVENT_SSP : {
-					pgx_ssp_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_CCP1 == PGX_ENABLE )
-				case PGX_EVENT_CCP1 : {
-					pgx_ccp1_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_CCP2 == PGX_ENABLE )
-				case PGX_EVENT_CCP2 : {
-					pgx_ccp2_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_OSCF == PGX_ENABLE )
-				case PGX_EVENT_OSCF : {
-					pgx_oscf_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_CM == PGX_ENABLE )
-				case PGX_EVENT_CM : {
-					pgx_cm_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_EE == PGX_ENABLE )
-				case PGX_EVENT_EE : {
-					pgx_ee_callback = pgx_event_callback;
-					break;
-				}
-			#endif
-			#if ( PGX_EVENT_SET_BCL == PGX_ENABLE )
-				case PGX_EVENT_BCL : {
-					pgx_bcl_callback = pgx_event_callback;
-					break;
-				}
-			#endif
+	#if ( PGX_EVENT_AUTO_HANDLER == PGX_ENABLE )
+
+
+	char	pgx_event_auto_handler( void ) {
+		pgx_event_name = pgx_interrupt_get( );
+		if ( pgx_event_name != PGX_EVENT_CLEAR ) {
+			switch( pgx_event_name ) {
+				#if	( PGX_EVENT_SET_INT0 == PGX_ENABLE )
+					case PGX_EVENT_INT0: {
+						pgx_int0_callback();
+						PGX_INTERRUPT_INT0_FLAG = PGX_CLEAR;
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_INT1 == PGX_ENABLE )
+					case PGX_EVENT_INT1: {
+						pgx_int1_callback();
+						PGX_INTERRUPT_INT1_FLAG = PGX_CLEAR;
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_INT2 == PGX_ENABLE )
+					case PGX_EVENT_INT2: {
+						pgx_int2_callback();
+						PGX_INTERRUPT_INT2_FLAG = PGX_CLEAR;
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_TMR0 == PGX_ENABLE ) && ( PGIMX_TIMER_0 != PGX_DISABLE ) && ( PGIMX_TIMER == PGX_ENABLE )
+					case PGX_EVENT_TMR0: {
+						if ( PGIMX_TIMER_0 == PGX_ENABLE_1_SHOT )
+							T0CONbits.TMR0ON = 0;
+						TMR0L = pgx_timer_0_tmr_reg_set_save.byte.LB;		//!< Restore Timer Set value
+						TMR0H = pgx_timer_0_tmr_reg_set_save.byte.HB;		//!< Restore Timer Set value
+						pgx_tmr0_callback();
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_TMR1 == PGX_ENABLE ) && ( PGIMX_TIMER_1 != PGX_DISABLE ) && ( PGIMX_TIMER == PGX_ENABLE )
+					case PGX_EVENT_TMR1: {
+						if ( PGIMX_TIMER_1 == PGX_ENABLE_1_SHOT )
+							T1CONbits.TMR1ON = 0;
+						TMR1L = pgx_timer_1_tmr_reg_set_save.byte.LB;
+						TMR1H = pgx_timer_1_tmr_reg_set_save.byte.HB;
+						pgx_tmr1_callback();
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_TMR2 == PGX_ENABLE ) && ( PGIMX_TIMER_2 != PGX_DISABLE ) && ( PGIMX_TIMER == PGX_ENABLE )
+					case PGX_EVENT_TMR2: {
+						if ( PGIMX_TIMER_2 == PGX_ENABLE_1_SHOT )
+							T1CONbits.TMR2ON = 0;
+						TMR2L = pgx_timer_2_tmr_reg_set_save.byte.LB;
+						TMR2H = pgx_timer_2_tmr_reg_set_save.byte.HB;
+						pgx_tmr2_callback();
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_RB0 == PGX_ENABLE )
+					case PGX_EVENT_RB0: {
+						INTCON2bits.RBPU = 0;
+						INTCON2bits.RBIP = 1;
+						pgx_rb0_callback();
+						break;
+					}
+				#endif
+				#if	( PGX_EVENT_SET_AD == PGX_ENABLE )
+					case PGX_EVENT_AD: {
+						pgx_ad_callback( );
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_USARTRC == PGX_ENABLE )
+					case PGX_EVENT_USARTRC: {
+						pgx_usartrc_callback( );
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_USARTTX == PGX_ENABLE )
+					case PGX_EVENT_USARTTX: {
+						pgx_usarttx_callback( );
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_SSP == PGX_ENABLE )
+					case PGX_EVENT_SSP: {
+						pgx_ssp_callback();
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_CCP1 == PGX_ENABLE )
+					case PGX_EVENT_CCP1: {
+						pgx_ccp1_callback();
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_CCP2 == PGX_ENABLE )
+					case PGX_EVENT_CCP2: {
+						pgx_ccp2_callback();
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_OSCF == PGX_ENABLE )
+					case PGX_EVENT_OSCF: {
+						pgx_oscf_callback();
+						break;
+					}
+				#endif
+				#if ( PGX_EVENT_SET_CM == PGX_ENABLE )
+					case PGX_EVENT_CM: {
+						pgx_cm_callback();
+						break;
+					}
+				#endif
+				#if ! defined( PGIMX_P18F97J60 )
+					#if ( PGX_EVENT_SET_EE == PGX_ENABLE )
+							case PGX_EVENT_EE: {
+							pgx_ee_callback();
+							break;
+						}
+					#endif
+				#endif
+				#if ( PGX_EVENT_SET_BCL == PGX_ENABLE )
+						case PGX_EVENT_BCL: {
+						pgx_bcl_callback();
+						break;
+					}
+				#endif
 			}
 		}
-		//---[ Event Use Handler Attach ]---
-		void	pgx_event_user_handler_attach( void (*pgx_uh_callback)(void) ) {
-			//------------------------------------------------------------------------
-			pgx_user_handler_callback = pgx_uh_callback;
+		return pgx_event_name;
+	}
+
+
+	void	pgx_event_attach( int event , void (*pgx_event_callback)(void) ) {
+		switch( event ) {
+		#if	( PGX_EVENT_SET_INT0 == PGX_ENABLE )
+			case PGX_EVENT_INT0 : {
+				pgx_int0_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_INT1 == PGX_ENABLE )
+			case PGX_EVENT_INT1 : {
+				pgx_int1_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_INT2 == PGX_ENABLE )
+			case PGX_EVENT_INT2 : {
+				pgx_int2_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_TMR0 == PGX_ENABLE )
+			case PGX_EVENT_TMR0 : {
+				pgx_tmr0_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_TMR1 == PGX_ENABLE )
+			case PGX_EVENT_TMR1 : {
+				pgx_tmr1_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_TMR2 == PGX_ENABLE )
+			case PGX_EVENT_TMR2 : {
+				pgx_tmr2_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_RB0 == PGX_ENABLE )
+			case PGX_EVENT_RB0 : {
+				pgx_rb0_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_AD == PGX_ENABLE )
+			case PGX_EVENT_AD : {
+				pgx_ad_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_USARTRC == PGX_ENABLE )
+			case PGX_EVENT_USARTRC : {
+				pgx_usartrc_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_USARTTX == PGX_ENABLE )
+			case PGX_EVENT_USARTTX : {
+				pgx_usarttx_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_SSP == PGX_ENABLE )
+			case PGX_EVENT_SSP : {
+				pgx_ssp_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_CCP1 == PGX_ENABLE )
+			case PGX_EVENT_CCP1 : {
+				pgx_ccp1_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_CCP2 == PGX_ENABLE )
+			case PGX_EVENT_CCP2 : {
+				pgx_ccp2_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_OSCF == PGX_ENABLE )
+			case PGX_EVENT_OSCF : {
+				pgx_oscf_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_CM == PGX_ENABLE )
+			case PGX_EVENT_CM : {
+				pgx_cm_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_EE == PGX_ENABLE )
+			case PGX_EVENT_EE : {
+				pgx_ee_callback = pgx_event_callback;
+				break;
+			}
+		#endif
+		#if ( PGX_EVENT_SET_BCL == PGX_ENABLE )
+			case PGX_EVENT_BCL : {
+				pgx_bcl_callback = pgx_event_callback;
+				break;
+			}
+		#endif
 		}
+	}
+
+
+	void	pgx_event_user_handler_attach( void (*pgx_uh_callback)(void) ) {
+		pgx_user_handler_callback = pgx_uh_callback;
+	}
+
 	#endif
 #endif
 

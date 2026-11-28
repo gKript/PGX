@@ -1,0 +1,15 @@
+# gpsim script: loopback test of pgx_usart.h on PIC18F4620.
+# RC6 (TX) and RC7 (RX) are tied together, so every byte sent comes back.
+# Run from this folder, after the build described in README.txt.
+
+load s pgx_usart_loop_test.hex
+
+node loop_back
+attach loop_back portc6 portc7
+
+# run the program long enough to finish the 14 characters
+step 3000000
+
+# the result: test_done, test_errors, test_rx_count, test_timeouts (addresses from the .map file)
+dump
+quit

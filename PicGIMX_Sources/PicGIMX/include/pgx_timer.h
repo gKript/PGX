@@ -14,8 +14,8 @@
 
 	START LICENSE	GPL	V3.0
 
-		PicGIM is a "modular library from scratch".
-		PicGIM is developed to work with PIC18F (R) MCU family only.
+		PicGIMX is a "modular library from scratch".
+		PicGIMX is developed to work with PIC18F (R) MCU family only.
 
 		Copyright (C) 2015  gKript.org - We.PIC project - <http://www.gkript.org>
 
@@ -42,11 +42,11 @@
 		\brief		To easily use the Timer device.
 		\author		Danilo Zannoni (asyntote)
 		\author		Corrado Tumiati (skymatrix)
-		\copyright	PicGIM is part of the We.PIC project. \n
-					PicGIM is released under the terms of the GNU General Public License V3. \n
+		\copyright	PicGIMX is part of the We.PIC project. \n
+					PicGIMX is released under the terms of the GNU General Public License V3. \n
 					Each part of <b>We.PIC project</b> is released under the GNU General Public License V3. \n
 					[ http://www.gnu.org/licenses/gpl-3.0.html ]
-		\attention	This is not a file defined as public and therefore would not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
+		\attention	This is not a public file and therefore should not be edited. \n We suggest that you edit this file only if necessary and only if you know what you are doing. \n
 */
 
 #ifndef _PGIMX_TIMER_H_
@@ -61,15 +61,18 @@
 		#define	PGX_TIMER_ALREADY_STARTED			10				//!< Timer is already started.
 		#define	PGX_TIMER_ALREADY_STOPPED			11				//!< Timer is already stopped.
 		#define	PGX_TIMER_IS_RUNNING					12				//!< Timer is running.
+		//---[ END Status ]---
 		
 		//---[ Error ]---
 		#define	PGX_TIMER_ERROR						201				//!< Timer unknown error.
 		#define PGX_TIMER_ERROR_ID					202				//!< Timer identifier not enabled or wrong.
 		#define PGX_TIMER_ERROR_TIME_TOO_LONG		203				//!< Required time is too high!
 		#define PGX_TIMER_ERROR_TIME_TOO_SHORT		204				//!< Required time is too short!
+		//---[ END Error ]---
 		
 		//---[ Variables ]---
 		#define	PGX_TIMER_FOSC_DIVIDER				4.000			//!< Internal clock divider to drive timer.
+		//---[ END Variables ]---
 		
 		//---[ Prototypes ]---	
 		/*!
@@ -83,7 +86,7 @@
 		void	pgx_timer_init						( void );
 
 		/*!
-			\brief			Allows to configure the timer selected by \a timer_id parameter and calculates the limit values.
+			\brief			Configures the timer selected by the \a timer_id parameter and calculates the limit values.
 			\return			\b PGX_OK : if the configuration was successful. \n
 							\b PGX_NOK : if the configuration was not successful. \n For details about the error, it is possible to check the environment variables of this module : \ref SWG_error
 			\param			timer_id				The identification number of the timer. \n
@@ -131,7 +134,7 @@
 		_pgx_Uint8	pgx_timer_set_freq				( _pgx_Uint8 timer_id , _pgx_float timer_freq , _pgx_Uint8 unit_measure );	// PGX_HZ || PGX_KHZ
 		
 		/*!
-			\brief			Allows to start the timer selected by \a timer_id parameter.
+			\brief			Starts the timer selected by the \a timer_id parameter.
 			\return			\b PGX_OK : if the timer has been started successfully. \n
 							\b PGX_TIMER_ERROR_ID : if the timer_id parameter is wrong. \n
 							\b PGX_TIMER_ALREADY_STARTED : if it has not been possible to start the timer because it is already running.
@@ -142,7 +145,7 @@
 		_pgx_Uint8	pgx_timer_start					( _pgx_Uint8 timer_id );
 		
 		/*!
-			\brief			Allows to stop the timer selected by \a timer_id parameter.
+			\brief			Stops the timer selected by the \a timer_id parameter.
 			\return			\b PGX_OK : if the timer has been stopped successfully. \n
 							\b PGX_TIMER_ERROR_ID : if the timer_id parameter is wrong. \n
 							\b PGX_TIMER_ALREADY_STOPPED : if it has not been possible to stop the timer because it was already in stopped.
@@ -179,18 +182,18 @@
 
 			#if defined( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
 				#if ( PGIMX_TIMER_0 == PGX_ENABLE_1_SHOT )
-					#warning	PicGIM >>> TIMER 0 module >>> Set 1-SHOT mode
-				#elif ( PGX_TIMER_0 == PGX_ENABLE_LOOP )
-					#warning	PicGIM >>> TIMER 0 module >>> Set LOOP mode
+					#warning	PicGIMX >>> TIMER 0 module >>> Set 1-SHOT mode
+				#elif ( PGIMX_TIMER_0 == PGX_ENABLE_LOOP )
+					#warning	PicGIMX >>> TIMER 0 module >>> Set LOOP mode
 				#endif
 				#if ( PGIMX_TIMER_0 != PGX_DISABLE ) && ( PGX_SUGGESTION == PGX_ENABLE )
-					#warning	PicGIM >>> TIMER 0 module >>> Hint >>> Max time available is PGX_TIMER_FOSC_DIVIDER * PGX_TIMER_0_TMR_REG_MAX * PGX_TIMER_0_PRESCALER_MAX / PGX_CLOCK [us]
+					#warning	PicGIMX >>> TIMER 0 module >>> Hint >>> Max time available is PGX_TIMER_FOSC_DIVIDER * PGX_TIMER_0_TMR_REG_MAX * PGX_TIMER_0_PRESCALER_MAX / PGX_CLOCK [us]
 				#endif
 			#endif
 			
-			#if defined( _GIM_H_ ) && defined( __18CXX ) //&& ( PGX_VERBOSE == PGX_ENABLE )
-				#if ( PGX_CLOCK < 4 )
-					#warning	PicGIM >>> TIMER 0 module >>> Sorry, DOES NOT WORK correctly with a clock frequency below 4.000 [MHz]
+			#if defined( _GIM_H_ ) //&& ( PGX_VERBOSE == PGX_ENABLE )
+				#if ( PGX_CLOCK_HZ < 4000000UL )
+					#warning	PicGIMX >>> TIMER 0 module >>> Sorry, DOES NOT WORK correctly with a clock frequency below 4.000 [MHz]
 				#endif
 			#endif
 		#endif
@@ -213,25 +216,25 @@
 
 			#if defined( _GIM_H_ ) && ( PGX_VERBOSE == PGX_ENABLE )
 				#if ( PGIMX_TIMER_1 == PGX_ENABLE_1_SHOT )
-					#warning	PicGIM >>> TIMER 1 module >>> Set 1-SHOT mode
-				#elif ( PGX_TIMER_1 == PGX_ENABLE_LOOP )
-					#warning PicGIM >>> TIMER 1 module >>> Set LOOP mode
+					#warning	PicGIMX >>> TIMER 1 module >>> Set 1-SHOT mode
+				#elif ( PGIMX_TIMER_1 == PGX_ENABLE_LOOP )
+					#warning PicGIMX >>> TIMER 1 module >>> Set LOOP mode
 				#endif
 				#if ( PGIMX_TIMER_1 != PGX_DISABLE ) && ( PGX_SUGGESTION == PGX_ENABLE )
-					#warning	PicGIM >>> TIMER 1 module >>> Hint >>> Max time available is PGX_TIMER_FOSC_DIVIDER * PGX_TIMER_1_TMR_REG_MAX * PGX_TIMER_1_PRESCALER_MAX / PGX_CLOCK [us]
+					#warning	PicGIMX >>> TIMER 1 module >>> Hint >>> Max time available is PGX_TIMER_FOSC_DIVIDER * PGX_TIMER_1_TMR_REG_MAX * PGX_TIMER_1_PRESCALER_MAX / PGX_CLOCK [us]
 				#endif
 			#endif
 			
-			#if defined( _GIM_H_ ) && defined( __18CXX ) //&& ( PGX_VERBOSE == PGX_ENABLE )
-				#if ( PGX_CLOCK < 4 )
-					#warning	PicGIM >>> TIMER 1 module >>> Sorry, DOES NOT WORK correctly with a clock frequency below 4.000 [MHz]
+			#if defined( _GIM_H_ ) //&& ( PGX_VERBOSE == PGX_ENABLE )
+				#if ( PGX_CLOCK_HZ < 4000000UL )
+					#warning	PicGIMX >>> TIMER 1 module >>> Sorry, DOES NOT WORK correctly with a clock frequency below 4.000 [MHz]
 				#endif
 			#endif
 		#endif
 		//---[ END Timer_1 ]---
 
 	#endif
-#endif
+#endif /*_PGIMX_TIMER_H_ */
 
 //			\arg \b PGX_DISABLE : Timer is disabled. Only set the necessary parameters.
 //			\arg \b PGX_ENABLE_1_SHOT : When the timer starts, runs a loop and then stops.
@@ -254,13 +257,11 @@
 		\attention		The device managed by this module has interrupt signals. \n
 							If you want to use please \b read \b carefully the chapter \ref HWI_interrupt . 
 		
-		\endcode
 			\n \n \n
 		
 		\section	qsdtimerconf	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project. \n In this file there are these configurations  : \n \n
@@ -283,7 +284,7 @@
 			\subsection	fewtimerconfenm		Module enabling
 				\htmlonly <hr> \endhtmlonly
 				\code
-					#define PGX_TIMER							PGX_ENABLE
+					#define PGIMX_TIMER							PGX_ENABLE
 				\endcode
 					This define enables or disables the module.<br>
 				\htmlonly
@@ -291,17 +292,16 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Timer module enabled.
 					\arg \b PGX_DISABLE : Timer module disabled.
-					\endcode
 
 				\subsubsection	timermodenref		References
 					\li \e File : pgx_module_setup_public.h \n
-					\li \e Reference : \ref PGX_TIMER \n
+					\li \e Reference : \ref PGIMX_TIMER \n
 
 			\subsection	dwjp2cnbptimer	Channels enabling
 				\htmlonly <hr> \endhtmlonly
 				\code
-					#define PGX_TIMER_0					PGX_ENABLE_LOOP
-					#define PGX_TIMER_1					PGX_DISABLE
+					#define PGIMX_TIMER_0					PGX_ENABLE_LOOP
+					#define PGIMX_TIMER_1					PGX_DISABLE
 				\endcode
 					These defines enable or disable independently pwm channels. \n
 					They must be: \n
@@ -311,8 +311,8 @@
 
 				\subsubsection	timerchenref		References
 					\li \e File : pgx_timer_setup_public.h \n
-					\li \e Reference : \ref PGX_TIMER_0 \n
-					\li \e Reference : \ref PGX_TIMER_1 \n
+					\li \e Reference : \ref PGIMX_TIMER_0 \n
+					\li \e Reference : \ref PGIMX_TIMER_1 \n
 
 			\subsection	CLCDenmtimer	The delay Trim
 				\htmlonly <hr> \endhtmlonly
@@ -342,28 +342,25 @@
 			\htmlonly <br> \endhtmlonly
 
 			\subsection	timerprivfunc	Private functions
-				\note With \b "private" we mean a function that should not be used by the user in its code. \n In this documentation the private functions are marked as \e Deprecate. \n \b PicGIM internally uses these functions to properly manage the module. \n Of course you are always free to use them if you think they are useful.
+				\note By \b "private" we mean a function that should not be used in user code. \n In this documentation the private functions are marked as \e Deprecated. \n \b PicGIMX internally uses these functions to properly manage the module. \n Of course you are always free to use them if you think they are useful.
 
 				\arg \b pgx_timer_init() : This is the initialization function of the Timer handler module.
 
 				\htmlonly <br><br> \endhtmlonly
 
 			\subsection	timerpubfunc	Public functions
-				\endcode
 
-				\arg \b pgx_timer_set_period() : Allows to configure, through period, the timer selected by timer_id parameter and calculates the limit values.
-				\arg \b pgx_timer_set_freq() : Allows to configure, through frequency, the timer selected by timer_id parameter and calculates the limit values.
-				\arg \b pgx_timer_start() : Allows to start the timer selected by timer_id parameter.
-				\arg \b pgx_timer_stop() : Allows to stop the timer selected by timer_id parameter.
+				\arg \b pgx_timer_set_period() : Configures, through the period, the timer selected by the timer_id parameter and calculates the limit values.
+				\arg \b pgx_timer_set_freq() : Configures, through the frequency, the timer selected by the timer_id parameter and calculates the limit values.
+				\arg \b pgx_timer_start() : Starts the timer selected by the timer_id parameter.
+				\arg \b pgx_timer_stop() : Stops the timer selected by the timer_id parameter.
 				\arg \b pgx_timer_reg_current_value() : Converts the value of the timer contained in the two 8-bit registers (TMRxH and TMRxL) in a 16-bit value. 
 
-				\endcode
 
 			\htmlonly <br><br> \endhtmlonly
 
 	\section	timerexampleuse	A code example
 		\htmlonly <hr> \endhtmlonly
-		\endcode
  
 		Here is a simple example of how to use the module in the user code.
 		\warning	In order to compile this example, the module must be enabled and properly configured.
@@ -382,7 +379,6 @@
 		\htmlonly <br><br> \endhtmlonly
 
 	\section	timerinterrupthowto	Using this module with interrupts
-		\endhtmlonly
 
 		If the interrupt handling is enable is possible, through the interrupt signal \ref PGX_EVENT_SET_TMR0 or \ref PGX_EVENT_SET_TMR1, have an interrupt at every end of counting. \n
 		If using the \b Automatic \b Interrupts \b Handler pgx_event_auto_handler() will call the associated callback: pgx_interrupts_event_tmr0() or pgx_interrupts_event_tmr1() \n
@@ -393,7 +389,7 @@
 			Internal interrupts configuration : \ref interdefinesintern \n
 			Callback configuration : \ref interruptcallbackhowto \n 
 
-		\warning 	To use the \b User \b Interrupt \b Handler is necessary to read carefully the entire documentation related : pgx_event_user_handler() \n
+		\warning 	To use the \b User \b Interrupt \b Handler you must carefully read the entire related documentation: pgx_event_user_handler() \n
 
 
 
