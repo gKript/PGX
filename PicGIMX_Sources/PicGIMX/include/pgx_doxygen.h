@@ -56,6 +56,8 @@
 
 /*!	\mainpage
 
+
+			\if FRONT_PAGE_LOGO
 			\htmlonly
 				<BR><BR>
 				<table width="100%" border="0" >
@@ -76,6 +78,7 @@
 				<h3 style="font-size: 200%;" align="center">PicGIMX is a part of <a href="http://www.gkript.org/index.php/news/12-wepic" target="_blank"><IMG src="WePIC_documentation_small.png"  border="0" width="70" height="28"></a> project</h2>
 				<br>
 			\endhtmlonly
+			\endif
 
 			\section	intro_sec 	Introduction
 				\htmlonly
@@ -175,8 +178,6 @@
 				\n
 
 			\section	pgclms	PicGIMX changelog 
-				\endhtmlonly
-				\endcode
  				<p>
 					Never underestimate the importance of the changelog. \n
 					It shows which issues have already been addressed, so you can confirm new ones. \n
@@ -246,11 +247,9 @@
 		\section	getstartrelease 	A PicGIMX release
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			\subsection	getstartreleasepol 		Release policy
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 				An official \b PicGIMX release, unlike a download from \b GitHub, has a very specific configuration, and absolutely NOT a random one. \n
 				Every module is disabled, and so is every module configuration. \n \n
@@ -392,7 +391,6 @@
 			\subsection	getstartreleasepak 		PicGIMX package
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 				The \b PicGIMX self-installing package is built with \b Inno. \n
 				The package contains the GNU GPL V3 files, a clean project for MPLAB 8, a clean project for MPLAB X and an offline HTML copy of the entire PicGIMX 0.5 documentation.
@@ -405,7 +403,6 @@
 			\subsection	getstartreleaseinst		PicGIMX installation
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 				Here you can see, step by step, how to install \b PicGIMX on your computer. \n
  				After downloading \b PicGIMX \b 0.5 from <b>www.gkript.org</b>, double-click the installer icon. \n
@@ -463,7 +460,6 @@
 			\subsection	getstartreleaseuninst		PicGIMX uninstall
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 				To remove PicGIMX, choose Start / Program Files / Project name / Uninstall.
 
@@ -481,7 +477,6 @@
 		\section	getstartmp8 		PicGIMX with MPLAB 8
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			\attention	During the development of \b PicGIMX we sometimes ran into problems with <b>MPLAB 8</b> concerning absolute and relative paths. \n \n
 						\image html mplab8-filenotfound.png
@@ -490,7 +485,6 @@
 			\subsection	getstartmp8howto 		How to create a project step by step
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 					<b>Download</b> the latest version of PicGIMX: \htmlonly <A target="_blank" href="http://gkript.org/index.php/projects/3-picgim#download">PicGIMX download</A> <BR> \endhtmlonly
 					<b>Select</b> the type of microcontroller used (see: \ref SWC_EzFuse ). \n
@@ -517,7 +511,6 @@
 			\subsection	getstartmpxhowto 		How to create a project step by step
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 					\subsubsection	getstartmpxhowtopreliminary		Preliminary steps
 						<b>Download</b> the latest version of PicGIMX: \htmlonly <A target="_blank" href="http://gkript.org/index.php/projects/3-picgim#download">PicGIMX download</A> <BR> \endhtmlonly
@@ -557,7 +550,6 @@
 			\section		getstartmp8fullcontrol	 	Easy PicGIMX configuration
 
 				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 				Every public file can be edited to easily adapt PicGIMX to your project. \n
 				To configure PicGIMX easily, you need to know which files you are allowed to edit. \n
@@ -702,42 +694,36 @@
 			\section	getstartmp8projectpublic	The Project public files
 
  				\htmlonly <hr> \endhtmlonly
-				\endcode
 
 				This public file describes your project in its main parts. \n
 				It covers the general aspects as well as the most relevant technical ones, such as the supply voltage or the use of the internal oscillator. \n
 
 				\subsection	getstartmp8projectpublicdetail	The project details
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					The name of your Project
 					\code
  						#define PGX_PROJECT_NAME						None
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					The name of your Organization
 					\code
  						#define PGX_PROJECT_ORGANIZATION				None
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					Your name or, if you like, your nickname
 					\code
 						#define PGX_PROJECT_AUTHOR					None
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					The version of your project
 					\code
 						#define PGX_PROJECT_VERSION					0.0
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					Must be: PGX_DEBUG  ||  PGX_RELEASE
 					\code
@@ -746,7 +732,6 @@
 					\note	When the project is in the DEBUG state, PicGIMX checks the parameters and sets errors. \n You can enable the ERROR Manager module only when PGX_PROJECT_STATE is set to PGX_DEBUG.
 
  					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					Date of the project
 					\code
@@ -755,7 +740,6 @@
 
 				\subsection	getstartmp8projectpublichardware	The project hardware
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					The CORE FREQUENCY of the CPU in your project. Unit of measure is expressed in [MHz]. Accuracy: X.XXX. 
 					\code
@@ -765,21 +749,18 @@
  *					\attention		4MHz is the minimum clock frequency managed by \b PicGIMX. \n If you set a frequency below 4MHz, the delay functions will definitely be inaccurate.
 
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					The power supply VOLTAGE of the MCU in your project. Unit of measure is expressed in [V].
 					\code
  						#define PGX_USER_SUPPLY_VOLT					5.00
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					Must be: PGX_YES  ||  PGX_NO
 					\code
 						#define PGX_USER_SUPPLY_BATTERY				PGX_NO
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					Must be: PGX_ENABLE  ||  PGX_DISABLE
 					\code
@@ -789,7 +770,6 @@
 
 				\subsection	getstartmp8projectpublicbeha	The project behaviour
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					Set the verbosity level of the PicGIMX output while compiling. \n
 					Must be: PGX_ENABLE  ||  PGX_DISABLE
@@ -797,7 +777,6 @@
  						#define PGX_VERBOSE							PGX_ENABLE
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					If enabled, PicGIMX gives the developer suggestions while compiling. \n
  					Must be: PGX_ENABLE  ||  PGX_DISABLE
@@ -805,7 +784,6 @@
  						#define PGX_SUGGESTION						PGX_ENABLE
 					\endcode
 					\htmlonly <hr> \endhtmlonly
-					\endhtmlonly
 
 					If enabled, PicGIMX prints the project details (project name, developer and version) while compiling.
 					Must be: PGX_ENABLE  ||  PGX_DISABLE
@@ -864,7 +842,6 @@
 		\section	langtype	Variable Type name reference
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 				The variable types have been reorganized by size and by signed and unsigned.
 				\htmlonly
@@ -943,7 +920,6 @@
 		\section	langpins	Pins name reference
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 				In addition, PicGIMX reorganizes the names of the pins by context ( TRIS, PORT, LAT ). \n
 				Here is a reference table for each port. \n \n
@@ -1549,7 +1525,6 @@
 			This is a list of macros defined for handling PINs. \n
 
 			\htmlonly <br><br> \endhtmlonly
-			\endcode
 
 			\arg \b pgx_pin_mode() : This macro is useful to set a specific bit as INPUT or OUTPUT.
 			\arg \b pgx_pin_set() : This macro is useful to set a specific bit to logic level ONE.
@@ -2010,7 +1985,6 @@
 					//		H A R D W A R E   G K R I P T
 					#define PGIMX_ENCODER						PGX_ENABLE
 				\endcode
-				\endhtmlonly
 				\n \n
 
 		\section	hhwset	Hardware settings

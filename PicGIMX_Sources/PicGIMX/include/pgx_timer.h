@@ -257,13 +257,11 @@
 		\attention		The device managed by this module has interrupt signals. \n
 							If you want to use please \b read \b carefully the chapter \ref HWI_interrupt . 
 		
-		\endcode
 			\n \n \n
 		
 		\section	qsdtimerconf	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project. \n In this file there are these configurations  : \n \n
@@ -294,7 +292,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Timer module enabled.
 					\arg \b PGX_DISABLE : Timer module disabled.
-					\endcode
 
 				\subsubsection	timermodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -352,7 +349,6 @@
 				\htmlonly <br><br> \endhtmlonly
 
 			\subsection	timerpubfunc	Public functions
-				\endcode
 
 				\arg \b pgx_timer_set_period() : Configures, through the period, the timer selected by the timer_id parameter and calculates the limit values.
 				\arg \b pgx_timer_set_freq() : Configures, through the frequency, the timer selected by the timer_id parameter and calculates the limit values.
@@ -360,13 +356,11 @@
 				\arg \b pgx_timer_stop() : Stops the timer selected by the timer_id parameter.
 				\arg \b pgx_timer_reg_current_value() : Converts the value of the timer contained in the two 8-bit registers (TMRxH and TMRxL) in a 16-bit value. 
 
-				\endcode
 
 			\htmlonly <br><br> \endhtmlonly
 
 	\section	timerexampleuse	A code example
 		\htmlonly <hr> \endhtmlonly
-		\endcode
  
 		Here is a simple example of how to use the module in the user code.
 		\warning	In order to compile this example, the module must be enabled and properly configured.
@@ -385,7 +379,6 @@
 		\htmlonly <br><br> \endhtmlonly
 
 	\section	timerinterrupthowto	Using this module with interrupts
-		\endhtmlonly
 
 		If the interrupt handling is enable is possible, through the interrupt signal \ref PGX_EVENT_SET_TMR0 or \ref PGX_EVENT_SET_TMR1, have an interrupt at every end of counting. \n
 		If using the \b Automatic \b Interrupts \b Handler pgx_event_auto_handler() will call the associated callback: pgx_interrupts_event_tmr0() or pgx_interrupts_event_tmr1() \n

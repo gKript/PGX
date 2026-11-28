@@ -162,7 +162,6 @@
  		\section	confserial	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg	\b pgx_module_setup_public.h : the main management file for the modules. \n
@@ -196,7 +195,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : pwm module enabled.
 					\arg \b PGX_DISABLE : pwm module disabled.
-					\endcode
 
 				\subsubsection	serialmodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -365,7 +363,6 @@
 
 		\section	serialexampleuse	A code example
 			\htmlonly <hr> \endhtmlonly
-			\endhtmlonly
 
 			Here is a simple example of how to use the module in your code.
 			\warning	In order to compile this example, the module must be enabled and properly configured.
@@ -383,7 +380,6 @@
 
 
  	\section	serialinterrupthowto	Using this module with interrupts
-		\endhtmlonly
 
 		If the interrupt handling is enable is possible, through the interrupt signal \ref PGX_EVENT_SET_USARTRC and \ref PGX_EVENT_SET_USARTTX, have an interrupt at every char received or trasmitted. \n
 		If using the \b Automatic \b Interrupts \b Handler pgx_event_auto_handler() your associated callback will be called at each event. \n \n

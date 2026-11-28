@@ -291,7 +291,6 @@
 		\section	confpwm	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project. \n In this file there are these configurations  : \n \n
@@ -327,7 +326,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : pwm module enabled.
 					\arg \b PGX_DISABLE : pwm module disabled.
-					\endcode 
 					
 				\subsubsection	pwmmodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -381,7 +379,6 @@
 					These defines select the output type of <i>PWM 1</i> or <i>PWM 2</i> channel. <br>
 					They must be: <br>
 				\endhtmlonly
-				\endcode
 					\arg \b SINGLE_OUT : single output.
 					\arg \b HALF_OUT : HALF-Bridge output.
 					\arg \b FULL_OUT_FWD : FULL-Bridge output forward.
@@ -433,7 +430,6 @@
 			
 					This define enables SHUT-DOWN feature.<br>
 					It must be:<br>
-					\endhtmlonly
 						\arg \b PGX_ENABLE : shut-dowm enabled.
 						\arg \b PGX_DISABLE : shut-dowm disabled.
 						
@@ -492,7 +488,6 @@
 
 		\section	pwmexampleuse	A code example
 			\htmlonly <hr> \endhtmlonly
-			\endhtmlonly
 			
 			Here is a simple example of how to use the module in your code. 
 			\warning	In order to compile this example, the module must be enabled and properly configured.

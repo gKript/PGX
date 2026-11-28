@@ -177,30 +177,23 @@
 		extern	_pgx_Uint8 	ds1302_halt_clock;				//!<	Return or set clock flag status ( 1 = stopped; 0 = running )
 		
 		/*!
-			\brief			<item>					<note>
-			\return			<item>					<note>
-			\param			<item>					<note>
+			\brief	Initializes the DS1302 clock module.
 		*/
 		void		pgx_rtc_ds1302_init( void );
 		
 		/*!
-			\brief			<item>					<note>
-			\return			<item>					<note>
-			\param			<item>					<note>
+			\brief	Enables or disables write access to the DS1302 registers.
+			\param	ds1302_wr_access: PGX_ENABLE to allow writes, PGX_DISABLE to protect them.
 		*/
 		void		pgx_rtc_ds1302_wr_access( _pgx_Uint8 ds1302_wr_access );
 		
 		/*!
-			\brief			<item>					<note>
-			\return			<item>					<note>
-			\param			<item>					<note>
+			\brief	Starts the clock (clears the clock halt flag).
 		*/
 		void		pgx_rtc_ds1302_start( void );
 		
 		/*!
-			\brief			<item>					<note>
-			\return			<item>					<note>
-			\param			<item>					<note>
+			\brief	Stops the clock (sets the clock halt flag).
 		*/
 		void		pgx_rtc_ds1302_stop( void );
 		
@@ -208,49 +201,49 @@
 		
 		#if( PGX_RTC_DS1302_USE_MIN == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Writes the minutes to the DS1302 after checking its range.
+				\return	PGX_OK on success, PGX_NOK if the value is out of range.
+				\param	ds1302_set_min: minutes to write, in decimal (0-59).
 			*/
 			_pgx_Uint8	pgx_rtc_ds1302_wr_time_min( _pgx_Uint8 ds1302_set_min );
 		#endif
 		#if( PGX_RTC_DS1302_USE_HOUR == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Writes the hours to the DS1302 after checking its range.
+				\return	PGX_OK on success, PGX_NOK if the value is out of range.
+				\param	ds1302_set_hour: hours to write, in decimal (0-23).
 			*/
 			_pgx_Uint8	pgx_rtc_ds1302_wr_time_hour( _pgx_Uint8 ds1302_set_hour );	
 		#endif
 		#if( PGX_RTC_DS1302_USE_DAY == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Writes the day of the month to the DS1302 after checking its range.
+				\return	PGX_OK on success, PGX_NOK if the value is out of range.
+				\param	ds1302_set_day: day of the month to write, in decimal (1-31).
 			*/
 			_pgx_Uint8	pgx_rtc_ds1302_wr_date_day( _pgx_Uint8 ds1302_set_day );
 		#endif
 		#if( PGX_RTC_DS1302_USE_MONTH == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Writes the month to the DS1302 after checking its range.
+				\return	PGX_OK on success, PGX_NOK if the value is out of range.
+				\param	ds1302_set_month: month to write, in decimal (1-12).
 			*/
 			_pgx_Uint8	pgx_rtc_ds1302_wr_date_month( _pgx_Uint8 ds1302_set_month );
 		#endif
 		#if( PGX_RTC_DS1302_USE_YEAR == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Writes the year to the DS1302 after checking its range.
+				\return	PGX_OK on success, PGX_NOK if the value is out of range.
+				\param	ds1302_set_year: year to write, in decimal (0-99).
 			*/
 			_pgx_Uint8	pgx_rtc_ds1302_wr_date_year( _pgx_Uint8 ds1302_set_year );
 		#endif
 		#if( PGX_RTC_DS1302_USE_WEEKDAY == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Writes the day of the week to the DS1302 after checking its range.
+				\return	PGX_OK on success, PGX_NOK if the value is out of range.
+				\param	ds1302_set_weekday: day of the week to write, in decimal (1-7).
 			*/
 			_pgx_Uint8	pgx_rtc_ds1302_wr_weekday( _pgx_Uint8 ds1302_set_weekday );
 		#endif
@@ -258,9 +251,8 @@
 		#if( PGX_RTC_DS1302_WR_TIME_ALL == PGX_INCLUDE )
 			#if( ( PGX_RTC_DS1302_USE_MIN == PGX_INCLUDE ) && ( PGX_RTC_DS1302_USE_HOUR == PGX_INCLUDE ) )
 				/*!
-					\brief			<item>					<note>
-					\return			<item>					<note>
-					\param			<item>					<note>
+					\brief	Writes hours, minutes and seconds to the DS1302.
+					\param	ds1302_set_hour_all: hours (0-23); ds1302_set_min_all: minutes (0-59); ds1302_set_sec_all: seconds (0-59).
 				*/
 			void	pgx_rtc_ds1302_wr_time_all( _pgx_Uint8 ds1302_set_hour_all, _pgx_Uint8 ds1302_set_min_all, _pgx_Uint8 ds1302_set_sec_all );
 			#endif
@@ -268,9 +260,8 @@
 		#if( PGX_RTC_DS1302_WR_DATE_ALL == PGX_INCLUDE )
 			#if( ( PGX_RTC_DS1302_USE_DAY == PGX_INCLUDE ) && ( PGX_RTC_DS1302_USE_MONTH  == PGX_INCLUDE ) && ( PGX_RTC_DS1302_USE_YEAR  == PGX_INCLUDE ) )
 				/*!
-					\brief			<item>					<note>
-					\return			<item>					<note>
-					\param			<item>					<note>
+					\brief	Writes day, month and year to the DS1302.
+					\param	ds1302_set_day_all: day (1-31); ds1302_set_month_all: month (1-12); ds1302_set_year_all: year (0-99).
 				*/
 			void	pgx_rtc_ds1302_wr_date_all( _pgx_Uint8 ds1302_set_day_all, _pgx_Uint8 ds1302_set_month_all, _pgx_Uint8 ds1302_set_year_all );
 			#endif
@@ -279,49 +270,37 @@
 		void	pgx_rtc_ds1302_rd_time_sec( void );
 		#if( PGX_RTC_DS1302_USE_MIN == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Reads the minutes from the DS1302 into the global variable ds1302_min.
 			*/
 			void	pgx_rtc_ds1302_rd_time_min( void );
 		#endif
 		#if( PGX_RTC_DS1302_USE_HOUR == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Reads the hours from the DS1302 into the global variable ds1302_hour.
 			*/
 			void	pgx_rtc_ds1302_rd_time_hour( void );
 		#endif
 		#if( PGX_RTC_DS1302_USE_DAY == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Reads the day of the month from the DS1302 into the global variable ds1302_day.
 			*/
 			void	pgx_rtc_ds1302_rd_date_day( void );
 		#endif
 		#if( PGX_RTC_DS1302_USE_MONTH == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Reads the month from the DS1302 into the global variable ds1302_month.
 			*/
 			void	pgx_rtc_ds1302_rd_date_month( void );
 		#endif
 		#if( PGX_RTC_DS1302_USE_YEAR == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Reads the year from the DS1302 into the global variable ds1302_year.
 			*/
 			void	pgx_rtc_ds1302_rd_date_year( void );
 		#endif
 		#if( PGX_RTC_DS1302_USE_WEEKDAY == PGX_INCLUDE )
 			/*!
-				\brief			<item>					<note>
-				\return			<item>					<note>
-				\param			<item>					<note>
+				\brief	Reads the day of the week from the DS1302 into the global variable ds1302_weekday.
 			*/
 			void	pgx_rtc_ds1302_rd_weekday( void );
 		#endif
@@ -329,9 +308,7 @@
 		#if( PGX_RTC_DS1302_RD_TIME_ALL == PGX_INCLUDE )
 			#if( ( PGX_RTC_DS1302_USE_MIN == PGX_INCLUDE ) && ( PGX_RTC_DS1302_USE_HOUR == PGX_INCLUDE ) )		
 				/*!
-					\brief			<item>					<note>
-					\return			<item>					<note>
-					\param			<item>					<note>
+					\brief	Reads hours, minutes and seconds into ds1302_hour, ds1302_min and ds1302_sec.
 				*/
 				void	pgx_rtc_ds1302_rd_time_all( void );
 			#endif
@@ -339,9 +316,7 @@
 		#if( PGX_RTC_DS1302_RD_DATE_ALL == PGX_INCLUDE )
 			#if( ( PGX_RTC_DS1302_USE_DAY == PGX_INCLUDE ) && ( PGX_RTC_DS1302_USE_MONTH == PGX_INCLUDE ) && ( PGX_RTC_DS1302_USE_YEAR == PGX_INCLUDE ) )
 				/*!
-					\brief			<item>					<note>
-					\return			<item>					<note>
-					\param			<item>					<note>
+					\brief	Reads day, month and year into ds1302_day, ds1302_month and ds1302_year.
 				*/
 				void	pgx_rtc_ds1302_rd_date_all( void );
 			#endif

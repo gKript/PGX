@@ -95,7 +95,6 @@
 		\section	ftoaconf	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project. \n
@@ -121,7 +120,6 @@
 			\endhtmlonly
 				\arg \b PGX_ENABLE : FtoA module enabled.
 				\arg \b PGX_DISABLE : FtoA module disabled.
-				\endcode
 
 			\subsubsection	ftoaenref		References
 				\li \e File : pgx_module_setup_public.h \n
@@ -138,7 +136,6 @@
 			\endhtmlonly
 				\arg \b PGX_YES : Print plus sign.
 				\arg \b PGX_NO : Does not print plus sign.
-				\endcode
 			
 			\code
 				#define PGX_FTOA_PRINT_SIGN_MINUS				PGX_YES
@@ -149,7 +146,6 @@
 			\endhtmlonly
 				\arg \b PGX_YES : Print minus sign.
 				\arg \b PGX_NO : Does not print minus sign.
-				\endcode
 				
 			\subsubsection	ftoaconvref		References
 				\li \e File : pgx_module_setup_public.h \n
@@ -157,7 +153,6 @@
 
 		\section	ftoaexampleuse	A code example
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 	 
 			Here is a simple example of how to use the module in the user code.
 			\warning	In order to compile this example, the module must be enabled and properly configured.

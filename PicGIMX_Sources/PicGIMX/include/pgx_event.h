@@ -261,7 +261,6 @@
 		\section	iterruptconf	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -298,7 +297,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Interrupts module enabled.
 					\arg \b PGX_DISABLE : Interrupts module disabled.
-					\endcode
 					
 				\subsubsection	intmodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -412,12 +410,10 @@
 				\htmlonly <br><br> \endhtmlonly
 				
 			\subsection	interruptpubfunc	Public functions
-				\endcode
 				
 				\arg \b pgx_event_set() : This is the function to enable or disable one single interrupt events. 
 				\arg \b pgx_event_user_handler() : This is the call for the user interrupts handler. The code for this function must be placed in the relative function in pgx_interrupt_callbacks.c  
 				
-				\endcode
 				
 				\note The pgx_event_user_handler() function is necessary only if you do \b not \b want to use the automatic handler.
 				

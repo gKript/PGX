@@ -605,7 +605,6 @@
 	\section	planmicrouseht		How to use this data
 
  		\htmlonly <hr> \endhtmlonly
-		\endcode
 
 		In this page there are a large amount of data that we consider useful. \n
 		The less experienced may find it difficult to interpret them in the correct way. \n
@@ -636,11 +635,9 @@
 	\section	planmicrochoose		Choose the proper Microcontroller
 
  		\htmlonly <hr> \endhtmlonly
-		\endcode
 		
 		Here is a table that summarizes chromatically the attention to be placed in the choice of the microcontroller to use in a PicGIMX project. \n
 
-		\endcode
 
 		\n
 
@@ -665,7 +662,6 @@
 	\section	planmicrodetails		Program Memory and Static RAM in detail
 
 		\htmlonly <hr> \endhtmlonly
-		\endcode
 
 		The calculations were performed in conditions of "FROZEN CODE". \n
 		The calculation methods were as follows : \n \n
@@ -705,19 +701,16 @@
 		\subsection		planmicrodetailscore	The PicGIMX core structure
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The amount of resources required by the internal structure of PicGIMX is calculated by disabling all its features. \n \n
 
 			\subsubsection	planmicrodetailscoretable		Table
-			\endcode
 
 			\image	html	picgim-structure-table.png
 
 			\n 
 
 			\subsubsection	planmicrodetailscorechart		Chart
-			\endcode
 
 			\image	html	no-module.png
 
@@ -726,12 +719,10 @@
 		\subsection		planmicrodetaildelay		The Delay module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The DELAY module has no dependencies, but has only an additional feature that is compiled only if the EVENTS module is enabled and occupies approximately 15 bytes of Program Memory and 0 bytes of Static RAM. \n \n
 
 			\subsubsection	planmicrodetailsdelaytable		Table
-			\endcode
 
 			\image	html	delay-table.png
 
@@ -739,7 +730,6 @@
 
 			\n
 			\subsubsection	planmicrodetailsdelaychart		Chart
-			\endcode
 
 			\image	html	delay-module.png
 
@@ -748,14 +738,12 @@
 		\subsection		planmicrodetailevent		The Events module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The EVENTS module has no dependencies. \n
 			The event module is composed by the structure for its proper operation and the contribution of each individual event. \n
  			The table will then be divided into two sections: the structure and a single event. \n \n
 
 			\subsubsection	planmicrodetailseventtable		Table
-			\endcode
 
 			\image	html	events-table.png
 
@@ -764,7 +752,6 @@
 			\n
 
 			\subsubsection	planmicrodetailseventchart		Charts
-			\endcode
 
 			\image	html	event-module.png
 
@@ -779,7 +766,6 @@
 		\subsection		planmicrodetaillcdhd		The LCD HD44780 module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The LCD module HD44780 has as a dependency the DELAY module. \n
 			The LCD HD44780 module supports the module ERRORS. \n
@@ -788,7 +774,6 @@
 			\note	The table below shows on a red background the module dependencies.
 
 			\subsubsection	planmicrodetailslcdhd44780table		Table
-			\endcode
 
 			\image	html	lcd-hd44780-table.png
 
@@ -797,7 +782,6 @@
 			\n
 
 			\subsubsection	planmicrodetailslcdhd44780chart		Charts
-			\endcode
 
 			\image	html	lcd-hd44780.png
 
@@ -813,14 +797,12 @@
 		\subsection		planmicrodetailadconv		The AD Converter module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The AD Converter module has no dependencies. \n
 			The AD Converter module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailsadctable		Table
-			\endcode
 
 			\image	html	adconv-table.png
 
@@ -829,7 +811,6 @@
 			\n
 
 			\subsubsection	planmicrodetailsadcchart		Charts
-			\endcode
 
 			\image	html	ad-converter.png
 
@@ -844,14 +825,12 @@
 		\subsection		planmicrodetailspi		The SPI module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The SPI module has no dependencies. \n
 			The SPI module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailsspitable		Table
-			\endcode
 
 			\image	html	spi-table.png
 
@@ -860,7 +839,6 @@
 			\n
 
 			\subsubsection	planmicrodetailsspichart		Charts
-			\endcode
 
 			\image	html	spi-module.png
 
@@ -875,14 +853,12 @@
 		\subsection		planmicrodetailsensor		The Sensor module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b Sensor module has as a dependency the \b AD \b converter module.. \n
 			The \b Sensor module supports the module \b ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailssensortable		Table
-			\endcode
 
 			\image	html	sensor-table.png
 
@@ -891,7 +867,6 @@
 			\n
 
 			\subsubsection	planmicrodetailssensorchart		Charts
-			\endcode
 
 			\image	html	sensor_graph.png
 
@@ -906,13 +881,11 @@
  		\subsection		planmicrodetailencoder		The Encoder module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b Encoder module has as a dependency the \b Delay module.. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailsencodertable		Table
-			\endcode
 
 			\image	html	encoder-table.png
 
@@ -921,7 +894,6 @@
 			\n
 
 			\subsubsection	planmicrodetailsencoderchart		Charts
-			\endcode
 
 			\image	html	encoder_graph.png
 
@@ -930,14 +902,12 @@
  		\subsection		planmicrodetailserial		The Serial module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b Serial module has no dependency. \n
 			The Serial module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailsserialtable		Table
-			\endcode
 
 			\image	html	serial-table.png
 
@@ -946,7 +916,6 @@
 			\n
 
 			\subsubsection	planmicrodetailsserialchart		Charts
-			\endcode
 
 			\image	html	serial_graph.png
 
@@ -961,14 +930,12 @@
  		\subsection		planmicrodetailpwm		The PWM module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b PWM module has no dependency. \n
 			The PWM module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailspwmtable		Table
-			\endcode
 
 			\image	html	pwm-table.png
 
@@ -977,7 +944,6 @@
 			\n
 
 			\subsubsection	planmicrodetailspwmchart		Charts
-			\endcode
 
 			\image	html	pwm_graph.png
 
@@ -992,14 +958,12 @@
  		\subsection		planmicrodetailtimer		The Timer module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b Timer module has no dependency. \n
 			The Timer module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailstimertable		Table
-			\endcode
 
 			\image	html	timer-table.png
 
@@ -1008,7 +972,6 @@
 			\n
 
 			\subsubsection	planmicrodetailstimerchart		Charts
-			\endcode
 
 			\image	html	timer_graph.png
 
@@ -1023,14 +986,12 @@
  		\subsection		planmicrodetailee		The Internal EEprom module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b Internal EEprom module has no dependency. \n
 			The Internal EEprom module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailseetable		Table
-			\endcode
 
 			\image	html	ee-table.png
 
@@ -1039,7 +1000,6 @@
 			\n
 
 			\subsubsection	planmicrodetailseechart		Charts
-			\endcode
 
 			\image	html	ee_graph.png
 
@@ -1048,14 +1008,12 @@
  		\subsection		planmicrodetailftoa		The FTOA module
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 
 			The \b FTOA module has no dependency. \n
 			The FTOA module supports the module ERRORS. \n
 			The table and graphs show the data in every possible configuration. \n \n
 
 			\subsubsection	planmicrodetailsftoatable		Table
-			\endcode
 
 			\image	html	ftoa-table.png
 
@@ -1064,7 +1022,6 @@
 			\n
 
 			\subsubsection	planmicrodetailsftoachart		Charts
-			\endcode
 
 			\image	html	ftoa_graph.png
 

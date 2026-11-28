@@ -211,7 +211,6 @@
 		\image html easyfuse.png
 		\n
 
-		\endcode
 
 		<b>EzFuse</b> is an easy way to configure the fuse and the basic parameters to start a project in a very short time. \n
 		If you still do not know the modules of \a PicGIMX then read this section specifies : \ref WPC_module
@@ -222,7 +221,6 @@
 	\section		HOWezmp8		MPLAB 8 : How to select the microcontroller
 
 		\htmlonly <hr> \endhtmlonly
-		\endcode
 
 		From the menu bar click <b>"Configure"</b>. Then click <b>"select device..."</b>. \n \n
 		\image	html	cpuselect.jpg
@@ -244,7 +242,6 @@
 	\section		HOWezmpx		MPLAB X : How to select the microcontroller
 
 		\htmlonly <hr> \endhtmlonly
-		\endcode
 
 		From the Dashboard, click the icon highlighted in yellow in the figure below. \n \n
 		\image	html	mplabx-dasboard.png
@@ -266,7 +263,6 @@
 	\section	SCM_cpu		Supported MCU by PicGIMX
 
 		\htmlonly <hr> \endhtmlonly
-		\endcode
 
 		These are the MCU currently supported by PicGIMX. As already mentioned, the list is constantly updated. \n \n
 		Check on http://www.gkript.org PicGIMX that is always the latest version. \n

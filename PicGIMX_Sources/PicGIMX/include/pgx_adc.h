@@ -239,7 +239,6 @@
 		\section	adcconf		Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -264,7 +263,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Interrupts module enabled.
 					\arg \b PGX_DISABLE : Interrupts module disabled.
-					\endcode
 					
 					\subsubsection	adcmodenref		References
 						\li \e File : pgx_module_setup_public.h \n
@@ -288,7 +286,6 @@
 				\htmlonly <br><br> \endhtmlonly
 				
 			\subsection	adcpubfunc	Public functions
-				\endcode
 				
 				\arg \b pgx_adc_set() : This is the function to set the main parameters of the module. 
 				\arg \b pgx_adc_start() : When this function is called the acquisition is carried out. 
@@ -297,7 +294,6 @@
 				\arg \b pgx_adc_get_perc() : This function returns the value as a percentage ( 0 - 100 ) of the last acquisition made.
 				\arg \b pgx_adc_get_perc_f()	: This function returns the value as a percentage in float ( 0.0 - 100.0 ) of the last acquisition made.
 				
-				\endcode
 				
 			\htmlonly <br><br> \endhtmlonly
 			
@@ -322,7 +318,6 @@
 		\htmlonly <br><br> \endhtmlonly
 		
 	\section	adcinterrupthowto	Using this module with interrupts
-		\endhtmlonly
 	
 		If the interrupt handling is enable is possible, through the interrupt signal \ref PGX_EVENT_SET_AD, have an interrupt at every end of conversion. \n 
 		If using the \b Automatic \b Interrupts \b Handler pgx_event_auto_handler() will call the user attached callback.\n

@@ -119,7 +119,6 @@
 		\section	ieeconf		Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -144,7 +143,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Interrupts module enabled.
 					\arg \b PGX_DISABLE : Interrupts module disabled.
-					\endcode
 					
 				\subsubsection	ieemodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -164,21 +162,18 @@
 				\htmlonly <br><br> \endhtmlonly
 				
 			\subsection	ieepubfunc	Public functions
-				\endcode
 				
 				\arg \b pgx_ee_write() : This is the function to set the main parameters of the module. 
 				\arg \b pgx_ee_read() : When this function is called the acquisition is carried out. 
 				\arg \b pgx_ee_write_buffer() : This function returns the value of the last acquisition made.
 				\arg \b pgx_ee_read_buffer() : This function acquires with [n] averages.
 				
-				\endcode
 				
 			\htmlonly <br><br> \endhtmlonly
 			
 
 
 	\section	ieeexampleuse	A code example
-		\endhtmlonly
 		
 		Here is a simple example of how to use the module in your code. 
 		\warning	In order to compile this example, the module must be enabled and properly configured.

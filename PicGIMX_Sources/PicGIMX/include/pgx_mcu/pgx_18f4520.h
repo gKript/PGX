@@ -215,8 +215,6 @@
 				\endcode
 				
 		\section	SXINST4520			Extended Instruction Code
-			\endhtmlonly
-			\endcode
 			<b>This MCU can support this feature.</b> \n
 			Under MPLAB 8 it is simply to enable it just following this figure : \n
 			\n \n

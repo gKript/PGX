@@ -77,7 +77,6 @@
 
 		\section	intoscconf	Module configuration
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			
 			<p>
 			To use this module, just enable it. \n

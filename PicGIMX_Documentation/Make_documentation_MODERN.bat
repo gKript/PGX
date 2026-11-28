@@ -8,6 +8,9 @@ rem ---------------------------------------------------------------------------
 cd /d "%~dp0"
 
 where doxygen >nul 2>&1 || set "PATH=E:\GitHub Asy\Tools portable\Documentazione\doxygen-1.18.0;%PATH%"
+
+rem Graphviz (dot) is needed for the graphs: without it Doxygen skips them silently
+if exist "C:\Program Files\Graphviz\bin\dot.exe" set "PATH=%PATH%;C:\Program Files\Graphviz\bin"
 for /f "tokens=1" %%v in ('doxygen --version') do set DOXYVER=%%v
 echo Doxygen %DOXYVER%
 

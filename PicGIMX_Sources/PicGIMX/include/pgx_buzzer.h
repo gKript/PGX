@@ -81,7 +81,6 @@
 		\section	buzconf		Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -107,7 +106,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Buzzer module enabled.
 					\arg \b PGX_DISABLE : Buzzer module disabled.
-					\endcode
 
 				\subsubsection	ieemodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -139,17 +137,14 @@
 			After it has been enabled and configured the module you can refer to this set of functions to use it. \n \n
 
  			\subsection	buzpubfunc	Public functions
-				\endcode
 
 				\arg \b pgx_buzzer_beep() : This function generates a beep of variable length and tone using a buzzer.
 
-				\endcode
 
 			\htmlonly <br><br> \endhtmlonly
 
 	\section	buzzexampleuse	A code example
 		\htmlonly <hr> \endhtmlonly
-		\endhtmlonly
 
 		Here is a simple example of how to use the module in your code.
 		\warning	In order to compile this example, the module must be enabled and properly configured.

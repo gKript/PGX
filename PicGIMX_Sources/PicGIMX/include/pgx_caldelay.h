@@ -178,14 +178,12 @@
 		The \b DELAY module provides a set of functions for delay in different units of time ( seconds, milliseconds, microseconds) but not accuracy. \n
 		You only need one parameter for the use of this module : The system frequency   \n \n
 
-		\endcode
 		
 		\n \n
 
 		\section	delayconf	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -260,7 +258,6 @@
 				\htmlonly <br><br> \endhtmlonly
 				
 			\subsection	delaypubfunc	Public functions
-				\endcode
 				
 				\arg \b pgx_delay_sec() : To do a delay in seconds.
 				\arg \b pgx_delay_msec() : To do a delay in milliseconds.
@@ -268,7 +265,6 @@
 				\arg \b pgx_delay_high_priority() : To do a delay in various units of time. This function is uninterruptable. \attention	\b "high priority" means that during the delay \b interrupts \b are \b not \b enabled. \note		This function is compiled only if the Interrupts module is enabled. 
 				\arg \b pgx_delay() : To do a delay in various units of time.
 				
-				\endcode
 				
 			\htmlonly <br><br> \endhtmlonly
 			

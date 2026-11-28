@@ -128,12 +128,10 @@
 		The name of the channel to be passed to functions must be in AD_CONVERTER style, \n
 		like as \ref PGX_CH_0 , \ref PGX_CH_1 , \ref PGX_CH_2 ... \n \n
 			
-		\endcode
 			\n \n \n
 		
 		\section	sensor_mod_conf	Module configuration
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project. \n In this file there are these configurations  : \n \n
@@ -165,7 +163,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Sensor module enabled.
 					\arg \b PGX_DISABLE : Sensor module disabled.
-					\endcode
 
 				\subsubsection	s_sensor_mod_en_ref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -183,7 +180,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Sensor enabled.
 					\arg \b PGX_DISABLE : Sensor disabled.
-					\endcode
 
 				\subsubsection	s_sensor_sens_en_ref		References
 					\li \e File : pgx_module_setup_public.h \n

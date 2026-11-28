@@ -166,7 +166,6 @@
 		\section	spiconf		Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -191,7 +190,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Interrupts module enabled.
 					\arg \b PGX_DISABLE : Interrupts module disabled.
-					\endcode
 					
 				\subsubsection	spimodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -209,13 +207,11 @@
 			\htmlonly <br> \endhtmlonly
 
 			\subsection	spipubfunc	Public functions
-				\endcode
 				
 				\arg \b pgx_spi_open() : This function opens an SPI port.
 				\arg \b pgx_spi_reopen() : This function is useful for changing settings on the fly for an SPI port already open.
 				\arg \b pgx_spi_close() : This function closes a previously opened SPI port.
 
-				\endcode
 				
 			\htmlonly <br> \endhtmlonly
 			

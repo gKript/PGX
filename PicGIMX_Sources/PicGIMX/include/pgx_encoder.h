@@ -147,7 +147,6 @@
  		\section	encconf		Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be edited to enable only the required modules for your project. \n In this file there are these configurations  : \n \n
@@ -180,7 +179,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Encoder module enabled.
 					\arg \b PGX_DISABLE : Encoder module disabled.
-					\endcode
 
 					\subsubsection	encmodenref		References
 						\li \e File : pgx_module_setup_public.h \n
@@ -237,20 +235,17 @@
 				\htmlonly <br><br> \endhtmlonly
 
 			\subsection	encpubfunc	Public functions
-				\endcode
 
 				\arg \b pgx_encoder_start_end_pulse_block() : This function waits for the event of the pulse encoder and waits until the end. \n This function is blocking.
 				\arg \b pgx_encoder_start_end_pulse_non_block() : This function waits for the event of the pulse encoder and waits until the end. \n The function is NOT blocking.
 				\arg \b pgx_encoder_pulse() : This function waits for any event from the encoder and then return the event type. \n The function is blocking.
 				\arg \b pgx_encoder_get_direction() : It is possible to know at any time the last direction of the encoder rotation.
 
-				\endcode
 
 			\htmlonly <br><br> \endhtmlonly
 
 	\section	encexampleuse	A code example
 		\htmlonly <hr> \endhtmlonly
-		\endhtmlonly
 
 		Here is a simple example of how to use the module in your code.
 		\warning	In order to compile this example, the module must be enabled and properly configured.

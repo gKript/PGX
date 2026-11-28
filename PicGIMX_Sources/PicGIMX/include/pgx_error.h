@@ -131,13 +131,11 @@
 
 		\warning		A FATAL error will produce an infinite loop only if you have set the LED to report errors. \n If enabled, all interrupts are disabled.
 
-		\endcode
 			\n \n \n
 
 		\section	qsderrorconf	Module configuration
 
 			\htmlonly <hr> \endhtmlonly
-			\endcode
 			<p>
 			In order to use this module, it must be enabled and configured in: \n
 				\arg \b pgx_module_setup_public.h : the main management file for the modules that must be included in the project. \n 
@@ -176,7 +174,6 @@
 				\endhtmlonly
 					\arg \b PGX_ENABLE : Timer module enabled.
 					\arg \b PGX_DISABLE : Timer module disabled.
-					\endcode
 
 				\subsubsection	errormodenref		References
 					\li \e File : pgx_module_setup_public.h \n
@@ -228,14 +225,12 @@
 				\htmlonly <br><br> \endhtmlonly
 
 			\subsection	timerpubfunc	Public functions
-				\endcode
 
 				\arg \b pgx_timer_set() : Allows to configure the timer selected by timer_id parameter and calculates the limit values.
 				\arg \b pgx_timer_start() : Starts the timer selected by the timer_id parameter.
 				\arg \b pgx_timer_stop() : Stops the timer selected by the timer_id parameter.
 				\arg \b pgx_timer_reg_current_value() : Converts the value of the timer contained in the two 8-bit registers (TMRxH and TMRxL) in a 16-bit value.
 
-				\endcode
 
 			\htmlonly <br><br> \endhtmlonly
 			

@@ -349,7 +349,6 @@
 			\endhtmlonly
 				\arg \b PGX_ENABLE : busy flag enabled.
 				\arg \b PGX_DISABLE : busy flag disabled.
-				\endcode
 				
 			\htmlonly
 				With <b>PGX_LCD_HD44780_BUSY_FLAG</b> <i>enabled</i> PicGIMX uses the <b>busy flag</b> of the LCD.<br>
@@ -393,7 +392,6 @@
 			\endhtmlonly
 				\arg \b PGX_ENABLE : splash screen enabled.
 				\arg \b PGX_DISABLE : splash screen disabled.
-				\endcode
 
 			\code
 				#define PGX_LCD_HD44780_SPLASH_TIME			1
@@ -451,7 +449,6 @@
 			\endhtmlonly
 				\arg \b PGX_YES : lcd enable pin present.
 				\arg \b PGX_NO  : lcd enable pin not present.
-				\endcode
 				
 			\code
 				#define PGX_LCD_HD44780_EN_0					L_B2
@@ -506,7 +503,6 @@
 			\endhtmlonly
 				\arg \b PGX_YES : backlight pin is present.
 				\arg \b PGX_NO : backlight pin is not present.
-				\endcode
 			\code
 				#define PGX_LCD_HD44780_BL					L_D3
 			\endcode	
@@ -603,7 +599,6 @@
 				\htmlonly <br><br> \endhtmlonly
 
 			\subsection	CLCDfunpubfunc	Public functions
-				\endcode
 
 				\arg \b pgx_lcd_hd44780_clear() : Deletes all characters from the display.
 				\arg \b pgx_lcd_hd44780_put_char() : Print a character, at the current position.
@@ -621,7 +616,6 @@
 				\arg \b pgx_lcd_hd44780_write_p_float() : Print a float, specifying the Format, in a specific position.
 				\arg \b pgx_lcd_hd44780_write_p_char() : Print a char, specifying the Format, in a specific position.
 
-			\endcode
 
 			\htmlonly <br><br> \endhtmlonly
 
